@@ -1,4 +1,4 @@
-# cse323-group-web-project
+# CSE323
 
 1. All team members' names and Stony Brook email addresses
 Dongyoon Lee (dongyoon.lee.1@stonybrook.edu)
