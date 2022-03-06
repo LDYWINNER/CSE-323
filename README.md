@@ -1,9 +1,9 @@
 # CSE323
 
 # All team members' names and Stony Brook email addresses
-Dongyoon Lee (dongyoon.lee.1@stonybrook.edu)
-Woohyung Lee (woohyung.lee.1@stonybrook.edu)
-Seungjun Chae (seungjun.chae@stonybrook.edu)
+- Dongyoon Lee (dongyoon.lee.1@stonybrook.edu)
+- Woohyung Lee (woohyung.lee.1@stonybrook.edu)
+- Seungjun Chae (seungjun.chae@stonybrook.edu)
 
 # Your tentative target user population (it cannot be “everyone” or "college students")
 
