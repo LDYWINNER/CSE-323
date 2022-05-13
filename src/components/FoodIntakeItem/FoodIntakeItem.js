@@ -7,7 +7,7 @@ const FoodIntakeItem = () => {
   const [foodname, setFoodname] = useState("");
   const [foodtime, setFoodtime] = useState("");
   const [foodamount, setFoodamount] = useState("");
-  const [foodDate, setFoodDate] = useState([
+  const [foodData, setFoodData] = useState([
     {
       name: "Frozen yoghurt",
       calories: 159,
@@ -75,6 +75,38 @@ const FoodIntakeItem = () => {
     },
   ]);
 
+  function foodExists(name) {
+    return foodData.some(function (el) {
+      return el.name === name;
+    });
+  }
+
+  function findFoodDatbyName(name) {
+    return foodData.find((element) => {
+      return element.name === name;
+    });
+  }
+
+  const addData = () => {
+    if (foodname && foodtime && foodamount) {
+      console.log(foodname && foodtime && foodamount);
+      if (foodExists(foodname)) {
+        const data = findFoodDatbyName(foodname);
+
+        const newElement = {
+          time: foodtime,
+          name: foodname,
+          calories: data.calories,
+          fat: data.fat,
+          carbs: data.carbs,
+          protein: data.protein,
+          amount: foodamount,
+        };
+        setFooditems((oldArray) => [...oldArray, newElement]);
+      }
+    }
+  };
+
   const removeData = (name) => {
     let del = [];
     fooditems.map((item) => {
@@ -138,20 +170,36 @@ const FoodIntakeItem = () => {
           {" "}
           <tr key={20}>
             <td>
-              <input></input>
+              <input
+                type="time"
+                onChange={(event) => {
+                  setFoodtime(event.target.value);
+                  console.log(event.target.value);
+                }}
+              ></input>
             </td>
             <td>
-              <input></input>
+              <input
+                type="type"
+                onChange={(event) => {
+                  setFoodname(event.target.value);
+                }}
+              ></input>
             </td>
             <td></td>
             <td></td>
             <td></td>
             <td></td>
             <td>
-              <input></input>
+              <input
+                type="number"
+                onChange={(event) => {
+                  setFoodamount(event.target.value);
+                }}
+              ></input>
             </td>
             <td className="opration">
-              <button className="button" onClick={() => removeData(20)}>
+              <button className="button" onClick={() => addData()}>
                 Add
               </button>
             </td>
