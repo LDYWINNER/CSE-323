@@ -1,42 +1,165 @@
-import React from "react";
 import "./FoodIntakeItem.css";
+import React, { useState, useEffect } from "react";
+
+const URL = "https://jsonplaceholder.typicode.com/users";
 
 const FoodIntakeItem = () => {
+  const [foodname, setFoodname] = useState("");
+  const [foodtime, setFoodtime] = useState("");
+  const [foodamount, setFoodamount] = useState("");
+  const [foodDate, setFoodDate] = useState([
+    {
+      name: "Frozen yoghurt",
+      calories: 159,
+      fat: 6.0,
+      carbs: 24,
+      protein: 4.0,
+    },
+    {
+      name: "Ice cream sandwich",
+      calories: 237,
+      fat: 9.0,
+      carbs: 37,
+      protein: 4.3,
+    },
+    { name: "Eclair", calories: 262, fat: 16.0, carbs: 24, protein: 6.0 },
+    { name: "Cupcake", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
+    { name: "Gingerbread", calories: 356, fat: 16.0, carbs: 49, protein: 3.9 },
+  ]);
+
+  const [fooditems, setFooditems] = useState([
+    {
+      time: "12:00",
+      name: "Frozen yoghurt",
+      calories: 159,
+      fat: 6.0,
+      carbs: 24,
+      protein: 4.0,
+      amount: 1,
+    },
+    {
+      time: "16:00",
+      name: "Ice cream sandwich",
+      calories: 237,
+      fat: 9.0,
+      carbs: 37,
+      protein: 4.3,
+      amount: 1,
+    },
+    {
+      time: "18:00",
+      name: "Eclair",
+      calories: 262,
+      fat: 16.0,
+      carbs: 24,
+      protein: 6.0,
+      amount: 1,
+    },
+    {
+      time: "20:00",
+      name: "Cupcake",
+      calories: 305,
+      fat: 3.7,
+      carbs: 67,
+      protein: 4.3,
+      amount: 4,
+    },
+    {
+      time: "22:00",
+      name: "Gingerbread",
+      calories: 356,
+      fat: 16.0,
+      carbs: 49,
+      protein: 3.9,
+      amount: 1,
+    },
+  ]);
+
+  const removeData = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
+
+  const renderHeader = () => {
+    let headerElement = [
+      "Time",
+      "Name",
+      "Calories",
+      "Fat (g)",
+      "Carbs (g)",
+      "Protein (g)",
+      "Amount",
+      "Operation",
+    ];
+
+    return headerElement.map((key, index) => {
+      return <th key={index}>{key.toUpperCase()}</th>;
+    });
+  };
+
+  const renderBody = () => {
+    return (
+      fooditems &&
+      fooditems.map(({ time, name, calories, fat, carbs, protein, amount }) => {
+        return (
+          <tr key={name}>
+            <td>{time}</td>
+            <td>{name}</td>
+            <td>{calories}</td>
+            <td>{fat}</td>
+            <td>{carbs}</td>
+            <td>{protein}</td>
+            <td>{amount}</td>
+            <td className="opration">
+              <button className="button" onClick={() => removeData(name)}>
+                Delete
+              </button>
+            </td>
+          </tr>
+        );
+      })
+    );
+  };
+
   return (
     <>
-      <div className="review--somm">
-        <div className="review__title">
-          <div className="review__user">
-            <div className="review__user-image">
-              <img src="https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" />
-            </div>
-            {/* <img className = "review__user-image" src = "https://mymodernmet.com/wp/wp-content/uploads/2020/08/sommelier-shutterstock-1.jpg"> </img> */}
-            <div className="review__user-info">
-              <div className="review__user-name">{dumyReviewdata.name}</div>
-              <div className="review__user-date">
-                {dumyReviewdata.createdAt}
-              </div>
-            </div>
-            <div className="review__user-icon">
-              {" "}
-              {userstatus == 1 ? <MdWineBar /> : <div></div>}{" "}
-            </div>
-          </div>
-          <div
-            className={
-              userstatus == 1 ? "review__user-rate--somm" : "review__user-rate"
-            }
-          >
-            {" "}
-            <BsFillStarFill />
-            {dumyReviewdata.rating}{" "}
-          </div>
-        </div>
-        <div className="review__tag">{getTags(dumyReviewdata.tags)}</div>
-        <div className="review__content"> {dumyReviewdata.content} </div>
-      </div>
+      <h1 id="title">React Table</h1>
+      <table id="employee">
+        <thead>
+          <tr>{renderHeader()}</tr>
+        </thead>
+        <tbody>{renderBody()}</tbody>
+        <tbody>
+          {" "}
+          <tr key={20}>
+            <td>
+              <input></input>
+            </td>
+            <td>
+              <input></input>
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+              <input></input>
+            </td>
+            <td className="opration">
+              <button className="button" onClick={() => removeData(20)}>
+                Add
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </>
   );
 };
 
-export default Review;
+export default FoodIntakeItem;
