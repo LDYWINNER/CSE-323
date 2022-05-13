@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./CalorieIntakeResultPage.css";
-import FoodIntakeItem from "../../components/FoodIntakeItem/FoodIntakeItem";
+import FoodIntakeResultItem from "../../components/FoodIntakeResultItem/FoodIntakeItem";
 
 const CalorieIntakeResultPage = () => {
   return (
@@ -18,7 +18,7 @@ const CalorieIntakeResultPage = () => {
 
       <div className="calorieIntake">
         <div className="calorieIntake__body">
-          <FoodIntakeItem></FoodIntakeItem>
+          <FoodIntakeResultItem></FoodIntakeResultItem>
           <div className="calorieIntake__body__button">Submit</div>
         </div>
       </div>
