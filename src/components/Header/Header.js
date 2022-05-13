@@ -7,9 +7,7 @@ const Header = () => {
     <>
       <header className="header">
         <Link to="/">
-          <h1 className="header__title">
-            <b>DAA</b>
-          </h1>
+          <div className="header__title">DAA</div>
         </Link>
       </header>
     </>

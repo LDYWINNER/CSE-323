@@ -6,3 +6,15 @@
   margin-top: 0;
   background-color: var(--bg-20);
 }
+
+.main__list__font {
+  display: flex;
+  font-weight: bold;
+  margin-bottom: var(--margin-out);
+  color: var(--text-100);
+}
+
+.main__list {
+  display: flex;
+  flex-direction: column;
+}

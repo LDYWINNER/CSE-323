@@ -20,4 +20,5 @@
   text-decoration: none;
   color: var(--primary);
   -webkit-text-stroke: 1px var(--primary);
+  font-weight: bold;
 }
