@@ -2,7 +2,6 @@
   /* title */
   height: 80px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   font-size: 1.2rem;
   position: sticky;
@@ -10,6 +9,10 @@
   background-color: var(--bg-20);
   color: var(--primary);
   z-index: 500;
+  align-content: center;
+  flex-wrap: nowrap;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .header__title {
