@@ -5,8 +5,8 @@ const URL = "https://jsonplaceholder.typicode.com/users";
 
 const FoodIntakeItem = () => {
   const [foodname, setFoodname] = useState("");
-  const [foodtime, setFoodtime] = useState("");
-  const [foodamount, setFoodamount] = useState("");
+  const [foodtime, setFoodtime] = useState("00:00");
+  const [foodamount, setFoodamount] = useState(0);
   const [foodData, setFoodData] = useState([
     {
       name: "Frozen yoghurt",
@@ -62,7 +62,7 @@ const FoodIntakeItem = () => {
       fat: 3.7,
       carbs: 67,
       protein: 4.3,
-      amount: 4,
+      amount: 1,
     },
     {
       time: "22:00",
@@ -96,13 +96,16 @@ const FoodIntakeItem = () => {
         const newElement = {
           time: foodtime,
           name: foodname,
-          calories: data.calories,
-          fat: data.fat,
-          carbs: data.carbs,
-          protein: data.protein,
+          calories: data.calories * foodamount,
+          fat: data.fat * foodamount,
+          carbs: data.carbs * foodamount,
+          protein: data.protein * foodamount,
           amount: foodamount,
         };
         setFooditems((oldArray) => [...oldArray, newElement]);
+        setFoodname("");
+        setFoodtime("00:00");
+        setFoodamount(0);
       }
     }
   };
@@ -172,15 +175,16 @@ const FoodIntakeItem = () => {
             <td>
               <input
                 type="time"
+                value={foodtime}
                 onChange={(event) => {
                   setFoodtime(event.target.value);
-                  console.log(event.target.value);
                 }}
               ></input>
             </td>
             <td>
               <input
                 type="type"
+                value={foodname}
                 onChange={(event) => {
                   setFoodname(event.target.value);
                 }}
@@ -193,6 +197,7 @@ const FoodIntakeItem = () => {
             <td>
               <input
                 type="number"
+                value={foodamount}
                 onChange={(event) => {
                   setFoodamount(event.target.value);
                 }}

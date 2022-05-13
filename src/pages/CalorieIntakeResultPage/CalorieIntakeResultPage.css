@@ -1,0 +1,72 @@
+.calorieIntake {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-20);
+  justify-content: center;
+  align-content: center;
+  flex-direction: column;
+}
+
+.calorieIntake__head {
+  width: 480px;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-left: var(--margin-out);
+  margin-right: var(--margin-out);
+}
+
+.calorieIntake__head__container {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-10);
+  justify-content: center;
+  align-content: center;
+}
+
+.calorieIntake__head__title {
+  display: flex;
+  font-size: var(--size-txt);
+  font-weight: bold;
+}
+
+.calorieIntake__head__date {
+  display: inline-block;
+  margin: 0.2rem;
+  padding: 0.5rem;
+  font-weight: bold;
+  border-radius: 50px;
+  color: var(--text-100);
+  border: 0.1rem solid var(--text-100);
+}
+
+.calorieIntake__head__date__font {
+  display: flex;
+  font-size: var(--size-title);
+}
+
+.calorieIntake__head__top-left {
+  visibility: hidden;
+}
+
+.calorieIntake__body {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.calorieIntake__body__button {
+  display: inline-block;
+  margin: 0.2rem;
+  padding-top: 0.5rem;
+  padding-right: 0.7rem;
+  padding-bottom: 0.5rem;
+  padding-left: 0.7rem;
+  font-weight: bold;
+  border-radius: 50px;
+  color: var(--bg-0);
+  border: 0.1rem solid var(--primary);
+  background-color: var(--primary);
+}

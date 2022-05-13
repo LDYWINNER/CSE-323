@@ -10,6 +10,7 @@ import TableRow from "@material-ui/core/TableRow";
 import Paper from "@material-ui/core/Paper";
 import "./CalorieIntakePage.css";
 import FoodIntakeItem from "../../components/FoodIntakeItem/FoodIntakeItem";
+import { Link } from "react-router-dom";
 
 const StyledTableCell = withStyles((theme) => ({
   head: {
@@ -107,7 +108,10 @@ const CalorieIntakePage = () => {
             </Table>
           </TableContainer> */}
           <FoodIntakeItem></FoodIntakeItem>
-          <div className="calorieIntake__body__button">Next</div>
+
+          <Link to="/calorieIntakeResultPage">
+            <div className="calorieIntake__body__button">Next</div>
+          </Link>
         </div>
       </div>
     </>
