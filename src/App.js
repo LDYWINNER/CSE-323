@@ -1,27 +1,31 @@
-import "./App.css";
-import Header from "./components/Header/Header";
-import MainPage from "./pages/MainPage/MainPage";
-import CalorieIntakePage from "./pages/CalorieIntakePage/CalorieIntakePage";
-import CalorieIntakeResultPage from "./pages/CalorieIntakeResultPage/CalorieIntakeResultPage";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import './App.css';
+import Header from './components/Header/Header';
+import MainPage from './pages/MainPage/MainPage';
+import CalorieIntakePage from './pages/CalorieIntakePage/CalorieIntakePage';
+import CalorieIntakeResultPage from './pages/CalorieIntakeResultPage/CalorieIntakeResultPage';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import AlarmListPage from './pages/AlarmListPage/AlarmListPage';
+import AlarmSettingPage from './pages/AlarmSettingPage/AlarmSettingPage';
 // import Header from "./components/Header/Header";
 function App() {
-  return (
-    <Router>
-      <Header />
+	return (
+		<Router>
+			<Header />
 
-      <div className="article">
-        <Routes>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/calorieIntakePage" element={<CalorieIntakePage />} />
-          <Route
-            path="/calorieIntakeResultPage"
-            element={<CalorieIntakeResultPage />}
-          />
-        </Routes>
-      </div>
-    </Router>
-  );
+			<div className="article">
+				<Routes>
+					<Route path="/" element={<MainPage />} />
+					<Route path="/calorieIntakePage" element={<CalorieIntakePage />} />
+					<Route
+						path="/calorieIntakeResultPage"
+						element={<CalorieIntakeResultPage />}
+					/>
+					<Route path="/alarmListPage" element={<AlarmListPage />} />
+					<Route path="/alarmSettingPage" element={<AlarmSettingPage />} />
+				</Routes>
+			</div>
+		</Router>
+	);
 }
 
 export default App;
