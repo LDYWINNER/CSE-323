@@ -21,9 +21,9 @@ const MainPage = () => {
 
 				<div className='calendar__name'>Kuhn's Diet Manage Process</div>
 
-				<div class="calendar">
-  					<div class="calendar__opts">
-    				<select name="calendar__month" id="calendar__month">
+				<div className="calendar">
+  					<div className="calendar__opts">
+    				<select className="calendar__month select__button__style select__style" id="calendar__month">
       					<option>Jan</option>
       					<option>Feb</option>
       					<option>Mar</option>
@@ -38,7 +38,7 @@ const MainPage = () => {
       					<option>Dec</option>
     				</select>
 
-    				<select name="calendar__year" id="calendar__year">
+    				<select name="calendar__year" className='select__button__style select__style' id="calendar__year">
       					<option>2019</option>
       					<option>2020</option>
       					<option>2021</option>
@@ -97,9 +97,9 @@ const MainPage = () => {
   				</div>
 
   				<div class="calendar__buttons">
-    				<button class="calendar__button calendar__button--grey">Back</button>
+    				<button class="calendar__button calendar__button--grey select__button__style">Back</button>
 
-    				<button class="calendar__button calendar__button--primary">Graph View</button>
+    				<button class="calendar__button calendar__button--primary select__button__style">Graph View</button>
   				</div>
 			</div>
 

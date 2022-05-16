@@ -6,6 +6,7 @@ import CalorieIntakeResultPage from './pages/CalorieIntakeResultPage/CalorieInta
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import AlarmListPage from './pages/AlarmListPage/AlarmListPage';
 import AlarmSettingPage from './pages/AlarmSettingPage/AlarmSettingPage';
+import GraphViewPage from './pages/GraphViewPage/GraphViewPage';
 // import Header from "./components/Header/Header";
 function App() {
 	return (
@@ -15,6 +16,7 @@ function App() {
 			<div className="article">
 				<Routes>
 					<Route path="/" element={<MainPage />} />
+					<Route path="/graphViewPage" element={<GraphViewPage />}/>
 					<Route path="/calorieIntakePage" element={<CalorieIntakePage />} />
 					<Route
 						path="/calorieIntakeResultPage"
