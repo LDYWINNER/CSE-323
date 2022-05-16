@@ -4,7 +4,7 @@ import './AlarmListPage.css';
 function AlarmListPage() {
 	return (
 		<div>
-			<h1>Alarm List</h1>
+			<h1 className='page-title'>Alarm List</h1>
 			<div id="btn-add-alarm-wrapper">
 				<Link to="/alarmSettingPage">
 					<button id="btn-add-alarm">Add Alarm</button>

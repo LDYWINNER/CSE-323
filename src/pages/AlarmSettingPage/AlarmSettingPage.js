@@ -3,8 +3,8 @@ import './AlarmSettingPage.css';
 function AlarmSettingPage() {
 	return (
 		<div>
-			<div>test</div>
-			<div>test2</div>
+			<h1 className='page-title'>Alarm Setting</h1>
+			<div>test2test2test2test2test2test2test2test2test2test2test2test2</div>
 		</div>
 	);
 }

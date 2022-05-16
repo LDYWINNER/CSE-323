@@ -22,6 +22,7 @@ function App() {
 					/>
 					<Route path="/alarmListPage" element={<AlarmListPage />} />
 					<Route path="/alarmSettingPage" element={<AlarmSettingPage />} />
+					{/* <Route path="*" element={<NotFound />} /> */}
 				</Routes>
 			</div>
 		</Router>
