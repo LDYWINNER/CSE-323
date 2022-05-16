@@ -33,13 +33,41 @@ function AlarmSettingPage() {
 					</div>
 				</div>
 				<div className="setting-middle2">
-					<div>S</div>
+					<div>
+						<input type="checkbox" value="Sunday" />S
+					</div>
+
+					<div>
+						<input type="checkbox" value="Monday" />M
+					</div>
+
+					<div>
+						<input type="checkbox" value="Tuesday" />T
+					</div>
+
+					<div>
+						<input type="checkbox" value="Wednesday" />W
+					</div>
+
+					<div>
+						<input type="checkbox" value="Thrusday" />T
+					</div>
+
+					<div>
+						<input type="checkbox" value="Friday" />F
+					</div>
+
+					<div>
+						<input type="checkbox" value="Saturday" />S
+					</div>
+
+					{/* <div>S</div>
 					<div>M</div>
 					<div>T</div>
 					<div>W</div>
 					<div>T</div>
 					<div>F</div>
-					<div>S</div>
+					<div>S</div> */}
 				</div>
 				<div className="setting-bottom">
 					<div>

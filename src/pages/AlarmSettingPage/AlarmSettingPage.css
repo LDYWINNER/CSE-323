@@ -25,6 +25,11 @@
 	margin: 20px 0px 20px 0px;
 }
 
+.setting-middle2 input {
+	width: 25px;
+	height: 25px;
+}
+
 .setting-bottom {
 	display: flex;
 	justify-content: space-between;
