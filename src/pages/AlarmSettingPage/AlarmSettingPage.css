@@ -5,6 +5,30 @@
 .setting-top {
 	display: flex;
 	justify-content: space-between;
+	align-items: center;
+	gap: 30px;
+	font-size: 30px;
+}
+
+.setting-middle1 {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 15px;
+	font-size: 20px;
+}
+
+.setting-middle2 {
+	display: flex;
+	justify-content: space-between;
+	font-size: 30px;
+	margin: 20px 0px 20px 0px;
+}
+
+.setting-bottom {
+	display: flex;
+	justify-content: space-between;
+	font-size: 30px;
 }
 
 .question-types {
