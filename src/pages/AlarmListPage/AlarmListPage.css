@@ -1,3 +1,7 @@
+.alarm-list-page-wrapper button {
+	cursor: pointer;
+}
+
 .page-title {
 	text-align: right;
 }
@@ -11,14 +15,14 @@
 	cursor: pointer;
 }
 
-.alarm-box {
+#alarm-box {
 	width: 400px;
 	height: 100px;
 	display: flex;
 	justify-content: space-between;
 	background-color: whitesmoke;
 	border-radius: 15px;
-	padding: 10px;
+	padding: 20px;
 	margin-bottom: 10px;
 }
 

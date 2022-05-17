@@ -1,36 +1,71 @@
 import './AlarmSettingPage.css';
+import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 function AlarmSettingPage() {
+	const [hour, setHour] = useState();
+	const [minute, setMinute] = useState();
+	const [ampm, setAmPm] = useState();
+	const [reminder, setReminder] = useState();
+	const [title, setTitle] = useState();
+	const [days, setDays] = useState([]);
+	const [options, setOptions] = useState([]);
+
+	const onChangeHour = (event) => {
+		let inputHour = event.target.value;
+		setHour(inputHour);
+	};
+	const onChangeMinute = (event) => {
+		let inputMinute = event.target.value;
+		setMinute(inputMinute);
+	};
+	const onChangeAmPm = (event) => {
+		let inputAmPm = event.target.value;
+		setAmPm(inputAmPm);
+	};
+	const onChangeReminder = (event) => {
+		let inputReminder = event.target.value;
+		setReminder(inputReminder);
+	};
+	const onChangeTitle = (event) => {
+		let inputTitle = event.target.value;
+		setTitle(inputTitle);
+	};
+
+	const handleAddAlarm = () => {
+		console.log('hello');
+	};
+
 	return (
 		<div>
 			<h1 className="page-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
-					<div className="hour">1</div>
+					<input type="text" className="hour" onChange={onChangeHour} />
 					<div>:</div>
-					<div className="minute">38</div>
+					<input type="text" className="minute" onChange={onChangeMinute} />
 					<div className="AMPM-chooser">
-						<select className="AMPM-chooser">
+						<select className="AMPM-chooser" onChange={onChangeAmPm}>
 							<option value="AM">AM</option>
 							<option value="PM">PM</option>
 						</select>
 					</div>
 					<div>Reminder</div>
-					<div className="hour">3</div>
+					<input type="text" className="reminder" onChange={onChangeReminder} />
 					<div>minutes</div>
 				</div>
 				<div className="setting-middle1">
 					<div style={{ width: '140px' }}>Alarm Title</div>
-					<div
+					<input
+						type="text"
+						onChange={onChangeTitle}
 						style={{
 							backgroundColor: 'white',
 							width: '100%',
 							padding: '8px',
 							borderRadius: '5px',
 						}}
-					>
-						Eat Breakfast
-					</div>
+					/>
 				</div>
 				<div className="setting-middle2">
 					<div>
@@ -55,7 +90,7 @@ function AlarmSettingPage() {
 						<input type="checkbox" value="Saturday" />S
 					</div>
 				</div>
-				<div className="setting-bottom">
+				<div className="setting-middle3">
 					<div>
 						<input
 							type="checkbox"
@@ -72,6 +107,34 @@ function AlarmSettingPage() {
 						/>
 						Show Nutrients
 					</div>
+				</div>
+				<div className="setting-bottom">
+					{/* <Link to="/alarmListPage"> */}
+					{/* <Link
+						to={{
+							pathname: '/alarmListPage',
+							state: {
+								hour: hour,
+								minute: minute,
+								ampm: ampm,
+								reminder: reminder,
+								title: title,
+							},
+						}}
+					> */}
+					<Link
+						to="/alarmListPage"
+						state={{
+							hour: hour,
+							minute: minute,
+							ampm: ampm,
+							reminder: reminder,
+							title: title,
+							// handleAddAlarm: handleAddAlarm,
+						}}
+					>
+						<button className="btn-save-setting">SAVE</button>
+					</Link>
 				</div>
 			</div>
 		</div>
