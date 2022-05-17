@@ -82,7 +82,9 @@ const MainPage = () => {
       					<div class="calendar__date calendar__date--selected calendar__date--first-date"><span>18</span></div>
       					<div class="calendar__date calendar__date--selected"><span>19</span></div>
       					<div class="calendar__date calendar__date--selected"><span>20</span></div>
-      					<div class="calendar__date calendar__date--selected calendar__date--last-date calendar__date--range-end"><span>21</span></div>
+						<Link to="/calorieIntakePage">
+							<div class="calendar__date calendar__date--selected calendar__date--last-date calendar__date--range-end"><span>21</span></div>
+						</Link>
       					<div class="calendar__date"><span>22</span></div>
       					<div class="calendar__date"><span>23</span></div>
       					<div class="calendar__date"><span>24</span></div>
@@ -98,9 +100,10 @@ const MainPage = () => {
 
   				<div class="calendar__buttons">
     				<button class="calendar__button calendar__button--grey select__button__style">Back</button>
-
-    				<button class="calendar__button calendar__button--primary select__button__style">Graph View</button>
-  				</div>
+					<Link to="/graphViewPage">
+    					<button class="calendar__button calendar__button--primary select__button__style">Graph View</button>
+					</Link>
+				</div>
 			</div>
 
 			</main>

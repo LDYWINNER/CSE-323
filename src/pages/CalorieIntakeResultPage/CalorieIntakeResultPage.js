@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./CalorieIntakeResultPage.css";
 import FoodIntakeResultItem from "../../components/FoodIntakeResultItem/FoodIntakeItem";
+import { Link } from 'react-router-dom';
 
 const CalorieIntakeResultPage = () => {
   return (
@@ -19,7 +20,9 @@ const CalorieIntakeResultPage = () => {
       <div className="calorieIntake">
         <div className="calorieIntake__body">
           <FoodIntakeResultItem></FoodIntakeResultItem>
-          <div className="calorieIntake__body__button">Submit</div>
+          <Link to="/">
+            <div className="calorieIntake__body__button">Submit</div>
+          </Link>
         </div>
       </div>
     </>
