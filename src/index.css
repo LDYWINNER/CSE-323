@@ -4,6 +4,7 @@
 }
 #root {
 	width: -webkit-fill-available;
+	background-color: var(--bg-20);
 }
 :root {
 	--primary: rgba(0, 128, 0, 1);

@@ -6,9 +6,9 @@ function AlarmSettingPage() {
 			<h1 className="page-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
-					<div>1</div>
+					<div className="hour">1</div>
 					<div>:</div>
-					<div>38</div>
+					<div className="minute">38</div>
 					<div className="AMPM-chooser">
 						<select className="AMPM-chooser">
 							<option value="AM">AM</option>
@@ -16,7 +16,7 @@ function AlarmSettingPage() {
 						</select>
 					</div>
 					<div>Reminder</div>
-					<div>3</div>
+					<div className="hour">3</div>
 					<div>minutes</div>
 				</div>
 				<div className="setting-middle1">
@@ -36,38 +36,24 @@ function AlarmSettingPage() {
 					<div>
 						<input type="checkbox" value="Sunday" />S
 					</div>
-
 					<div>
 						<input type="checkbox" value="Monday" />M
 					</div>
-
 					<div>
 						<input type="checkbox" value="Tuesday" />T
 					</div>
-
 					<div>
 						<input type="checkbox" value="Wednesday" />W
 					</div>
-
 					<div>
 						<input type="checkbox" value="Thrusday" />T
 					</div>
-
 					<div>
 						<input type="checkbox" value="Friday" />F
 					</div>
-
 					<div>
 						<input type="checkbox" value="Saturday" />S
 					</div>
-
-					{/* <div>S</div>
-					<div>M</div>
-					<div>T</div>
-					<div>W</div>
-					<div>T</div>
-					<div>F</div>
-					<div>S</div> */}
 				</div>
 				<div className="setting-bottom">
 					<div>

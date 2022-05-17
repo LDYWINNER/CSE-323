@@ -1,24 +1,40 @@
 .header {
-  /* title */
-  height: 80px;
-  display: flex;
-  align-items: center;
-  font-size: 1.2rem;
-  position: sticky;
-  top: 0;
-  background-color: var(--bg-20);
-  color: var(--primary);
-  z-index: 500;
-  align-content: center;
-  flex-wrap: nowrap;
-  flex-direction: column;
-  justify-content: center;
+	/* title */
+	height: 80px;
+	display: flex;
+	align-items: center;
+	font-size: 1.2rem;
+	position: sticky;
+	top: 0;
+	background-color: var(--bg-20);
+	color: var(--primary);
+	z-index: 500;
+	align-content: center;
+	flex-wrap: nowrap;
+	flex-direction: column;
+	justify-content: center;
 }
 
 .header__title {
-  font-size: 2rem;
-  text-decoration: none;
-  color: var(--primary);
-  -webkit-text-stroke: 1px var(--primary);
-  font-weight: bold;
+	font-size: 2rem;
+	text-decoration: none;
+	color: var(--primary);
+	-webkit-text-stroke: 1px var(--primary);
+	font-weight: bold;
+	text-align-last: center;
+}
+
+.header_menu {
+	display: flex;
+	gap: 50px;
+}
+
+.header_menu button {
+	border: none;
+	background-color: rgb(216, 223, 212);
+	font-size: large;
+	font-weight: bold;
+	padding: 5px 10px 5px 10px;
+	border-radius: 5px;
+	cursor: pointer;
 }

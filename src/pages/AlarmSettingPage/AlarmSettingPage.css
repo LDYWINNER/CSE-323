@@ -2,6 +2,22 @@
 	text-align: right;
 }
 
+.setting-wrapper {
+	background-color: whitesmoke;
+	border-radius: 15px;
+	padding: 20px 20px 30px 20px;
+}
+.hour {
+	background-color: rgb(225, 225, 225);
+	padding: 5px 15px 5px 15px;
+	border-radius: 5px;
+}
+.minute {
+	background-color: rgb(225, 225, 225);
+	padding: 5px;
+	border-radius: 5px;
+}
+
 .setting-top {
 	display: flex;
 	justify-content: space-between;
