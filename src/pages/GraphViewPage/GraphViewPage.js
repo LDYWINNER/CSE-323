@@ -54,8 +54,8 @@ const GraphViewPage = () => {
 
             <div style={styles.chartComponentsContainer}>
                 <div/>
-                <ChartTitle text="Calorie Intake per Day of the Week"/>
-                <Label text="Calorie Intake" rotate/>
+                <ChartTitle text="Nutrient Intake per Day of the Week"/>
+                <Label text="Nutrient Intake" rotate/>
                 <div style={styles.chartWrapper}>
                     <LineChart
                         width={500 }
