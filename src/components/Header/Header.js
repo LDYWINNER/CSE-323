@@ -8,12 +8,18 @@ const Header = () => {
 			<header className="header">
 				<Link to="/">
 					<div className="header__title">DAA</div>
-					<div className="header_menu">
-						<button>Set Goal</button>
-						<button>Alarm</button>
-						<button>Manage</button>
-					</div>
 				</Link>
+				<div className="header_menu">
+					<Link to="/calorieIntakePage">
+						<button>Calculate</button>
+					</Link>
+					<Link to="/alarmListPage">
+						<button>Alarm</button>
+					</Link>
+					<Link to="/">
+						<button>Manage</button>
+					</Link>
+				</div>
 			</header>
 		</>
 	);
