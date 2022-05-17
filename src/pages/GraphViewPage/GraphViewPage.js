@@ -60,7 +60,7 @@ const GraphViewPage = () => {
                     <LineChart
                         width={500 }
                         height={300}
-                        data={calorie_data}
+                        data={nutrient_data}
                         horizontalGuides={1}
                         precision={2}
                         verticalGuides={1}
@@ -69,7 +69,7 @@ const GraphViewPage = () => {
                 <div/>
             <Label text="Days of the Week"/>
             </div>
-            
+
             <div className='graphview__buttons'>
             <Link to="/">
                 <button className='graphview__button'>Calendar View</button>
