@@ -1,13 +1,34 @@
 import { Link, useLocation } from 'react-router-dom';
+import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage() {
-	const alarm_box = document.getElementById('alarm-box');
+	// const alarm_box = document.getElementById('alarm-box');
 	let location = useLocation();
-	let userInputSetting = location.state;
-	console.log(userInputSetting);
-	// data.handleAddAlarm();
-	// console.log(data.hour);
+	let inputSetting = location.state;
+	console.table(inputSetting);
+	// console.table(inputSetting.alarmSettings);
+
+	const renderAlarmBox = () => {
+		return <AlarmBox />;
+	};
+
+	// const renderBody = () => {
+	// 	return (
+	// 		fooditems &&
+	// 		fooditems.map(({ dailynurient, calories, fat, carbs, protein }) => {
+	// 			return (
+	// 				<tr>
+	// 					<td>{dailynurient}</td>
+	// 					<td>{calories}</td>
+	// 					<td>{fat}</td>
+	// 					<td>{carbs}</td>
+	// 					<td>{protein}</td>
+	// 				</tr>
+	// 			);
+	// 		})
+	// 	);
+	// };
 
 	return (
 		<div className="alarm-list-page-wrapper">
@@ -19,31 +40,8 @@ function AlarmListPage() {
 			</div>
 
 			<div className="alarm-list">
-				<div id="alarm-box">
-					<div className="list-left">
-						<div id="time">08:17 AM</div>
-						<div id="btn-on-off">
-							<button id="btn-on">ON</button>
-							<button id="btn-on">OFF</button>
-						</div>
-					</div>
-					<div className="list-middle">
-						<div id="title">
-							<div>Eat Breakfast</div>
-						</div>
-						<div id="date">
-							<div>M W F</div>
-						</div>
-					</div>
-					<div className="list-right">
-						<Link to="/alarmSettingPage">
-							<button id="btn-setting">Setting</button>
-						</Link>
-						<button id="btn-delete" onClick={() => alarm_box.remove()}>
-							Delete
-						</button>
-					</div>
-				</div>
+				Click the Add Alarm button to add the alarm
+				{renderAlarmBox()}
 			</div>
 		</div>
 	);
