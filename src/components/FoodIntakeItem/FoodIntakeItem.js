@@ -26,6 +26,7 @@ const FoodIntakeItem = () => {
     { name: "Eclair", calories: 262, fat: 16.0, carbs: 24, protein: 6.0 },
     { name: "Cupcake", calories: 305, fat: 3.7, carbs: 67, protein: 4.3 },
     { name: "Gingerbread", calories: 356, fat: 16.0, carbs: 49, protein: 3.9 },
+    { name: "cake", calories: 200, fat: 1.0, carbs: 49, protein: 3.9 },
   ]);
 
   const [fooditems, setFooditems] = useState([
@@ -97,10 +98,10 @@ const FoodIntakeItem = () => {
         const newElement = {
           time: foodtime,
           name: foodname,
-          calories: data.calories * foodamount,
-          fat: data.fat * foodamount,
-          carbs: data.carbs * foodamount,
-          protein: data.protein * foodamount,
+          calories: data.calories,
+          fat: data.fat,
+          carbs: data.carbs,
+          protein: data.protein,
           amount: foodamount,
         };
         setFooditems((oldArray) => [...oldArray, newElement]);
@@ -138,6 +139,37 @@ const FoodIntakeItem = () => {
     });
   };
 
+  const addAmount = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      } else {
+        let newitem = item;
+        newitem.amount = newitem.amount + 1;
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
+
+  const removeAmount = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      } else {
+        let newitem = item;
+        if (newitem.amount !== 1) {
+          newitem.amount = newitem.amount - 1;
+        }
+
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
+
   const renderBody = () => {
     return (
       fooditems &&
@@ -146,12 +178,24 @@ const FoodIntakeItem = () => {
           <tr key={name}>
             <td>{time}</td>
             <td>{name}</td>
-            <td>{Math.ceil(calories)}kcal</td>
-            <td>{Math.ceil(fat)}g</td>
-            <td>{Math.ceil(carbs)}g</td>
-            <td>{Math.ceil(protein)}g</td>
+            <td>{Math.ceil(calories) * amount}</td>
+            <td>{Math.ceil(fat) * amount}g</td>
+            <td>{Math.ceil(carbs) * amount}g</td>
+            <td>{Math.ceil(protein) * amount}g</td>
             <td>
-              <div className="foodIntakeItem_ammount_table">{amount}</div>{" "}
+              <div className="foodIntakeItem_ammount_table">
+                <MdAdd
+                  className="foodIntakeItem_puls_icon"
+                  onClick={() => addAmount(name)}
+                />
+                {amount}{" "}
+                <MdRemove
+                  className="foodIntakeItem_minus_icon"
+                  onClick={() => {
+                    removeAmount(name);
+                  }}
+                />
+              </div>{" "}
             </td>
             <td className="opration">
               <button className="button" onClick={() => removeData(name)}>
