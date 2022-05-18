@@ -98,7 +98,7 @@ function App() {
       amount: 1,
     },
   ];
-  let calorieRecords = { 20220520: calorieRecord, 20220521: [] };
+  let calorieRecords = { "2022.05.21": calorieRecord, "2022.05.22": [] };
   const [data, setData] = useState({
     foodData,
     userData,
