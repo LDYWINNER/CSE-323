@@ -146,10 +146,10 @@ const FoodIntakeItem = () => {
           <tr key={name}>
             <td>{time}</td>
             <td>{name}</td>
-            <td>{calories}kcal</td>
-            <td>{fat}g</td>
-            <td>{carbs}g</td>
-            <td>{protein}g</td>
+            <td>{Math.ceil(calories)}kcal</td>
+            <td>{Math.ceil(fat)}g</td>
+            <td>{Math.ceil(carbs)}g</td>
+            <td>{Math.ceil(protein)}g</td>
             <td>
               <div className="foodIntakeItem_ammount_table">{amount}</div>{" "}
             </td>
