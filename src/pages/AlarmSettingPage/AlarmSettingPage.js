@@ -122,6 +122,16 @@ function AlarmSettingPage() {
 							},
 						}}
 					> */}
+					{/* <Link
+						to="/alarmListPage"
+						state={{
+							hour: hour,
+							minute: minute,
+							ampm: ampm,
+							reminder: reminder,
+							title: title,
+						}}
+					> */}
 					<Link
 						to="/alarmListPage"
 						state={{
@@ -130,7 +140,10 @@ function AlarmSettingPage() {
 							ampm: ampm,
 							reminder: reminder,
 							title: title,
-							// handleAddAlarm: handleAddAlarm,
+							days: days,
+							options: options,
+							// saved: true,
+							isSaveClicked: true,
 						}}
 					>
 						<button className="btn-save-setting">SAVE</button>

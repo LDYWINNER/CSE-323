@@ -2,11 +2,10 @@ import { Link, useLocation } from 'react-router-dom';
 import './AlarmListPage.css';
 
 function AlarmListPage() {
-	// const data = location.state.data;
 	const alarm_box = document.getElementById('alarm-box');
 	let location = useLocation();
-	let data = location.state;
-	console.log(data);
+	let userInputSetting = location.state;
+	console.log(userInputSetting);
 	// data.handleAddAlarm();
 	// console.log(data.hour);
 
