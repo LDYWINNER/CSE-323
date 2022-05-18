@@ -7,13 +7,12 @@
   flex-direction: column;
 }
 
-.calorieIntake__head {
+.calorieIntake__header {
+  margin-bottom: var(--margin-out);
   display: flex;
   align-items: center;
   flex-direction: row;
   justify-content: space-between;
-  margin-left: var(--margin-out);
-  margin-right: var(--margin-out);
 }
 
 .calorieIntake__head__container {
@@ -31,13 +30,13 @@
 }
 
 .calorieIntake__head__date {
-  display: inline-block;
-  margin: 0.2rem;
-  padding: 0.5rem;
+  align-self: flex-end;
+  /* display: inline-block; */
+  margin-right: var(--margin-out);
+  /* padding: 0.5rem; */
   font-weight: bold;
-  border-radius: 50px;
+  /* border-radius: 50px; */
   color: var(--text-100);
-  border: 0.1rem solid var(--text-100);
 }
 
 .calorieIntake__head__date__font {
@@ -67,4 +66,83 @@
   color: var(--bg-0);
   border: 0.1rem solid var(--primary);
   background-color: var(--primary);
+}
+
+.calorieIntake__body__header {
+  width: 360px;
+  margin-bottom: 10px;
+  padding: 10px 20px 10px 20px;
+  display: flex;
+  border-radius: 10px;
+  border: 1px solid;
+  background-color: var(--bg-100);
+  border-color: var(--text-100);
+  flex-direction: row;
+  gap: 20px;
+}
+
+.calorieIntake__body__header_item {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.calorieIntake__body_item_container {
+  width: 360px;
+  padding: 20px 20px 20px 20px;
+  display: flex;
+  margin-bottom: 10px;
+  border-radius: 20px;
+  border: 1px solid;
+  background-color: var(--bg-20);
+  border-color: var(--text-100);
+  flex-direction: row;
+  gap: 20px;
+}
+
+.calorieIntake__body_foodIntakeItem_puls_icon {
+  font-size: 1rem;
+  margin-right: 5px;
+  margin-left: 10px;
+}
+
+.calorieIntake__body_foodIntakeItem_minus_icon {
+  font-size: 1rem;
+  margin-left: 5px;
+}
+
+.calorieIntake__body_foodIntakeItem_icon {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.calorieIntake__body_foodIntakeItem_time_input_style {
+  width: 45px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  background-color: var(--bg-20);
+  border: 0;
+  padding-top: 2;
+}
+
+.calorieIntake__body_foodIntakeItem_ammount_table {
+  width: 45px;
+  display: flex;
+  font-weight: bold;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.calorieIntake__body_foodIntakeItem_text_input_style {
+  width: 50px;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: var(--bg-20);
+  border: 0;
+  padding-top: 2;
+  text-align: center;
 }
