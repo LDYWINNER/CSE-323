@@ -18,19 +18,22 @@ body {
 }
 
 #employee td {
+  font-size: 1rem;
+  vertical-align: middle;
+  width: 10px;
+  font-weight: bold;
+  text-align: center;
   border: 1px solid #ddd;
-  padding: 12px;
+  padding: 4px;
 }
 
 .center {
   margin: 0 auto;
 }
 #employee th {
+  font-size: 1rem;
+  vertical-align: middle;
   border: 1px solid #ddd;
-  padding: 12px;
-}
-
-#employee th {
   padding: 10px;
   text-align: center;
   background-color: #4caf50;
@@ -56,4 +59,42 @@ body {
 
 .button:active {
   border: 1px solid blue;
+}
+
+.foodIntakeItem_ammount_table {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.foodIntakeItem_time_input_style {
+  font-size: 0.9rem;
+  font-weight: bold;
+  background-color: var(--bg-20);
+  border: 0;
+  padding-top: 2;
+  text-align: center;
+}
+
+.foodIntakeItem_text_input_style {
+  width: 100%;
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: var(--bg-20);
+  border: 0;
+  padding-top: 2;
+  text-align: center;
+}
+
+.foodIntakeItem_puls_icon {
+  margin-right: 5px;
+}
+
+.foodIntakeItem_minus_icon {
+  margin-left: 5px;
+}
+
+.foodIntakeItem_icon {
+  margin-left: 5px;
+  margin-right: 5px;
 }

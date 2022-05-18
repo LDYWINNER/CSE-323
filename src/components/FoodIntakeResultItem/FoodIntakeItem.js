@@ -161,7 +161,7 @@ const FoodIntakeResultItem = () => {
   return (
     <>
       <h1 id="title">React Table</h1>
-      <table id="employee">
+      <table id="food">
         <thead>
           <tr>{renderHeader()}</tr>
         </thead>

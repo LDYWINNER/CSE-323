@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./CalorieIntakeResultPage.css";
 import FoodIntakeResultItem from "../../components/FoodIntakeResultItem/FoodIntakeItem";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 
 const CalorieIntakeResultPage = () => {
   return (

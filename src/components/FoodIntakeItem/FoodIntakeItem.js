@@ -1,5 +1,6 @@
 import "./FoodIntakeItem.css";
 import React, { useState, useEffect } from "react";
+import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
 
 const URL = "https://jsonplaceholder.typicode.com/users";
 
@@ -125,9 +126,9 @@ const FoodIntakeItem = () => {
       "Time",
       "Name",
       "Calories",
-      "Fat (g)",
-      "Carbs (g)",
-      "Protein (g)",
+      "Fat",
+      "Carbs",
+      "Protein",
       "Amount",
       "Operation",
     ];
@@ -145,11 +146,13 @@ const FoodIntakeItem = () => {
           <tr key={name}>
             <td>{time}</td>
             <td>{name}</td>
-            <td>{calories}</td>
-            <td>{fat}</td>
-            <td>{carbs}</td>
-            <td>{protein}</td>
-            <td>{amount}</td>
+            <td>{calories}kcal</td>
+            <td>{fat}g</td>
+            <td>{carbs}g</td>
+            <td>{protein}g</td>
+            <td>
+              <div className="foodIntakeItem_ammount_table">{amount}</div>{" "}
+            </td>
             <td className="opration">
               <button className="button" onClick={() => removeData(name)}>
                 Delete
@@ -174,6 +177,7 @@ const FoodIntakeItem = () => {
           <tr key={20}>
             <td>
               <input
+                className="foodIntakeItem_time_input_style"
                 type="time"
                 value={foodtime}
                 onChange={(event) => {
@@ -183,6 +187,7 @@ const FoodIntakeItem = () => {
             </td>
             <td>
               <input
+                className="foodIntakeItem_text_input_style"
                 type="type"
                 value={foodname}
                 onChange={(event) => {
@@ -195,13 +200,29 @@ const FoodIntakeItem = () => {
             <td></td>
             <td></td>
             <td>
-              <input
+              <div className="foodIntakeItem_ammount_table">
+                <MdAdd
+                  className="foodIntakeItem_puls_icon"
+                  onClick={() => setFoodamount(foodamount + 1)}
+                />
+                {foodamount}{" "}
+                <MdRemove
+                  className="foodIntakeItem_minus_icon"
+                  onClick={() => {
+                    if (foodamount !== 0) {
+                      setFoodamount(foodamount - 1);
+                    }
+                  }}
+                />
+              </div>{" "}
+              {/* <input
+                className="foodIntakeItem_input_style"
                 type="number"
                 value={foodamount}
                 onChange={(event) => {
                   setFoodamount(event.target.value);
                 }}
-              ></input>
+              ></input> */}
             </td>
             <td className="opration">
               <button className="button" onClick={() => addData()}>
