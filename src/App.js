@@ -107,9 +107,12 @@ function App() {
 		calorieRecords,
 	});
 
+	const [alarmSettings, setAlarmSettings] = useState([]);
+
 	return (
 		<Router>
 			<Header />
+
 			<div className="article">
 				<Routes>
 					<Route path="/" element={<MainPage />} />
@@ -125,8 +128,24 @@ function App() {
 						path="/calorieIntakePage/:date"
 						element={<CalorieIntakePage data={data} setData={setData} />}
 					/>
-					<Route path="/alarmListPage" element={<AlarmListPage />} />
-					<Route path="/alarmSettingPage" element={<AlarmSettingPage />} />
+					<Route
+						path="/alarmListPage"
+						element={
+							<AlarmListPage
+								alarmSettings={alarmSettings}
+								setAlarmSettings={setAlarmSettings}
+							/>
+						}
+					/>
+					<Route
+						path="/alarmSettingPage"
+						element={
+							<AlarmSettingPage
+								alarmSettings={alarmSettings}
+								setAlarmSettingssetAlarmSettings={setAlarmSettings}
+							/>
+						}
+					/>
 					{/* <Route path="*" element={<NotFound />} /> */}
 				</Routes>
 			</div>

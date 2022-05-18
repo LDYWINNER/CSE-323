@@ -2,7 +2,7 @@ import './AlarmSettingPage.css';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
-function AlarmSettingPage() {
+function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [hour, setHour] = useState();
 	const [minute, setMinute] = useState();
 	const [ampm, setAmPm] = useState();
@@ -32,9 +32,33 @@ function AlarmSettingPage() {
 		setTitle(inputTitle);
 	};
 
-	const handleAddAlarm = () => {
-		console.log('hello');
+	const onClickDay = (event) => {
+		let clickedDays = [...days, event.target.value];
+		setDays(clickedDays);
 	};
+
+	const onClickOption = (event) => {
+		let clickedOptions = [...options, event.target.value];
+		setOptions(clickedOptions);
+	};
+
+	let alarmSetting = {
+		hour: hour,
+		minute: minute,
+		ampm: ampm,
+		reminder: reminder,
+		title: title,
+		days: days,
+		options: options,
+	};
+
+	// const addAlarmSetting = (alarmSetting) => {
+	// 	if (alarmSettings) {
+	// 		setAlarmSettings(alarmSetting);
+	// 	} else {
+	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	}
+	// };
 
 	return (
 		<div>
@@ -69,25 +93,25 @@ function AlarmSettingPage() {
 				</div>
 				<div className="setting-middle2">
 					<div>
-						<input type="checkbox" value="Sunday" />S
+						<input type="checkbox" value="Sunday" onClick={onClickDay} />S
 					</div>
 					<div>
-						<input type="checkbox" value="Monday" />M
+						<input type="checkbox" value="Monday" onClick={onClickDay} />M
 					</div>
 					<div>
-						<input type="checkbox" value="Tuesday" />T
+						<input type="checkbox" value="Tuesday" onClick={onClickDay} />T
 					</div>
 					<div>
-						<input type="checkbox" value="Wednesday" />W
+						<input type="checkbox" value="Wednesday" onClick={onClickDay} />W
 					</div>
 					<div>
-						<input type="checkbox" value="Thrusday" />T
+						<input type="checkbox" value="Thrusday" onClick={onClickDay} />T
 					</div>
 					<div>
-						<input type="checkbox" value="Friday" />F
+						<input type="checkbox" value="Friday" onClick={onClickDay} />F
 					</div>
 					<div>
-						<input type="checkbox" value="Saturday" />S
+						<input type="checkbox" value="Saturday" onClick={onClickDay} />S
 					</div>
 				</div>
 				<div className="setting-middle3">
@@ -96,6 +120,7 @@ function AlarmSettingPage() {
 							type="checkbox"
 							value="snooze"
 							style={{ width: '25px', height: '25px' }}
+							onClick={onClickOption}
 						/>
 						Snooze on Holiday
 					</div>
@@ -104,49 +129,33 @@ function AlarmSettingPage() {
 							type="checkbox"
 							value="nutrients"
 							style={{ width: '25px', height: '25px' }}
+							onClick={onClickOption}
 						/>
 						Show Nutrients
 					</div>
 				</div>
 				<div className="setting-bottom">
-					{/* <Link to="/alarmListPage"> */}
-					{/* <Link
-						to={{
-							pathname: '/alarmListPage',
-							state: {
-								hour: hour,
-								minute: minute,
-								ampm: ampm,
-								reminder: reminder,
-								title: title,
-							},
-						}}
-					> */}
-					{/* <Link
-						to="/alarmListPage"
-						state={{
-							hour: hour,
-							minute: minute,
-							ampm: ampm,
-							reminder: reminder,
-							title: title,
-						}}
-					> */}
 					<Link
 						to="/alarmListPage"
 						state={{
-							hour: hour,
-							minute: minute,
-							ampm: ampm,
-							reminder: reminder,
-							title: title,
-							days: days,
-							options: options,
+							// hour: hour,
+							// minute: minute,
+							// ampm: ampm,
+							// reminder: reminder,
+							// title: title,
+							// days: days,
+							// options: options,
 							// saved: true,
 							isSaveClicked: true,
+							alarmSetting: alarmSetting,
 						}}
 					>
-						<button className="btn-save-setting">SAVE</button>
+						<button
+							className="btn-save-setting"
+							// onClick={addAlarmSetting(alarmSetting)}
+						>
+							SAVE
+						</button>
 					</Link>
 				</div>
 			</div>

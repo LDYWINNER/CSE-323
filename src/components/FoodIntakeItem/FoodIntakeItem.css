@@ -1,100 +1,100 @@
-@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap');
 
 body {
-  font-family: "Quicksand", sans-serif;
-  display: flex;
-  justify-content: center;
-  padding: 0;
-  color: #4d4d4d;
+	font-family: 'Quicksand', sans-serif;
+	display: flex;
+	justify-content: center;
+	padding: 0;
+	color: #4d4d4d;
 }
 
 #title {
-  text-align: center;
+	text-align: center;
 }
 
 #employee {
-  border-collapse: collapse;
-  border: 3px solid #ddd;
+	border-collapse: collapse;
+	border: 3px solid #ddd;
 }
 
 #employee td {
-  font-size: 1rem;
-  vertical-align: middle;
-  width: 10px;
-  font-weight: bold;
-  text-align: center;
-  border: 1px solid #ddd;
-  padding: 4px;
+	font-size: 1rem;
+	vertical-align: middle;
+	width: 10px;
+	font-weight: bold;
+	text-align: center;
+	border: 1px solid #ddd;
+	padding: 4px;
 }
 
 .center {
-  margin: 0 auto;
+	margin: 0 auto;
 }
 #employee th {
-  font-size: 1rem;
-  vertical-align: middle;
-  border: 1px solid #ddd;
-  padding: 10px;
-  text-align: center;
-  background-color: #4caf50;
-  color: white;
+	font-size: 1rem;
+	vertical-align: middle;
+	border: 1px solid #ddd;
+	padding: 10px;
+	text-align: center;
+	background-color: #4caf50;
+	color: white;
 }
 
 .opration {
-  text-align: center;
+	text-align: center;
 }
 
 .button {
-  border: none;
-  outline: none;
-  font-size: 11px;
-  font-family: "Quicksand", sans-serif;
-  color: #f44336;
-  padding: 3px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-  border: 1px solid #f44336;
-  background-color: transparent;
+	border: none;
+	outline: none;
+	font-size: 11px;
+	font-family: 'Quicksand', sans-serif;
+	color: #f44336;
+	padding: 3px 10px;
+	border-radius: 8px;
+	cursor: pointer;
+	border: 1px solid #f44336;
+	background-color: transparent;
 }
 
 .button:active {
-  border: 1px solid blue;
+	border: 1px solid blue;
 }
 
 .foodIntakeItem_ammount_table {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
 }
 
 .foodIntakeItem_time_input_style {
-  font-size: 0.9rem;
-  font-weight: bold;
-  background-color: var(--bg-20);
-  border: 0;
-  padding-top: 2;
-  text-align: center;
+	font-size: 0.9rem;
+	font-weight: bold;
+	background-color: var(--bg-20);
+	border: 0;
+	padding-top: 2;
+	text-align: center;
 }
 
 .foodIntakeItem_text_input_style {
-  width: 100%;
-  font-size: 1rem;
-  font-weight: bold;
-  background-color: var(--bg-20);
-  border: 0;
-  padding-top: 2;
-  text-align: center;
+	width: 100%;
+	font-size: 1rem;
+	font-weight: bold;
+	background-color: var(--bg-20);
+	border: 0;
+	padding-top: 2;
+	text-align: center;
 }
 
-.foodIntakeItem_puls_icon {
-  margin-right: 5px;
+.foodIntakeItem_plus_icon {
+	margin-right: 5px;
 }
 
 .foodIntakeItem_minus_icon {
-  margin-left: 5px;
+	margin-left: 5px;
 }
 
 .foodIntakeItem_icon {
-  margin-left: 5px;
-  margin-right: 5px;
+	margin-left: 5px;
+	margin-right: 5px;
 }
