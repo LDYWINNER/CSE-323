@@ -1,5 +1,5 @@
 import "./FoodIntakeItem.css";
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
 
 const URL = "https://jsonplaceholder.typicode.com/users";
