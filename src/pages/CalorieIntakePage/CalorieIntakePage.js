@@ -21,7 +21,10 @@ const CalorieIntakePage = () => {
             1
             <MdRemove className="calorieIntake__body_foodIntakeItem_minus_icon" />
           </div>
-          <div className="calorieIntake__body__header_item">Operation</div>
+          <div className="calorieIntake__body__header_item">
+            {" "}
+            <MdDeleteOutline className="calorieIntake__body_foodIntakeItem_delete_icon" />
+          </div>
         </div>
       );
     }
@@ -59,16 +62,24 @@ const CalorieIntakePage = () => {
               {displayItems()}
 
               <div className="calorieIntake__body_item_container">
-                <input className="calorieIntake__body_foodIntakeItem_time_input_style" />
-                <input className="calorieIntake__body_foodIntakeItem_time_input_style" />
-                <div className="calorieIntake__body__header_item">240kcal</div>
+                <input
+                  type="type"
+                  placeholder="00:00"
+                  className="calorieIntake__body_foodIntakeItem_time_input_style"
+                />
+                <input
+                  type="type"
+                  placeholder="Name"
+                  className="calorieIntake__body_foodIntakeItem_time_input_style"
+                />
+                <div className="calorieIntake__body__header_item"></div>
                 <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
                   <MdAdd className="calorieIntake__body_foodIntakeItem_puls_icon" />
                   1
                   <MdRemove className="calorieIntake__body_foodIntakeItem_minus_icon" />
                 </div>
                 <div className="calorieIntake__body__header_item">
-                  Operation
+                  <div className="calorieIntake__body_button">ADD</div>
                 </div>
               </div>
 

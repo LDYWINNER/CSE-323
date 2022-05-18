@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap");
+
 .calorieIntake {
   display: flex;
   align-items: center;
@@ -88,6 +90,14 @@
   font-size: 1rem;
 }
 
+.calorieIntake__body_foodIntakeItem_delete_icon {
+  margin-left: 9px;
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
 .calorieIntake__body_item_container {
   width: 360px;
   padding: 20px 20px 20px 20px;
@@ -99,6 +109,7 @@
   border-color: var(--text-100);
   flex-direction: row;
   gap: 20px;
+  align-items: center;
 }
 
 .calorieIntake__body_foodIntakeItem_puls_icon {
@@ -124,13 +135,12 @@
   font-size: 1rem;
   font-size: 0.9rem;
   font-weight: bold;
-  background-color: var(--bg-20);
+  background-color: var(--bg-10);
   border: 0;
   padding-top: 2;
 }
 
 .calorieIntake__body_foodIntakeItem_ammount_table {
-  width: 45px;
   display: flex;
   font-weight: bold;
   justify-content: center;
@@ -145,4 +155,30 @@
   border: 0;
   padding-top: 2;
   text-align: center;
+}
+
+.calorieIntake__body_button {
+  margin-left: 15px;
+  outline: none;
+  font-size: 11px;
+  font-family: "Quicksand", sans-serif;
+  padding: 3px 33px 3px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--bg-0);
+  border: 0.1rem solid var(--primary);
+  background-color: var(--primary);
+}
+
+.calorieIntake__body_button_disabled {
+  border: none;
+  outline: none;
+  font-size: 11px;
+  font-family: "Quicksand", sans-serif;
+  padding: 3px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--primary);
+  border: 0.1rem solid var(--primary);
+  background-color: var(--bg-0);
 }
