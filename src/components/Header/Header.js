@@ -10,13 +10,13 @@ const Header = () => {
 					<div className="header__title">DAA</div>
 				</Link>
 				<div className="header_menu">
-					<Link to="/calorieIntakePage">
-						<button>Calculate</button>
+					<Link to="/setGoalPage">
+						<button>Set Goal</button>
 					</Link>
 					<Link to="/alarmListPage">
 						<button>Alarm</button>
 					</Link>
-					<Link to="/">
+					<Link to="/calendarViewPage">
 						<button>Manage</button>
 					</Link>
 				</div>

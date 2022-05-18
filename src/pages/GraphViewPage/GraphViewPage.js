@@ -71,7 +71,7 @@ const GraphViewPage = () => {
             </div>
 
             <div className='graphview__buttons'>
-            <Link to="/">
+            <Link to="/calendarViewPage">
                 <button className='graphview__button'>Calendar View</button>
             </Link>
             </div>
