@@ -2,12 +2,12 @@ import { Link, useLocation } from 'react-router-dom';
 import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
-function AlarmListPage() {
+function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// const alarm_box = document.getElementById('alarm-box');
 	let location = useLocation();
 	let inputSetting = location.state;
 	console.table(inputSetting);
-	// console.table(inputSetting.alarmSettings);
+	// console.table(inputSetting.alarmSetting);
 
 	const renderAlarmBox = () => {
 		return <AlarmBox />;

@@ -2,7 +2,7 @@ import './AlarmSettingPage.css';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
-function AlarmSettingPage() {
+function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [hour, setHour] = useState();
 	const [minute, setMinute] = useState();
 	const [ampm, setAmPm] = useState();
@@ -42,17 +42,23 @@ function AlarmSettingPage() {
 		setOptions(clickedOptions);
 	};
 
-	let alarmSettings = [
-		{
-			hour: hour,
-			minute: minute,
-			ampm: ampm,
-			reminder: reminder,
-			title: title,
-			days: days,
-			options: options,
-		},
-	];
+	let alarmSetting = {
+		hour: hour,
+		minute: minute,
+		ampm: ampm,
+		reminder: reminder,
+		title: title,
+		days: days,
+		options: options,
+	};
+
+	// const addAlarmSetting = (alarmSetting) => {
+	// 	if (alarmSettings) {
+	// 		setAlarmSettings(alarmSetting);
+	// 	} else {
+	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	}
+	// };
 
 	return (
 		<div>
@@ -129,29 +135,6 @@ function AlarmSettingPage() {
 					</div>
 				</div>
 				<div className="setting-bottom">
-					{/* <Link to="/alarmListPage"> */}
-					{/* <Link
-						to={{
-							pathname: '/alarmListPage',
-							state: {
-								hour: hour,
-								minute: minute,
-								ampm: ampm,
-								reminder: reminder,
-								title: title,
-							},
-						}}
-					> */}
-					{/* <Link
-						to="/alarmListPage"
-						state={{
-							hour: hour,
-							minute: minute,
-							ampm: ampm,
-							reminder: reminder,
-							title: title,
-						}}
-					> */}
 					<Link
 						to="/alarmListPage"
 						state={{
@@ -164,10 +147,15 @@ function AlarmSettingPage() {
 							// options: options,
 							// saved: true,
 							isSaveClicked: true,
-							alarmSettings: alarmSettings,
+							alarmSetting: alarmSetting,
 						}}
 					>
-						<button className="btn-save-setting">SAVE</button>
+						<button
+							className="btn-save-setting"
+							// onClick={addAlarmSetting(alarmSetting)}
+						>
+							SAVE
+						</button>
 					</Link>
 				</div>
 			</div>
