@@ -118,7 +118,10 @@ function App() {
           <Route path="/calendarViewPage" element={<CalendarViewPage />} />
           <Route path="/graphViewPage" element={<GraphViewPage />} />
           <Route path="/setGoalPage" element={<SetGoalPage />} />
-          <Route path="/calorieIntakePage" element={<CalorieIntakePage />} />
+          <Route
+            path="/calorieIntakePage"
+            element={<CalorieIntakePage data={data} setData={setData} />}
+          />
           <Route
             path="/calorieIntakeResultPage"
             element={<CalorieIntakeResultPage />}

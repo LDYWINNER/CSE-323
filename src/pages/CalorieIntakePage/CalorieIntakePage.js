@@ -4,30 +4,127 @@ import "./CalorieIntakePage.css";
 import { Link, useParams } from "react-router-dom";
 import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
 
-const CalorieIntakePage = (data, setData) => {
+const CalorieIntakePage = ({ data, setData }) => {
   const { date } = useParams();
   const [foodname, setFoodname] = useState("");
   const [foodtime, setFoodtime] = useState("00:00");
   const [foodamount, setFoodamount] = useState(0);
-  const [foodData, setFoodData] = useState([]);
+
+  const [foodData, setFoodData] = useState(data.foodData);
+  const [fooditems, setFooditems] = useState(data.calorieRecords[date]);
+
+  function foodExists(name) {
+    return foodData.some(function (el) {
+      return el.name === name;
+    });
+  }
+
+  function findFoodDatbyName(name) {
+    return foodData.find((element) => {
+      return element.name === name;
+    });
+  }
+
+  const addData = () => {
+    if (foodname && foodtime && foodamount) {
+      console.log(foodname && foodtime && foodamount);
+      if (foodExists(foodname)) {
+        const data = findFoodDatbyName(foodname);
+
+        const newElement = {
+          time: foodtime,
+          name: foodname,
+          calories: data.calories,
+          fat: data.fat,
+          carbs: data.carbs,
+          protein: data.protein,
+          amount: foodamount,
+        };
+        setFooditems((oldArray) => [...oldArray, newElement]);
+        setFoodname("");
+        setFoodtime("00:00");
+        setFoodamount(0);
+      }
+    }
+  };
+
+  const removeData = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
+
+  const addAmount = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      } else {
+        let newitem = item;
+        newitem.amount = newitem.amount + 1;
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
+
+  const removeAmount = (name) => {
+    let del = [];
+    fooditems.map((item) => {
+      if (item.name !== name) {
+        del.push(item);
+      } else {
+        let newitem = item;
+        if (newitem.amount !== 1) {
+          newitem.amount = newitem.amount - 1;
+        }
+
+        del.push(item);
+      }
+    });
+    setFooditems(del);
+  };
 
   const displayItems = () => {
     const result = [];
-    //let i = 0; i < arr.length; i ++
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < fooditems.length; i++) {
+      let singleFooditem = fooditems[i];
       result.push(
         <div className="calorieIntake__body_item_container">
-          <div className="calorieIntake__body__header_item">16:00</div>
-          <div className="calorieIntake__body__header_item">Apple</div>
-          <div className="calorieIntake__body__header_item">240kcal</div>
+          <div className="calorieIntake__body__header_item">
+            {singleFooditem.time}
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {singleFooditem.name}
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+          </div>
           <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
-            <MdAdd className="calorieIntake__body_foodIntakeItem_puls_icon" />
-            1
-            <MdRemove className="calorieIntake__body_foodIntakeItem_minus_icon" />
+            <MdAdd
+              onClick={() => addAmount(singleFooditem.name)}
+              className="calorieIntake__body_foodIntakeItem_puls_icon"
+            />
+            {singleFooditem.amount}
+            <MdRemove
+              onClick={() => {
+                removeAmount(singleFooditem.name);
+              }}
+              className="calorieIntake__body_foodIntakeItem_minus_icon"
+            />
           </div>
           <div className="calorieIntake__body__header_item">
             {" "}
-            <MdDeleteOutline className="calorieIntake__body_foodIntakeItem_delete_icon" />
+            <MdDeleteOutline
+              onClick={() => {
+                removeData(singleFooditem.name);
+              }}
+              className="calorieIntake__body_foodIntakeItem_delete_icon"
+            />
           </div>
         </div>
       );
@@ -68,21 +165,44 @@ const CalorieIntakePage = (data, setData) => {
                 <input
                   type="type"
                   placeholder="00:00"
+                  value={foodtime}
+                  onChange={(event) => {
+                    setFoodtime(event.target.value);
+                  }}
                   className="calorieIntake__body_foodIntakeItem_time_input_style"
                 />
                 <input
                   type="type"
                   placeholder="Name"
+                  value={foodname}
+                  onChange={(event) => {
+                    setFoodname(event.target.value);
+                  }}
                   className="calorieIntake__body_foodIntakeItem_time_input_style"
                 />
                 <div className="calorieIntake__body__header_item"></div>
                 <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
-                  <MdAdd className="calorieIntake__body_foodIntakeItem_puls_icon" />
+                  <MdAdd
+                    onClick={() => setFoodamount(foodamount + 1)}
+                    className="calorieIntake__body_foodIntakeItem_puls_icon"
+                  />
                   {foodamount}
-                  <MdRemove className="calorieIntake__body_foodIntakeItem_minus_icon" />
+                  <MdRemove
+                    onClick={() => {
+                      if (foodamount !== 0) {
+                        setFoodamount(foodamount - 1);
+                      }
+                    }}
+                    className="calorieIntake__body_foodIntakeItem_minus_icon"
+                  />
                 </div>
                 <div className="calorieIntake__body__header_item">
-                  <div className="calorieIntake__body_button">ADD</div>
+                  <div
+                    className="calorieIntake__body_button"
+                    onClick={() => addData()}
+                  >
+                    ADD
+                  </div>
                 </div>
               </div>
 
