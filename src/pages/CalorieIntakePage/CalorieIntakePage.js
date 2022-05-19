@@ -107,16 +107,16 @@ const CalorieIntakePage = ({ data, setData }) => {
           }}
         >
           <div className="calorieIntake__body__header_item">
-            {singleFooditem.time}
-          </div>
-          <div className="calorieIntake__body__header_item">
             {singleFooditem.name}
           </div>
           <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+            {Math.ceil(singleFooditem.fat) * singleFooditem.amount}g
           </div>
           <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+            {Math.ceil(singleFooditem.carbs) * singleFooditem.amount}g
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {Math.ceil(singleFooditem.protein) * singleFooditem.amount}g
           </div>
           <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
             <MdAdd
