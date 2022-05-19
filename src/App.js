@@ -107,7 +107,17 @@ function App() {
 		calorieRecords,
 	});
 
-	const [alarmSettings, setAlarmSettings] = useState([]);
+	const [alarmSettings, setAlarmSettings] = useState([
+		// {
+		// 	ampm: 'am',
+		// 	days: ['Tuesday', 'Wednesday'],
+		// 	hour: '1',
+		// 	minute: '4',
+		// 	options: ['snooze'],
+		// 	reminder: 'd',
+		// 	title: 'dafdsf',
+		// },
+	]);
 
 	return (
 		<Router>
@@ -142,7 +152,7 @@ function App() {
 						element={
 							<AlarmSettingPage
 								alarmSettings={alarmSettings}
-								setAlarmSettingssetAlarmSettings={setAlarmSettings}
+								setAlarmSettings={setAlarmSettings}
 							/>
 						}
 					/>

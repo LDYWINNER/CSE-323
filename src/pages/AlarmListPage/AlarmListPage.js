@@ -6,11 +6,34 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// const alarm_box = document.getElementById('alarm-box');
 	let location = useLocation();
 	let inputSetting = location.state;
+
+	// REVIEW below is logged twice in the consol and I don't know why???
 	console.table(inputSetting);
-	// console.table(inputSetting.alarmSetting);
+	// console.table(alarmSettings);
 
 	const renderAlarmBox = () => {
-		return <AlarmBox alarmSettings={alarmSettings} />;
+		// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
+		if (inputSetting) {
+			console.log('inputSetting exists!');
+			console.log('inputSetting.alarmSetting:     ', inputSetting.alarmSetting);
+			console.log(alarmSettings);
+			// inputSetting.map((input, idx) => {
+			// 	return (
+			// 		<div>
+			// 			<p key={idx}>{input.alarmSetting.hour}</p>
+			// 			<p key={idx}>{input.alarmSetting.minute}</p>
+			// 			<p key={idx}>{input.alarmSetting.ampm}</p>
+			// 			<p key={idx}>{input.alarmSetting.reminder}</p>
+			// 			<p key={idx}>{input.alarmSetting.title}</p>
+			// 			<p key={idx}>{input.alarmSetting.days[0]}</p>
+			// 			<p key={idx}>{input.alarmSetting.options[0]}</p>
+			// 		</div>
+			// 	);
+			// });
+			return <AlarmBox inputSetting={inputSetting} />;
+		} else {
+			console.log('inputSetting does NOT exists!');
+		}
 	};
 
 	// const renderBody = () => {

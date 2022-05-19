@@ -32,13 +32,30 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		setTitle(inputTitle);
 	};
 
-	const onClickDay = (event) => {
-		let clickedDays = [...days, event.target.value];
+	const onClickDay = () => {
+		const clickedDaysQuery = 'input[name="day"]:checked';
+		const clickedDaysElement = document.querySelectorAll(clickedDaysQuery);
+
+		let clickedDays = [];
+		let daysCount = 0;
+		clickedDaysElement.forEach((el) => {
+			clickedDays[daysCount++] = el.value;
+		});
+
 		setDays(clickedDays);
 	};
 
 	const onClickOption = (event) => {
-		let clickedOptions = [...options, event.target.value];
+		const clickedOptionsQuery = 'input[name="option"]:checked';
+		const clickedOptionsElement =
+			document.querySelectorAll(clickedOptionsQuery);
+
+		let clickedOptions = [];
+		let optionsCount = 0;
+		clickedOptionsElement.forEach((el) => {
+			clickedOptions[optionsCount++] = el.value;
+		});
+
 		setOptions(clickedOptions);
 	};
 
@@ -50,6 +67,20 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		title: title,
 		days: days,
 		options: options,
+	};
+
+	const addAlarmSetting = () => {
+		if (alarmSettings[0]) {
+			console.log(
+				'🚀 ~ file: AlarmSettingPage.js ~ line 73 ~ AlarmSettingPage ~ alarmSettings',
+				alarmSettings
+			);
+
+			setAlarmSettings([...alarmSettings, alarmSetting]);
+		} else {
+			console.log('nooooooooooooo');
+			setAlarmSettings([]);
+		}
 	};
 
 	// const addAlarmSetting = (alarmSetting) => {
@@ -94,31 +125,74 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 				</div>
 				<div className="setting-middle2">
 					<div>
-						<input type="checkbox" value="Sunday" onClick={onClickDay} />S
+						<input
+							type="checkbox"
+							name="day"
+							value="Sunday"
+							onClick={onClickDay}
+						/>
+						S
 					</div>
 					<div>
-						<input type="checkbox" value="Monday" onClick={onClickDay} />M
+						<input
+							type="checkbox"
+							name="day"
+							value="Monday"
+							onClick={onClickDay}
+						/>
+						M
 					</div>
 					<div>
-						<input type="checkbox" value="Tuesday" onClick={onClickDay} />T
+						<input
+							type="checkbox"
+							name="day"
+							value="Tuesday"
+							onClick={onClickDay}
+						/>
+						T
 					</div>
 					<div>
-						<input type="checkbox" value="Wednesday" onClick={onClickDay} />W
+						<input
+							type="checkbox"
+							name="day"
+							value="Wednesday"
+							onClick={onClickDay}
+						/>
+						W
 					</div>
 					<div>
-						<input type="checkbox" value="Thrusday" onClick={onClickDay} />T
+						<input
+							type="checkbox"
+							name="day"
+							value="Thrusday"
+							onClick={onClickDay}
+						/>
+						T
 					</div>
 					<div>
-						<input type="checkbox" value="Friday" onClick={onClickDay} />F
+						<input
+							type="checkbox"
+							name="day"
+							value="Friday"
+							onClick={onClickDay}
+						/>
+						F
 					</div>
 					<div>
-						<input type="checkbox" value="Saturday" onClick={onClickDay} />S
+						<input
+							type="checkbox"
+							name="day"
+							value="Saturday"
+							onClick={onClickDay}
+						/>
+						S
 					</div>
 				</div>
 				<div className="setting-middle3">
 					<div>
 						<input
 							type="checkbox"
+							name="option"
 							value="snooze"
 							style={{ width: '25px', height: '25px' }}
 							onClick={onClickOption}
@@ -128,6 +202,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<div>
 						<input
 							type="checkbox"
+							name="option"
 							value="nutrients"
 							style={{ width: '25px', height: '25px' }}
 							onClick={onClickOption}
@@ -147,17 +222,12 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							// days: days,
 							// options: options,
 							// saved: true,
-							isSaveClicked: true,
+							// isSaveClicked: true,
 							alarmSetting: alarmSetting,
+							// alarmSettings: alarmSettings,
 						}}
 					>
-						<button
-							className="btn-save-setting"
-							// onClick={addAlarmSetting(alarmSetting)}
-							onClick={() => {
-								setAlarmSettings(alarmSetting);
-							}}
-						>
+						<button className="btn-save-setting" onClick={addAlarmSetting}>
 							SAVE
 						</button>
 					</Link>
