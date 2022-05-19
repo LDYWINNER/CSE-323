@@ -9,7 +9,8 @@ const CalorieIntakePage = ({ data, setData }) => {
   const [foodname, setFoodname] = useState("");
   const [foodtime, setFoodtime] = useState("00:00");
   const [foodamount, setFoodamount] = useState(0);
-
+  const [selectItem, setSelectItem] = useState("");
+  const [page, setPage] = useState(0);
   const [foodData, setFoodData] = useState(data.foodData);
   const [fooditems, setFooditems] = useState(data.calorieRecords[date]);
 
@@ -94,7 +95,14 @@ const CalorieIntakePage = ({ data, setData }) => {
     for (let i = 0; i < fooditems.length; i++) {
       let singleFooditem = fooditems[i];
       result.push(
-        <div className="calorieIntake__body_item_container">
+        <div
+          className="calorieIntake__body_item_container"
+          onClick={() => {
+            if (selectItem !== singleFooditem.name) {
+              setSelectItem(singleFooditem.name);
+            }
+          }}
+        >
           <div className="calorieIntake__body__header_item">
             {singleFooditem.time}
           </div>
@@ -119,12 +127,14 @@ const CalorieIntakePage = ({ data, setData }) => {
           </div>
           <div className="calorieIntake__body__header_item">
             {" "}
-            <MdDeleteOutline
-              onClick={() => {
-                removeData(singleFooditem.name);
-              }}
-              className="calorieIntake__body_foodIntakeItem_delete_icon"
-            />
+            {selectItem === singleFooditem.name && (
+              <MdDeleteOutline
+                onClick={() => {
+                  removeData(singleFooditem.name);
+                }}
+                className="calorieIntake__body_foodIntakeItem_delete_icon"
+              />
+            )}
           </div>
         </div>
       );
