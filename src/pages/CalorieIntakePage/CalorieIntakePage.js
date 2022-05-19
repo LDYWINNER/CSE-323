@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import "./CalorieIntakePage.css";
-// import FoodIntakeItem from "../../components/FoodIntakeItem/FoodIntakeItem";
+
+import FoodIntakeResultItem from "../../components/FoodIntakeResultItem/FoodIntakeItem";
 import { Link, useParams } from "react-router-dom";
 import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
+
+// 0 일반 1 디테일 2
 
 const CalorieIntakePage = ({ data, setData }) => {
   const { date } = useParams();
@@ -90,6 +93,51 @@ const CalorieIntakePage = ({ data, setData }) => {
     setFooditems(del);
   };
 
+  const displayNutrientsItems = () => {
+    const result = [];
+    for (let i = 0; i < fooditems.length; i++) {
+      let singleFooditem = fooditems[i];
+      result.push(
+        <div
+          className="calorieIntake__body_item_container"
+          onClick={() => {
+            if (selectItem !== singleFooditem.name) {
+              setSelectItem(singleFooditem.name);
+            }
+          }}
+        >
+          <div className="calorieIntake__body__header_item">
+            {singleFooditem.time}
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {singleFooditem.name}
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+          </div>
+          <div className="calorieIntake__body__header_item">
+            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+          </div>
+          <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
+            <MdAdd
+              onClick={() => addAmount(singleFooditem.name)}
+              className="calorieIntake__body_foodIntakeItem_puls_icon"
+            />
+            {singleFooditem.amount}
+            <MdRemove
+              onClick={() => {
+                removeAmount(singleFooditem.name);
+              }}
+              className="calorieIntake__body_foodIntakeItem_minus_icon"
+            />
+          </div>
+        </div>
+      );
+    }
+
+    return result;
+  };
+
   const displayItems = () => {
     const result = [];
     for (let i = 0; i < fooditems.length; i++) {
@@ -145,7 +193,7 @@ const CalorieIntakePage = ({ data, setData }) => {
 
   return (
     <>
-      {date !== " " ? (
+      {page === 0 ? (
         <>
           <div className="calorieIntake__header">
             <div className="calorieIntake__head__title">
@@ -220,15 +268,90 @@ const CalorieIntakePage = ({ data, setData }) => {
                   </div>
                 </div>
               </div>
+              <div
+                className="calorieIntake__head__history"
+                onClick={() => setPage(1)}
+              >
+                View Detail nutrients{" "}
+              </div>
 
-              <Link to="/calorieIntakeResultPage">
-                <div className="calorieIntake__body__button">Next</div>
-              </Link>
+              <div
+                className="calorieIntake__body__button"
+                onClick={() => setPage(2)}
+              >
+                Next
+              </div>
+            </div>
+          </div>
+        </>
+      ) : page === 1 ? (
+        <>
+          <div className="calorieIntake__header">
+            <div className="calorieIntake__head__title">
+              {" "}
+              Record your Daily nutrients!{" "}
+            </div>
+          </div>
+
+          <div className="calorieIntake">
+            <div className="calorieIntake__body">
+              {/* <FoodIntakeItem/> */}
+              <div className="calorieIntake__head__date ">
+                <Link to="/calendarViewPage">{date}</Link>
+              </div>
+              <div className="calorieIntake__body__header">
+                <div className="calorieIntake__body__header_item">Name</div>
+                <div className="calorieIntake__body__header_item">Fat</div>
+                <div className="calorieIntake__body__header_item">Carbs</div>
+                <div className="calorieIntake__body__header_item">Protein</div>
+                <div className="calorieIntake__body__header_item">Amount</div>
+              </div>
+              {displayNutrientsItems()}
+
+              <div
+                className="calorieIntake__head__history"
+                onClick={() => setPage(0)}
+              >
+                Back to the record{" "}
+              </div>
+
+              <div
+                className="calorieIntake__body__button"
+                onClick={() => setPage(2)}
+              >
+                Next
+              </div>
             </div>
           </div>
         </>
       ) : (
-        <></>
+        <>
+          {" "}
+          <div className="calorieIntake__header">
+            <div className="calorieIntake__head__title">
+              {" "}
+              Calorie Calculation Result!{" "}
+            </div>
+          </div>
+          <div className="calorieIntake">
+            <div className="calorieIntake__body">
+              <div className="calorieIntake__head__date ">
+                <Link to="/calendarViewPage">{date}</Link>
+              </div>
+              <FoodIntakeResultItem />
+              <div
+                className="calorieIntake__head__history"
+                onClick={() => setPage(0)}
+              >
+                Back to the record{" "}
+              </div>
+
+              <Link to="/calendarViewPage">
+                <div className="calorieIntake__body__button">Submit</div>
+              </Link>
+            </div>
+          </div>
+        </>
       )}
     </>
   );

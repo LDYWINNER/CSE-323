@@ -14,7 +14,8 @@ body {
 
 #food {
   border-collapse: collapse;
-  border: 3px solid #ddd;
+  border: 2px solid #ddd;
+  margin-bottom: 10px;
 }
 
 #food td {
@@ -24,7 +25,7 @@ body {
   font-weight: bold;
   text-align: center;
   border: 1px solid #ddd;
-  padding: 12px;
+  padding: 9px;
 }
 
 .center {
