@@ -34,7 +34,7 @@
 .calorieIntake__head__date {
   align-self: flex-end;
   /* display: inline-block; */
-  margin-right: var(--margin-out);
+  margin-bottom: 10px;
   /* padding: 0.5rem; */
   font-weight: bold;
   /* border-radius: 50px; */
@@ -112,6 +112,11 @@
   align-items: center;
 }
 
+.calorieIntake__body_item_container:hover {
+  border: 2px solid;
+  border-color: red;
+}
+
 .calorieIntake__body_foodIntakeItem_puls_icon {
   font-size: 1rem;
   margin-right: 5px;
@@ -181,4 +186,12 @@
   color: var(--primary);
   border: 0.1rem solid var(--primary);
   background-color: var(--bg-0);
+}
+
+.calorieIntake__body__header_item_for_operation {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+  visibility: hidden;
 }

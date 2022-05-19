@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import "./CalorieIntakePage.css";
-import FoodIntakeItem from "../../components/FoodIntakeItem/FoodIntakeItem";
+// import FoodIntakeItem from "../../components/FoodIntakeItem/FoodIntakeItem";
 import { Link, useParams } from "react-router-dom";
 import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
 
-const CalorieIntakePage = () => {
+const CalorieIntakePage = (data, setData) => {
   const { date } = useParams();
+  const [foodname, setFoodname] = useState("");
+  const [foodtime, setFoodtime] = useState("00:00");
+  const [foodamount, setFoodamount] = useState(0);
+  const [foodData, setFoodData] = useState([]);
 
   const displayItems = () => {
     const result = [];
@@ -43,19 +47,18 @@ const CalorieIntakePage = () => {
             </div>
           </div>
 
-          <div className="calorieIntake__head__date ">
-            <Link to="/calendarViewPage">{date}</Link>
-          </div>
           <div className="calorieIntake">
             <div className="calorieIntake__body">
               {/* <FoodIntakeItem/> */}
-
+              <div className="calorieIntake__head__date ">
+                <Link to="/calendarViewPage">{date}</Link>
+              </div>
               <div className="calorieIntake__body__header">
                 <div className="calorieIntake__body__header_item">Time</div>
                 <div className="calorieIntake__body__header_item">Name</div>
                 <div className="calorieIntake__body__header_item">Calorie</div>
                 <div className="calorieIntake__body__header_item">Amount</div>
-                <div className="calorieIntake__body__header_item">
+                <div className="calorieIntake__body__header_item_for_operation">
                   Operation
                 </div>
               </div>
@@ -75,7 +78,7 @@ const CalorieIntakePage = () => {
                 <div className="calorieIntake__body__header_item"></div>
                 <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
                   <MdAdd className="calorieIntake__body_foodIntakeItem_puls_icon" />
-                  1
+                  {foodamount}
                   <MdRemove className="calorieIntake__body_foodIntakeItem_minus_icon" />
                 </div>
                 <div className="calorieIntake__body__header_item">
