@@ -10,7 +10,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// console.table(inputSetting.alarmSetting);
 
 	const renderAlarmBox = () => {
-		return <AlarmBox />;
+		return <AlarmBox alarmSettings={alarmSettings} />;
 	};
 
 	// const renderBody = () => {

@@ -53,11 +53,12 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	};
 
 	// const addAlarmSetting = (alarmSetting) => {
-	// 	if (alarmSettings) {
-	// 		setAlarmSettings(alarmSetting);
-	// 	} else {
-	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
-	// 	}
+	// 	// if (alarmSettings) {
+	// 	// 	setAlarmSettings(alarmSetting);
+	// 	// } else {
+	// 	// 	setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	// }
+	// 	setAlarmSettings(alarmSetting);
 	// };
 
 	return (
@@ -153,6 +154,9 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<button
 							className="btn-save-setting"
 							// onClick={addAlarmSetting(alarmSetting)}
+							onClick={() => {
+								setAlarmSettings(alarmSetting);
+							}}
 						>
 							SAVE
 						</button>
