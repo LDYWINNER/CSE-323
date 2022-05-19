@@ -7,7 +7,7 @@ import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
 const CalorieIntakePage = ({ data, setData }) => {
   const { date } = useParams();
   const [foodname, setFoodname] = useState("");
-  const [foodtime, setFoodtime] = useState("00:00");
+  const [foodtime, setFoodtime] = useState("");
   const [foodamount, setFoodamount] = useState(0);
   const [selectItem, setSelectItem] = useState("");
   const [page, setPage] = useState(0);
@@ -43,7 +43,7 @@ const CalorieIntakePage = ({ data, setData }) => {
         };
         setFooditems((oldArray) => [...oldArray, newElement]);
         setFoodname("");
-        setFoodtime("00:00");
+        setFoodtime("");
         setFoodamount(0);
       }
     }
@@ -206,9 +206,14 @@ const CalorieIntakePage = ({ data, setData }) => {
                     className="calorieIntake__body_foodIntakeItem_minus_icon"
                   />
                 </div>
+
                 <div className="calorieIntake__body__header_item">
                   <div
-                    className="calorieIntake__body_button"
+                    className={
+                      foodname && foodtime && foodamount && foodExists(foodname)
+                        ? "calorieIntake__body_button "
+                        : "calorieIntake__body_button_disabled"
+                    }
                     onClick={() => addData()}
                   >
                     ADD

@@ -176,11 +176,11 @@
 }
 
 .calorieIntake__body_button_disabled {
-  border: none;
+  margin-left: 15px;
   outline: none;
   font-size: 11px;
   font-family: "Quicksand", sans-serif;
-  padding: 3px 10px;
+  padding: 3px 33px 3px 10px;
   border-radius: 8px;
   cursor: pointer;
   color: var(--primary);
