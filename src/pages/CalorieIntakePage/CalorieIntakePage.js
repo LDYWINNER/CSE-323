@@ -33,10 +33,10 @@ const CalorieIntakePage = ({ data, setData }) => {
     let intakeCarbs = 0;
     let intakeProtein = 0;
     arr.map((each) => {
-      intakeCalories = intakeCalories + Number(each.calories);
-      intakefat = intakefat + Number(each.fat);
-      intakeCarbs = intakeCarbs + Number(each.carbs);
-      intakeProtein = intakeProtein + Number(each.protein);
+      intakeCalories = intakeCalories + Number(each.calories * each.amount);
+      intakefat = intakefat + Number(each.fat * each.amount);
+      intakeCarbs = intakeCarbs + Number(each.carbs * each.amount);
+      intakeProtein = intakeProtein + Number(each.protein * each.amount);
     });
     const resultdata = [
       {
@@ -152,6 +152,7 @@ const CalorieIntakePage = ({ data, setData }) => {
 
   const displayNutrientsItems = () => {
     const result = [];
+
     for (let i = 0; i < fooditems.length; i++) {
       let singleFooditem = fooditems[i];
       result.push(
@@ -250,6 +251,20 @@ const CalorieIntakePage = ({ data, setData }) => {
 
   const displayResult = () => {
     const result = [];
+
+    result.push(
+      <div className="calorieIntake__body__table__header">
+        <div className="calorieIntake__body___table__header_item">
+          Daily Nurient
+        </div>
+        <div className="calorieIntake__body___table__header_item">
+          Calories{" "}
+        </div>
+        <div className="calorieIntake__body___table__header_item">Fat</div>
+        <div className="calorieIntake__body___table__header_item">Carbs</div>
+        <div className="calorieIntake__body___table__header_item">Protein</div>
+      </div>
+    );
     for (let i = 0; i < resultItem.length; i++) {
       let singleResultItem = resultItem[i];
       result.push(
@@ -423,23 +438,7 @@ const CalorieIntakePage = ({ data, setData }) => {
               <div className="calorieIntake__head__date ">
                 <Link to="/calendarViewPage">{date}</Link>
               </div>
-              <div className="calorieIntake__body__table__header">
-                <div className="calorieIntake__body___table__header_item">
-                  Daily Nurient
-                </div>
-                <div className="calorieIntake__body___table__header_item">
-                  Calories{" "}
-                </div>
-                <div className="calorieIntake__body___table__header_item">
-                  Fat
-                </div>
-                <div className="calorieIntake__body___table__header_item">
-                  Carbs
-                </div>
-                <div className="calorieIntake__body___table__header_item">
-                  Protein
-                </div>
-              </div>
+
               {displayResult()}
 
               {/* <FoodIntakeResultItem /> */}
