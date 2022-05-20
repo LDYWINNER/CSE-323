@@ -16,6 +16,63 @@ const CalorieIntakePage = ({ data, setData }) => {
   const [page, setPage] = useState(0);
   const [foodData, setFoodData] = useState(data.foodData);
   const [fooditems, setFooditems] = useState(data.calorieRecords[date]);
+  const [resultItem, setResultItem] = useState();
+
+  const getsumbit = () => {
+    let newcalorieRecords = data.calorieRecords;
+    newcalorieRecords[date] = fooditems;
+    setData({
+      ...data,
+      calorieRecords: newcalorieRecords,
+    });
+  };
+  const getIntakecalories = () => {
+    const arr = fooditems;
+    let intakeCalories = 0;
+    let intakefat = 0;
+    let intakeCarbs = 0;
+    let intakeProtein = 0;
+    arr.map((each) => {
+      intakeCalories = intakeCalories + Number(each.calories);
+      intakefat = intakefat + Number(each.fat);
+      intakeCarbs = intakeCarbs + Number(each.carbs);
+      intakeProtein = intakeProtein + Number(each.protein);
+    });
+    const resultdata = [
+      {
+        dailynurient: "Recommand",
+        calories: Number(data.userData.recommendCalories),
+        fat: Number(Math.round(data.userData.recommendFat)),
+        carbs: Number(Math.round(data.userData.recommendCarbs)),
+        protein: Number(Math.round(data.userData.recommendProtein)),
+      },
+      {
+        dailynurient: "Intake",
+        calories: Number(Math.round(intakeCalories)),
+        fat: Number(Math.round(intakefat)),
+        carbs: Number(Math.round(intakeCarbs)),
+        protein: Number(Math.round(intakeProtein)),
+      },
+      {
+        dailynurient: "Need More",
+        calories:
+          Number(data.userData.recommendCalories) -
+          Number(Math.round(intakeCalories)),
+        fat:
+          Number(Math.round(data.userData.recommendFat)) -
+          Number(Math.round(intakefat)),
+        carbs:
+          Number(Math.round(data.userData.recommendCarbs)) -
+          Number(Math.round(intakeCarbs)),
+        protein:
+          Number(Math.round(data.userData.recommendProtein)) -
+          Number(Math.round(intakeProtein)),
+      },
+    ];
+    setPage(2);
+    setResultItem(resultdata);
+    console.log(resultdata);
+  };
 
   function foodExists(name) {
     return foodData.some(function (el) {
@@ -277,7 +334,7 @@ const CalorieIntakePage = ({ data, setData }) => {
 
               <div
                 className="calorieIntake__body__button"
-                onClick={() => setPage(2)}
+                onClick={() => getIntakecalories()}
               >
                 Next
               </div>
@@ -317,7 +374,7 @@ const CalorieIntakePage = ({ data, setData }) => {
 
               <div
                 className="calorieIntake__body__button"
-                onClick={() => setPage(2)}
+                onClick={() => getIntakecalories()}
               >
                 Next
               </div>
@@ -347,7 +404,12 @@ const CalorieIntakePage = ({ data, setData }) => {
               </div>
 
               <Link to="/calendarViewPage">
-                <div className="calorieIntake__body__button">Submit</div>
+                <div
+                  className="calorieIntake__body__button"
+                  onClick={() => getsumbit()}
+                >
+                  Submit
+                </div>
               </Link>
             </div>
           </div>
