@@ -80,6 +80,12 @@ const CalorieIntakePage = ({ data, setData }) => {
     });
   }
 
+  function foodAlreadyExists(name) {
+    return fooditems.some(function (el) {
+      return el.name === name;
+    });
+  }
+
   function findFoodDatbyName(name) {
     return foodData.find((element) => {
       return element.name === name;
@@ -87,7 +93,7 @@ const CalorieIntakePage = ({ data, setData }) => {
   }
 
   const addData = () => {
-    if (foodname && foodtime && foodamount) {
+    if (foodname && foodtime && foodamount && !foodAlreadyExists(foodname)) {
       console.log(foodname && foodtime && foodamount);
       if (foodExists(foodname)) {
         const data = findFoodDatbyName(foodname);
@@ -358,7 +364,11 @@ const CalorieIntakePage = ({ data, setData }) => {
                 <div className="calorieIntake__body__header_item">
                   <div
                     className={
-                      foodname && foodtime && foodamount && foodExists(foodname)
+                      foodname &&
+                      foodtime &&
+                      foodamount &&
+                      foodExists(foodname) &&
+                      !foodAlreadyExists(foodname)
                         ? "calorieIntake__body_button "
                         : "calorieIntake__body_button_disabled"
                     }
