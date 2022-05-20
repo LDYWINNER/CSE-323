@@ -7,7 +7,7 @@ const CalendarViewPage = () => {
 		<>
 			<div>
 				{' '}
-				<div className="calendar__name">Kuhn's Diet Manage Process</div>
+				<h2>Kuhn's Diet Manage Process</h2>
 				<div className="calendar">
 					<div className="calendar__opts">
 						<select
@@ -167,9 +167,7 @@ const CalendarViewPage = () => {
 					</div>
 
 					<div className="calendar__buttons">
-						<button className="calendar__button calendar__button--grey select__button__style">
-							Back
-						</button>
+						
 						<Link to="/graphViewPage">
 							<button className="calendar__button calendar__button--primary select__button__style">
 								Graph View
