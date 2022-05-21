@@ -11,14 +11,30 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
 
+	const [hour2, setHour2] = useState();
+	const [minute2, setMinute2] = useState();
+	const [ampm2, setAmPm2] = useState();
+	const [reminder2, setReminder2] = useState();
+	const [title2, setTitle2] = useState();
+	const [days2, setDays2] = useState([]);
+	const [options2, setOptions2] = useState([]);
+
+	const [hour3, setHour3] = useState();
+	const [minute3, setMinute3] = useState();
+	const [ampm3, setAmPm3] = useState();
+	const [reminder3, setReminder3] = useState();
+	const [title3, setTitle3] = useState();
+	const [days3, setDays3] = useState([]);
+	const [options3, setOptions3] = useState([]);
+
 	let location = useLocation();
 	let stateFromListPage = location.state;
-	let clickCount = stateFromListPage.count;
+	let count = stateFromListPage.count;
 	let isSetting = stateFromListPage.isSetting;
 	let isEdited = stateFromListPage.isEdited;
 
 	const incrementCount = () => {
-		clickCount++;
+		count++;
 	};
 
 	if (!isSetting) {
@@ -26,13 +42,26 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		isEdited = true;
 	}
 
+	console.log(
+		'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
+		count
+	);
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
+		// console.log('counttttttttttttttttt',count);
+		// if (count === 1) {
+		// console.log('TRUE');
 		setHour(inputHour);
+		// }
+		// if (count === 2) {
+		setHour2(inputHour);
+		// }
 	};
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
+		// if (count === 1) {
 		setMinute(inputMinute);
+		// }
 	};
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
@@ -112,8 +141,8 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<input type="text" className="minute" onChange={onChangeMinute} />
 					<div className="AMPM-chooser">
 						<select className="AMPM-chooser" onChange={onChangeAmPm}>
-							<option value="AM">AM</option>
-							<option value="PM">PM</option>
+							<option value=" AM">AM</option>
+							<option value=" PM">PM</option>
 						</select>
 					</div>
 					<div>Remind in</div>
@@ -247,7 +276,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							// isSaveClicked: true,
 							// alarmSetting: alarmSetting,
 							// alarmSettings: alarmSettings,
-							count: clickCount,
+							count: count,
 							isEdited: isEdited,
 						}}
 					>

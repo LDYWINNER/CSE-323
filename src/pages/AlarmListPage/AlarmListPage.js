@@ -140,7 +140,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{title ? title : 'Eat Breakfast'}</div>
 							</div>
 							<div id="date">
-								<div>{days[0] ?days: 'M W F'}</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
