@@ -4,11 +4,6 @@ import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage(alarmSettings, setAlarmSettings) {
-	// const alarm_box = document.getElementById('alarm-box');
-	// const alarm_box1 = document.getElementById('alarm-box1');
-	// const alarm_box2 = document.getElementById('alarm-box2');
-	// const alarm_box3 = document.getElementById('alarm-box3');
-	// const [count, setCount] = useState(0);
 	var count = 0;
 	console.log(
 		'🚀 ~ file: AlarmListPage.js ~ line 10 ~ AlarmListPage ~ count',
@@ -16,14 +11,36 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	);
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
+	let editedTime = '09:55';
+	let isEdited = false;
+	// let hour;
 	if (stateFromSettingPage) {
 		count = stateFromSettingPage.count;
-		console.log(
-			'🚀 ~ file: AlarmListPage.js ~ line 17 ~ AlarmListPage ~ countReturned',
-			count
-		);
+		isEdited = stateFromSettingPage.isEdited;
+		var hour = stateFromSettingPage.hour;
+		var minute = stateFromSettingPage.minute;
+		var ampm = stateFromSettingPage.ampm;
+		var reminder = stateFromSettingPage.reminder;
+		var days = stateFromSettingPage.days;
+		var options = stateFromSettingPage.options;
 	} else {
 		count = 0;
+	}
+
+	function alarmOn(event) {
+		const el = event.target;
+		// el.setAttribute('style', 'background-color:green');
+		document
+			.getElementById('alarm-box1')
+			.setAttribute('style', 'background-color:green');
+	}
+
+	function alarmOff(event) {
+		const el = event.target;
+		// el.setAttribute('style', 'background-color:green');
+		document
+			.getElementById('alarm-box1')
+			.setAttribute('style', 'background-color:whitesmoke');
 	}
 
 	// REVIEW below is logged twice in the consol and I don't know why???
@@ -92,10 +109,21 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 				<div className="alarm-list">
 					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
-							<div id="time">08:17</div>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '08'}</div>
+								<div>:</div>
+								<div>{minute ? minute : '17'}</div>
+								<div>{ampm ? ampm : 'AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+								<button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
@@ -107,7 +135,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button
@@ -153,7 +184,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button
@@ -181,7 +215,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button
@@ -227,7 +264,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button
@@ -255,7 +295,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button
@@ -283,7 +326,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</div>
 						</div>
 						<div className="list-right">
-							<Link to="/alarmSettingPage">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
 								<button id="btn-setting">Setting</button>
 							</Link>
 							<button

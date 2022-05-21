@@ -14,16 +14,17 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	let location = useLocation();
 	let stateFromListPage = location.state;
 	let clickCount = stateFromListPage.count;
-	console.log(
-		'🚀 ~ file: AlarmSettingPage.js ~ line 17 ~ AlarmSettingPage ~ clickCount',
-		clickCount
-	);
+	let isSetting = stateFromListPage.isSetting;
+	let isEdited = stateFromListPage.isEdited;
 
 	const incrementCount = () => {
 		clickCount++;
 	};
 
-	incrementCount();
+	if (!isSetting) {
+		incrementCount();
+		isEdited = true;
+	}
 
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
@@ -235,18 +236,19 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<Link
 						to="/alarmListPage"
 						state={{
-							// hour: hour,
-							// minute: minute,
-							// ampm: ampm,
-							// reminder: reminder,
-							// title: title,
-							// days: days,
-							// options: options,
+							hour: hour,
+							minute: minute,
+							ampm: ampm,
+							reminder: reminder,
+							title: title,
+							days: days,
+							options: options,
 							// saved: true,
 							// isSaveClicked: true,
 							// alarmSetting: alarmSetting,
 							// alarmSettings: alarmSettings,
 							count: clickCount,
+							isEdited: isEdited,
 						}}
 					>
 						<button
