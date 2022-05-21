@@ -21,8 +21,9 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		var minute = stateFromSettingPage.minute;
 		var ampm = stateFromSettingPage.ampm;
 		var reminder = stateFromSettingPage.reminder;
+		var title = stateFromSettingPage.title;
 		var days = stateFromSettingPage.days;
-		var options = stateFromSettingPage.options;
+		// var options = stateFromSettingPage.options;
 	} else {
 		count = 0;
 	}
@@ -42,6 +43,14 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 			.getElementById('alarm-box1')
 			.setAttribute('style', 'background-color:whitesmoke');
 	}
+
+	// function printDays(days) {
+	// 	let printedDays = '';
+	// 	for (let i = 0; i < days.length(); i++) {
+	// 		printedDays = printedDays + days[i] + ' ';
+	// 	}
+	// 	return printedDays;
+	// }
 
 	// REVIEW below is logged twice in the consol and I don't know why???
 	console.table(stateFromSettingPage);
@@ -112,7 +121,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							{/* <div id="time">08:17</div> */}
 							<div id="time" className="time">
 								<div>{hour ? hour : '08'}</div>
-								<div>:</div>
+								<div> : </div>
 								<div>{minute ? minute : '17'}</div>
 								<div>{ampm ? ampm : 'AM'}</div>
 							</div>
@@ -128,10 +137,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Breakfast</div>
+								<div>{title ? title : 'Eat Breakfast'}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ?days: 'M W F'}</div>
 							</div>
 						</div>
 						<div className="list-right">

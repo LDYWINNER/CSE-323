@@ -60,7 +60,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		setDays(clickedDays);
 	};
 
-	const onClickOption = (event) => {
+	const onClickOption = () => {
 		const clickedOptionsQuery = 'input[name="option"]:checked';
 		const clickedOptionsElement =
 			document.querySelectorAll(clickedOptionsQuery);
@@ -138,7 +138,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Sunday"
+							value="Sun "
 							onClick={onClickDay}
 						/>
 						S
@@ -147,7 +147,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Monday"
+							value="Mon "
 							onClick={onClickDay}
 						/>
 						M
@@ -156,7 +156,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Tuesday"
+							value="Tue "
 							onClick={onClickDay}
 						/>
 						T
@@ -165,7 +165,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Wednesday"
+							value="Wed "
 							onClick={onClickDay}
 						/>
 						W
@@ -174,7 +174,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Thrusday"
+							value="Thu "
 							onClick={onClickDay}
 						/>
 						T
@@ -183,7 +183,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Friday"
+							value="Fri "
 							onClick={onClickDay}
 						/>
 						F
@@ -192,7 +192,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						<input
 							type="checkbox"
 							name="day"
-							value="Saturday"
+							value="Sat "
 							onClick={onClickDay}
 						/>
 						S
@@ -242,7 +242,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							reminder: reminder,
 							title: title,
 							days: days,
-							options: options,
+							// options: options,
 							// saved: true,
 							// isSaveClicked: true,
 							// alarmSetting: alarmSetting,
