@@ -83,19 +83,14 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		options: options,
 	};
 
-	const addAlarmSetting = () => {
-		if (alarmSettings[0]) {
-			console.log(
-				'🚀 ~ file: AlarmSettingPage.js ~ line 73 ~ AlarmSettingPage ~ alarmSettings',
-				alarmSettings
-			);
-
-			setAlarmSettings([...alarmSettings, alarmSetting]);
-		} else {
-			console.log('nooooooooooooo');
-			setAlarmSettings([]);
-		}
-	};
+	// const addAlarmSetting = () => {
+	// 	if (alarmSettings[0]) {
+	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	} else {
+	// 		console.log('nooooooooooooo');
+	// 		setAlarmSettings([]);
+	// 	}
+	// };
 
 	// const addAlarmSetting = (alarmSetting) => {
 	// 	// if (alarmSettings) {
@@ -107,7 +102,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	// };
 
 	return (
-		<div>
+		<div className="alarm-setting-page">
 			<h1 className="page-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
@@ -120,7 +115,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							<option value="PM">PM</option>
 						</select>
 					</div>
-					<div>Reminder</div>
+					<div>Remind in</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
 					<div>minutes</div>
 				</div>
@@ -138,7 +133,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					/>
 				</div>
 				<div className="setting-middle2">
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -147,7 +142,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						S
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -156,7 +151,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						M
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -165,7 +160,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						T
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -174,7 +169,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						W
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -183,7 +178,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						T
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -192,7 +187,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						F
 					</div>
-					<div>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="day"
@@ -203,7 +198,13 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					</div>
 				</div>
 				<div className="setting-middle3">
-					<div>
+					<div
+						className="checkbox"
+						// style={{
+						// 	display: 'flex',
+						// 	alignItems: 'center',
+						// }}
+					>
 						<input
 							type="checkbox"
 							name="option"
@@ -213,7 +214,13 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						Snooze on Holiday
 					</div>
-					<div>
+					<div
+						className="checkbox"
+						// style={{
+						// 	display: 'flex',
+						// 	alignItems: 'center',
+						// }}
+					>
 						<input
 							type="checkbox"
 							name="option"

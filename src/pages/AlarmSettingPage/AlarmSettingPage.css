@@ -6,7 +6,20 @@
 	background-color: whitesmoke;
 	border-radius: 15px;
 	padding: 20px;
+	width: 400px;
+	font-size: 15px;
+	font-family: inherit;
 }
+
+.setting-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	/* gap: 30px; */
+	/* font-size: 30px; */
+	margin-bottom: 20px;
+}
+
 .hour,
 .minute,
 .reminder {
@@ -14,33 +27,24 @@
 	padding: 5px;
 	border: none;
 	border-radius: 5px;
-	width: 40px;
-	height: 30px;
-	font-size: 25px;
+	width: 20px;
+	height: 20px;
+	/* font-size: 25px; */
 	text-align: center;
 }
-/* .minute {
-	background-color: white;
-	padding: 5px;
-	border-radius: 5px;
-	width: 30px;
-	height: 30px;
-} */
 
-/* .reminder {
-	background-color: white;
-	padding: 5px;
-	border-radius: 5px;
-	width: 30px;
+.AMPM-chooser {
+	/* font-weight: 700; */
+	/* font-size: 1.02rem; */
+	width: 70px;
 	height: 30px;
-} */
-
-.setting-top {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 30px;
-	font-size: 30px;
+	border-radius: 20px;
+	outline: none;
+	border: 0;
+	/* padding: 15px 20px; */
+	background-size: 24px;
+	background-repeat: no-repeat;
+	background-position: calc(100% - var(--side-padding)) center;
 }
 
 .setting-middle1 {
@@ -48,13 +52,17 @@
 	justify-content: flex-start;
 	align-items: center;
 	gap: 15px;
-	font-size: 20px;
+	/* font-size: 20px; */
+}
+
+.setting-middle1 input {
+	border: 1px solid black;
 }
 
 .setting-middle2 {
 	display: flex;
 	justify-content: space-between;
-	font-size: 30px;
+	/* font-size: 30px; */
 	margin: 20px 0px 20px 0px;
 }
 
@@ -66,7 +74,12 @@
 .setting-middle3 {
 	display: flex;
 	justify-content: space-between;
-	font-size: 30px;
+	/* font-size: 30px; */
+}
+
+.checkbox {
+	display: flex;
+	align-items: center;
 }
 
 .setting-bottom {
@@ -77,32 +90,11 @@
 .setting-bottom button {
 	width: fit-content;
 	height: fit-content;
-	font-size: 30px;
+	/* font-size: 30px; */
 	margin-top: 10px;
 	border: none;
 	border-radius: 10px;
 	background-color: white;
 	padding: 5px 10px 5px 10px;
-  cursor: pointer;
-}
-
-.question-types {
-	/* height: 28px;
-	width: 40%;
-	border-radius: 5px;
-	margin-bottom: 20px;
-	font-size: small; */
-}
-
-.AMPM-chooser {
-	font-family: inherit;
-	font-weight: 700;
-	font-size: 1.02rem;
-	border-radius: 20px;
-	outline: none;
-	border: 0;
-	padding: 15px 20px;
-	background-size: 24px;
-	background-repeat: no-repeat;
-	background-position: calc(100% - var(--side-padding)) center;
+	cursor: pointer;
 }
