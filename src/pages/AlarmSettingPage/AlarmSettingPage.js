@@ -1,5 +1,5 @@
 import './AlarmSettingPage.css';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
 function AlarmSettingPage(alarmSettings, setAlarmSettings) {
@@ -10,6 +10,20 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [title, setTitle] = useState();
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
+
+	let location = useLocation();
+	let stateFromListPage = location.state;
+	let clickCount = stateFromListPage.count;
+	console.log(
+		'🚀 ~ file: AlarmSettingPage.js ~ line 17 ~ AlarmSettingPage ~ clickCount',
+		clickCount
+	);
+
+	const incrementCount = () => {
+		clickCount++;
+	};
+
+	incrementCount();
 
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
@@ -223,11 +237,15 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							// options: options,
 							// saved: true,
 							// isSaveClicked: true,
-							alarmSetting: alarmSetting,
+							// alarmSetting: alarmSetting,
 							// alarmSettings: alarmSettings,
+							count: clickCount,
 						}}
 					>
-						<button className="btn-save-setting" onClick={addAlarmSetting}>
+						<button
+							className="btn-save-setting"
+							// onClick={addAlarmSetting}
+						>
 							SAVE
 						</button>
 					</Link>
