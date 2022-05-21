@@ -49,13 +49,16 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
 		// console.log('counttttttttttttttttt',count);
-		// if (count === 1) {
-		// console.log('TRUE');
-		setHour(inputHour);
-		// }
-		// if (count === 2) {
-		setHour2(inputHour);
-		// }
+		if (count === 1) {
+			// console.log('TRUE');
+			setHour(inputHour);
+		}
+		if (count === 2) {
+			setHour2(inputHour);
+		}
+		if (count === 3) {
+			setHour3(inputHour);
+		}
 	};
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
