@@ -5,6 +5,9 @@ import './AlarmListPage.css';
 
 function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// const alarm_box = document.getElementById('alarm-box');
+	// const alarm_box1 = document.getElementById('alarm-box1');
+	// const alarm_box2 = document.getElementById('alarm-box2');
+	// const alarm_box3 = document.getElementById('alarm-box3');
 	// const [count, setCount] = useState(0);
 	var count = 0;
 	console.log(
@@ -27,15 +30,15 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	console.table(stateFromSettingPage);
 	// console.table(alarmSettings);
 
-	const renderAlarmBox = () => {
-		// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
-		if (stateFromSettingPage) {
-			console.log('stateFromSettingPage exists!');
-			return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
-		} else {
-			console.log('stateFromSettingPage does NOT exists!');
-		}
-	};
+	// const renderAlarmBox = () => {
+	// 	// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
+	// 	if (stateFromSettingPage) {
+	// 		console.log('stateFromSettingPage exists!');
+	// 		return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
+	// 	} else {
+	// 		console.log('stateFromSettingPage does NOT exists!');
+	// 	}
+	// };
 
 	// const renderBody = () => {
 	// 	return (
@@ -57,11 +60,13 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	if (count === 0) {
 		return (
 			<div className="alarm-list-page-wrapper">
-				<h1 className="page-title">Alarm List</h1>
-				<div id="btn-add-alarm-wrapper">
-					<Link to="/alarmSettingPage" state={{ count: count }}>
-						<button id="btn-add-alarm">Add Alarm</button>
-					</Link>
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
 				</div>
 
 				<div className="alarm-list">
@@ -75,16 +80,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	if (count === 1) {
 		return (
 			<div className="alarm-list-page-wrapper">
-				<h1 className="page-title">Alarm List</h1>
-				<div id="btn-add-alarm-wrapper">
-					<Link to="/alarmSettingPage" state={{ count: count }}>
-						<button id="btn-add-alarm">Add Alarm</button>
-					</Link>
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
 				</div>
 
 				<div className="alarm-list">
-					Click the Add Alarm button to add the alarm
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
 							<div id="time">08:17</div>
 							<div id="btn-on-off">
@@ -104,7 +110,12 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
 				</div>
@@ -115,16 +126,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	if (count === 2) {
 		return (
 			<div className="alarm-list-page-wrapper">
-				<h1 className="page-title">Alarm List</h1>
-				<div id="btn-add-alarm-wrapper">
-					<Link to="/alarmSettingPage" state={{ count: count }}>
-						<button id="btn-add-alarm">Add Alarm</button>
-					</Link>
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
 				</div>
 
 				<div className="alarm-list">
-					Click the Add Alarm button to add the alarm
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
 							<div id="time">08:17 AM</div>
 							<div id="btn-on-off">
@@ -144,10 +156,15 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box2">
 						<div className="list-left">
 							<div id="time">01:38 PM</div>
 							<div id="btn-on-off">
@@ -167,7 +184,12 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box2').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
 				</div>
@@ -178,16 +200,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	if (count === 3) {
 		return (
 			<div className="alarm-list-page-wrapper">
-				<h1 className="page-title">Alarm List</h1>
-				<div id="btn-add-alarm-wrapper">
-					<Link to="/alarmSettingPage" state={{ count: count }}>
-						<button id="btn-add-alarm">Add Alarm</button>
-					</Link>
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
 				</div>
 
 				<div className="alarm-list">
-					Click the Add Alarm button to add the alarm
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
 							<div id="time">08:17 AM</div>
 							<div id="btn-on-off">
@@ -207,10 +230,15 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box2">
 						<div className="list-left">
 							<div id="time">01:38 PM</div>
 							<div id="btn-on-off">
@@ -230,10 +258,15 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box2').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
-					<div className="alarm-box" id="alarm-box">
+					<div className="alarm-box" id="alarm-box3">
 						<div className="list-left">
 							<div id="time">07:02 PM</div>
 							<div id="btn-on-off">
@@ -253,7 +286,12 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							<Link to="/alarmSettingPage">
 								<button id="btn-setting">Setting</button>
 							</Link>
-							<button id="btn-delete">Delete</button>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box3').remove()}
+							>
+								Delete
+							</button>
 						</div>
 					</div>
 				</div>

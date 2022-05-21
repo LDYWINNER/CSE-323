@@ -2,6 +2,13 @@
 	cursor: pointer;
 }
 
+.page-header {
+  width: 400px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+}
+
 .page-title {
 	text-align: right;
 }
@@ -15,7 +22,7 @@
 	cursor: pointer;
 }
 
-#alarm-box {
+.alarm-box {
 	width: 400px;
 	height: 100px;
 	display: flex;
