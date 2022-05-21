@@ -389,7 +389,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                 className="calorieIntake__body__button"
                 onClick={() => getIntakecalories()}
               >
-                Next
+                Submit
               </div>
             </div>
           </div>
@@ -429,7 +429,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                 className="calorieIntake__body__button"
                 onClick={() => getIntakecalories()}
               >
-                Next
+                Submit
               </div>
             </div>
           </div>
@@ -464,7 +464,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                   className="calorieIntake__body__button"
                   onClick={() => getsumbit()}
                 >
-                  Submit
+                  Return
                 </div>
               </Link>
             </div>

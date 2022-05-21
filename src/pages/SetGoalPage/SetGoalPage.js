@@ -288,7 +288,7 @@ const SetGoalPage = ({ data, setData }) => {
               </div>
 
               <div class="setgoalpage__row">
-                <h4> To achiever your goal</h4>
+                <h4> To achieve your goal</h4>
               </div>
 
               <div className="calorieIntake__body__table__header">
