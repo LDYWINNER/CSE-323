@@ -59,11 +59,11 @@ const SetGoalPage = () => {
 						<h2>Set Diet Management Goal</h2>
 						<div class="setgoalpage__input-group">
 							<h4>Current Weight</h4>
-        					<input type="number" placeholder="Current Height(kg)"/>
+        					<input type="number" placeholder="Current Weight(kg)"/>
       					</div>
 						<div class="setgoalpage__input-group">
 							<h4>Goal Weight</h4>
-        					<input type="number" placeholder="Goal Height(kg)"/>
+        					<input type="number" placeholder="Goal Weight(kg)"/>
       					</div>
 						<div class="setgoalpage__row">
       						<div class="setgoalpage__col-half">
