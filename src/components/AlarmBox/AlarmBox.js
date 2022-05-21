@@ -1,10 +1,14 @@
 import { Link } from 'react-router-dom';
 
-function AlarmBox() {
+function AlarmBox(setting) {
+	const alarm_box = document.getElementById('alarm-box');
+	console.log('🚀 ~ file: AlarmBox.js ~ line 4 ~ AlarmBox ~ setting', setting);
+	console.log('setting hour:     ', setting.hour);
+
 	return (
 		<div className="alarm-box" id="alarm-box">
 			<div className="list-left">
-        <div id="time">08:17 AM</div>
+				<div id="time">08:17</div>
 				<div id="btn-on-off">
 					<button id="btn-on">ON</button>
 					<button id="btn-on">OFF</button>
@@ -22,14 +26,12 @@ function AlarmBox() {
 				<Link to="/alarmSettingPage">
 					<button id="btn-setting">Setting</button>
 				</Link>
-				<button
-					id="btn-delete"
-					// onClick={() => alarm_box.remove()}
-				>
+				<button id="btn-delete" onClick={() => alarm_box.remove()}>
 					Delete
 				</button>
 			</div>
 		</div>
 	);
 }
+
 export default AlarmBox;

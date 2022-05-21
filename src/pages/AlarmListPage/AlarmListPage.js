@@ -1,17 +1,70 @@
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage(alarmSettings, setAlarmSettings) {
-	// const alarm_box = document.getElementById('alarm-box');
+	var count = 0;
+	console.log(
+		'🚀 ~ file: AlarmListPage.js ~ line 10 ~ AlarmListPage ~ count',
+		count
+	);
 	let location = useLocation();
-	let inputSetting = location.state;
-	console.table(inputSetting);
-	// console.table(inputSetting.alarmSetting);
+	let stateFromSettingPage = location.state;
+	let editedTime = '09:55';
+	let isEdited = false;
+	// let hour;
+	if (stateFromSettingPage) {
+		count = stateFromSettingPage.count;
+		isEdited = stateFromSettingPage.isEdited;
+		var hour = stateFromSettingPage.hour;
+		var minute = stateFromSettingPage.minute;
+		var ampm = stateFromSettingPage.ampm;
+		var reminder = stateFromSettingPage.reminder;
+		var title = stateFromSettingPage.title;
+		var days = stateFromSettingPage.days;
+		// var options = stateFromSettingPage.options;
+	} else {
+		count = 0;
+	}
 
-	const renderAlarmBox = () => {
-		return <AlarmBox />;
-	};
+	function alarmOn(event) {
+		const el = event.target;
+		// el.setAttribute('style', 'background-color:green');
+		document
+			.getElementById('alarm-box1')
+			.setAttribute('style', 'background-color:green');
+	}
+
+	function alarmOff(event) {
+		const el = event.target;
+		// el.setAttribute('style', 'background-color:green');
+		document
+			.getElementById('alarm-box1')
+			.setAttribute('style', 'background-color:whitesmoke');
+	}
+
+	// function printDays(days) {
+	// 	let printedDays = '';
+	// 	for (let i = 0; i < days.length(); i++) {
+	// 		printedDays = printedDays + days[i] + ' ';
+	// 	}
+	// 	return printedDays;
+	// }
+
+	// REVIEW below is logged twice in the consol and I don't know why???
+	console.table(stateFromSettingPage);
+	// console.table(alarmSettings);
+
+	// const renderAlarmBox = () => {
+	// 	// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
+	// 	if (stateFromSettingPage) {
+	// 		console.log('stateFromSettingPage exists!');
+	// 		return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
+	// 	} else {
+	// 		console.log('stateFromSettingPage does NOT exists!');
+	// 	}
+	// };
 
 	// const renderBody = () => {
 	// 	return (
@@ -30,21 +83,276 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// 	);
 	// };
 
-	return (
-		<div className="alarm-list-page-wrapper">
-			<h1 className="page-title">Alarm List</h1>
-			<div id="btn-add-alarm-wrapper">
-				<Link to="/alarmSettingPage">
-					<button id="btn-add-alarm">Add Alarm</button>
-				</Link>
-			</div>
+	if (count === 0) {
+		return (
+			<div className="alarm-list-page-wrapper">
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
+				</div>
 
-			<div className="alarm-list">
-				Click the Add Alarm button to add the alarm
-				{renderAlarmBox()}
+				<div className="alarm-list">
+					Click the Add Alarm button to add the alarm
+					{/* {renderAlarmBox()} */}
+				</div>
 			</div>
-		</div>
-	);
+		);
+	}
+
+	if (count === 1) {
+		return (
+			<div className="alarm-list-page-wrapper">
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
+				</div>
+
+				<div className="alarm-list">
+					<div className="alarm-box" id="alarm-box1">
+						<div className="list-left">
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '08'}</div>
+								<div> : </div>
+								<div>{minute ? minute : '17'}</div>
+								<div>{ampm ? ampm : 'AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div id="btn-on-off">
+								<button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>{title ? title : 'Eat Breakfast'}</div>
+							</div>
+							<div id="date">
+								<div>{days[0] ? days : 'Everyday'}</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+
+	if (count === 2) {
+		return (
+			<div className="alarm-list-page-wrapper">
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
+				</div>
+
+				<div className="alarm-list">
+					<div className="alarm-box" id="alarm-box1">
+						<div className="list-left">
+							<div id="time">08:17 AM</div>
+							<div id="btn-on-off">
+								<button id="btn-on">ON</button>
+								<button id="btn-on">OFF</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>Eat Breakfast</div>
+							</div>
+							<div id="date">
+								<div>M W F</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+					<div className="alarm-box" id="alarm-box2">
+						<div className="list-left">
+							<div id="time">01:38 PM</div>
+							<div id="btn-on-off">
+								<button id="btn-on">ON</button>
+								<button id="btn-on">OFF</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>Eat Lunch</div>
+							</div>
+							<div id="date">
+								<div>M W F</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box2').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
+
+	if (count === 3) {
+		return (
+			<div className="alarm-list-page-wrapper">
+				<div className="page-header">
+					<h1 className="page-title">Alarm List</h1>
+					<div id="btn-add-alarm-wrapper">
+						<Link to="/alarmSettingPage" state={{ count: count }}>
+							<button id="btn-add-alarm">Add Alarm</button>
+						</Link>
+					</div>
+				</div>
+
+				<div className="alarm-list">
+					<div className="alarm-box" id="alarm-box1">
+						<div className="list-left">
+							<div id="time">08:17 AM</div>
+							<div id="btn-on-off">
+								<button id="btn-on">ON</button>
+								<button id="btn-on">OFF</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>Eat Breakfast</div>
+							</div>
+							<div id="date">
+								<div>M W F</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box1').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+					<div className="alarm-box" id="alarm-box2">
+						<div className="list-left">
+							<div id="time">01:38 PM</div>
+							<div id="btn-on-off">
+								<button id="btn-on">ON</button>
+								<button id="btn-on">OFF</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>Eat Lunch</div>
+							</div>
+							<div id="date">
+								<div>M W F</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box2').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+					<div className="alarm-box" id="alarm-box3">
+						<div className="list-left">
+							<div id="time">07:02 PM</div>
+							<div id="btn-on-off">
+								<button id="btn-on">ON</button>
+								<button id="btn-on">OFF</button>
+							</div>
+						</div>
+						<div className="list-middle">
+							<div id="title">
+								<div>Eat Dinner</div>
+							</div>
+							<div id="date">
+								<div>M W F</div>
+							</div>
+						</div>
+						<div className="list-right">
+							<Link
+								to="/alarmSettingPage"
+								state={{ count: count, isSetting: true, isEdited: isEdited }}
+							>
+								<button id="btn-setting">Setting</button>
+							</Link>
+							<button
+								id="btn-delete"
+								onClick={() => document.getElementById('alarm-box3').remove()}
+							>
+								Delete
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		);
+	}
 }
 
 export default AlarmListPage;

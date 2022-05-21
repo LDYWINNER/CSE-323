@@ -1,5 +1,5 @@
 import './AlarmSettingPage.css';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
 function AlarmSettingPage(alarmSettings, setAlarmSettings) {
@@ -11,13 +11,57 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
 
+	const [hour2, setHour2] = useState();
+	const [minute2, setMinute2] = useState();
+	const [ampm2, setAmPm2] = useState();
+	const [reminder2, setReminder2] = useState();
+	const [title2, setTitle2] = useState();
+	const [days2, setDays2] = useState([]);
+	const [options2, setOptions2] = useState([]);
+
+	const [hour3, setHour3] = useState();
+	const [minute3, setMinute3] = useState();
+	const [ampm3, setAmPm3] = useState();
+	const [reminder3, setReminder3] = useState();
+	const [title3, setTitle3] = useState();
+	const [days3, setDays3] = useState([]);
+	const [options3, setOptions3] = useState([]);
+
+	let location = useLocation();
+	let stateFromListPage = location.state;
+	let count = stateFromListPage.count;
+	let isSetting = stateFromListPage.isSetting;
+	let isEdited = stateFromListPage.isEdited;
+
+	const incrementCount = () => {
+		count++;
+	};
+
+	if (!isSetting) {
+		incrementCount();
+		isEdited = true;
+	}
+
+	console.log(
+		'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
+		count
+	);
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
+		// console.log('counttttttttttttttttt',count);
+		// if (count === 1) {
+		// console.log('TRUE');
 		setHour(inputHour);
+		// }
+		// if (count === 2) {
+		setHour2(inputHour);
+		// }
 	};
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
+		// if (count === 1) {
 		setMinute(inputMinute);
+		// }
 	};
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
@@ -32,13 +76,30 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		setTitle(inputTitle);
 	};
 
-	const onClickDay = (event) => {
-		let clickedDays = [...days, event.target.value];
+	const onClickDay = () => {
+		const clickedDaysQuery = 'input[name="day"]:checked';
+		const clickedDaysElement = document.querySelectorAll(clickedDaysQuery);
+
+		let clickedDays = [];
+		let daysCount = 0;
+		clickedDaysElement.forEach((el) => {
+			clickedDays[daysCount++] = el.value;
+		});
+
 		setDays(clickedDays);
 	};
 
-	const onClickOption = (event) => {
-		let clickedOptions = [...options, event.target.value];
+	const onClickOption = () => {
+		const clickedOptionsQuery = 'input[name="option"]:checked';
+		const clickedOptionsElement =
+			document.querySelectorAll(clickedOptionsQuery);
+
+		let clickedOptions = [];
+		let optionsCount = 0;
+		clickedOptionsElement.forEach((el) => {
+			clickedOptions[optionsCount++] = el.value;
+		});
+
 		setOptions(clickedOptions);
 	};
 
@@ -52,16 +113,26 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		options: options,
 	};
 
-	// const addAlarmSetting = (alarmSetting) => {
-	// 	if (alarmSettings) {
-	// 		setAlarmSettings(alarmSetting);
-	// 	} else {
+	// const addAlarmSetting = () => {
+	// 	if (alarmSettings[0]) {
 	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	} else {
+	// 		console.log('nooooooooooooo');
+	// 		setAlarmSettings([]);
 	// 	}
 	// };
 
+	// const addAlarmSetting = (alarmSetting) => {
+	// 	// if (alarmSettings) {
+	// 	// 	setAlarmSettings(alarmSetting);
+	// 	// } else {
+	// 	// 	setAlarmSettings([...alarmSettings, alarmSetting]);
+	// 	// }
+	// 	setAlarmSettings(alarmSetting);
+	// };
+
 	return (
-		<div>
+		<div className="alarm-setting-page">
 			<h1 className="page-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
@@ -70,11 +141,11 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<input type="text" className="minute" onChange={onChangeMinute} />
 					<div className="AMPM-chooser">
 						<select className="AMPM-chooser" onChange={onChangeAmPm}>
-							<option value="AM">AM</option>
-							<option value="PM">PM</option>
+							<option value=" AM">AM</option>
+							<option value=" PM">PM</option>
 						</select>
 					</div>
-					<div>Reminder</div>
+					<div>Remind in</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
 					<div>minutes</div>
 				</div>
@@ -92,41 +163,97 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					/>
 				</div>
 				<div className="setting-middle2">
-					<div>
-						<input type="checkbox" value="Sunday" onClick={onClickDay} />S
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Sun "
+							onClick={onClickDay}
+						/>
+						S
 					</div>
-					<div>
-						<input type="checkbox" value="Monday" onClick={onClickDay} />M
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Mon "
+							onClick={onClickDay}
+						/>
+						M
 					</div>
-					<div>
-						<input type="checkbox" value="Tuesday" onClick={onClickDay} />T
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Tue "
+							onClick={onClickDay}
+						/>
+						T
 					</div>
-					<div>
-						<input type="checkbox" value="Wednesday" onClick={onClickDay} />W
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Wed "
+							onClick={onClickDay}
+						/>
+						W
 					</div>
-					<div>
-						<input type="checkbox" value="Thrusday" onClick={onClickDay} />T
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Thu "
+							onClick={onClickDay}
+						/>
+						T
 					</div>
-					<div>
-						<input type="checkbox" value="Friday" onClick={onClickDay} />F
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Fri "
+							onClick={onClickDay}
+						/>
+						F
 					</div>
-					<div>
-						<input type="checkbox" value="Saturday" onClick={onClickDay} />S
+					<div className="checkbox">
+						<input
+							type="checkbox"
+							name="day"
+							value="Sat "
+							onClick={onClickDay}
+						/>
+						S
 					</div>
 				</div>
 				<div className="setting-middle3">
-					<div>
+					<div
+						className="checkbox"
+						// style={{
+						// 	display: 'flex',
+						// 	alignItems: 'center',
+						// }}
+					>
 						<input
 							type="checkbox"
+							name="option"
 							value="snooze"
 							style={{ width: '25px', height: '25px' }}
 							onClick={onClickOption}
 						/>
 						Snooze on Holiday
 					</div>
-					<div>
+					<div
+						className="checkbox"
+						// style={{
+						// 	display: 'flex',
+						// 	alignItems: 'center',
+						// }}
+					>
 						<input
 							type="checkbox"
+							name="option"
 							value="nutrients"
 							style={{ width: '25px', height: '25px' }}
 							onClick={onClickOption}
@@ -138,21 +265,24 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<Link
 						to="/alarmListPage"
 						state={{
-							// hour: hour,
-							// minute: minute,
-							// ampm: ampm,
-							// reminder: reminder,
-							// title: title,
-							// days: days,
+							hour: hour,
+							minute: minute,
+							ampm: ampm,
+							reminder: reminder,
+							title: title,
+							days: days,
 							// options: options,
 							// saved: true,
-							isSaveClicked: true,
-							alarmSetting: alarmSetting,
+							// isSaveClicked: true,
+							// alarmSetting: alarmSetting,
+							// alarmSettings: alarmSettings,
+							count: count,
+							isEdited: isEdited,
 						}}
 					>
 						<button
 							className="btn-save-setting"
-							// onClick={addAlarmSetting(alarmSetting)}
+							// onClick={addAlarmSetting}
 						>
 							SAVE
 						</button>
