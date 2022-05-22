@@ -110,7 +110,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 				</div>
 
 				<div className="alarm-list">
-					Click the Add Alarm button to add the alarm
+					Click the Add Alarm icon to add the alarm
 					{/* {renderAlarmBox()} */}
 				</div>
 			</div>
