@@ -156,7 +156,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>{title ? title : 'Eat Breakfast'}</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
 								<div>{days[0] ? days : 'Everyday'}</div>
@@ -167,7 +167,9 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								{/* <button className="btn-setting">Setting</button> */}
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
 								<button className="btn-setting">
 									<span class="material-symbols-rounded">settings</span>
 								</button>
@@ -190,11 +192,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 			<div className="alarm-list-page-wrapper">
 				<div className="page-header">
 					<h1 className="page-title">Alarm List</h1>
-					<div id="btn-add-alarm-wrapper">
+					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">add</span>
-								<span class="material-symbols-rounded">alarm</span>
+								<span class="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -203,18 +204,32 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 				<div className="alarm-list">
 					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
-							<div id="time">08:17 AM</div>
-							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div className="btn-on-off">
+								{/* <button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Breakfast</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -222,30 +237,50 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button className="btn-setting">Setting</button>
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
+
 					<div className="alarm-box" id="alarm-box2">
 						<div className="list-left">
-							<div id="time">01:38 PM</div>
-							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div className="btn-on-off">
+								{/* <button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Lunch</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -253,13 +288,18 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button className="btn-setting">Setting</button>
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box2').remove()}
+								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -273,11 +313,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 			<div className="alarm-list-page-wrapper">
 				<div className="page-header">
 					<h1 className="page-title">Alarm List</h1>
-					<div id="btn-add-alarm-wrapper">
+					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">add</span>
-								<span class="material-symbols-rounded">alarm</span>
+								<span class="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -286,18 +325,32 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 				<div className="alarm-list">
 					<div className="alarm-box" id="alarm-box1">
 						<div className="list-left">
-							<div id="time">08:17 AM</div>
-							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div className="btn-on-off">
+								{/* <button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Breakfast</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -305,30 +358,50 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button className="btn-setting">Setting</button>
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
+
 					<div className="alarm-box" id="alarm-box2">
 						<div className="list-left">
-							<div id="time">01:38 PM</div>
-							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div className="btn-on-off">
+								{/* <button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Lunch</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -336,30 +409,50 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button className="btn-setting">Setting</button>
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box2').remove()}
+								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
+
 					<div className="alarm-box" id="alarm-box3">
 						<div className="list-left">
-							<div id="time">07:02 PM</div>
-							<div id="btn-on-off">
-								<button id="btn-on">ON</button>
-								<button id="btn-on">OFF</button>
+							{/* <div id="time">08:17</div> */}
+							<div id="time" className="time">
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
+							</div>
+							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
+							<div className="btn-on-off">
+								{/* <button id="btn-on" onClick={alarmOn}>
+									ON
+								</button>
+								<button id="btn-on" onClick={alarmOff}>
+									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
+								</button>
 							</div>
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>Eat Dinner</div>
+								<div>{title ? title : ''}</div>
 							</div>
 							<div id="date">
-								<div>M W F</div>
+								<div>{days[0] ? days : 'Everyday'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -367,13 +460,18 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button className="btn-setting">Setting</button>
+								{/* <button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box3').remove()}
+								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
