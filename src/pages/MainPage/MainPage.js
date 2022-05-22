@@ -11,7 +11,9 @@ const MainPage = () => {
 					Click the Set Goal button on the header to set goals to start your
 					diet management
 				</div>
-				<div>Click the Alarm button to set and manage alarms</div>
+				<div style={{ alignSelf: 'start' }}>
+					Click the Alarm button to set and manage alarms
+				</div>
 				<div>
 					Click the Manage button to view nutrients records and add nutrients
 				</div>

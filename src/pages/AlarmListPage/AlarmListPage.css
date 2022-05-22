@@ -3,7 +3,7 @@
 }
 
 .page-header {
-	width: 435px;
+	width: 440px;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
@@ -19,20 +19,23 @@
 }
 
 #btn-add-alarm {
+	border: none;
+	background-color: transparent;
 	cursor: pointer;
 }
 
 .alarm-box {
-	width: 400px;
+	width: 440px;
 	height: 100px;
 	display: flex;
 	justify-content: space-between;
-	/* background-color: whitesmoke; */
-	background-color: green;
-  color: black;
+	background-color: whitesmoke;
+	/* background-color: rgba(144, 238, 144, 1); */
+	color: black;
 	border-radius: 15px;
 	padding: 20px;
 	margin-bottom: 10px;
+	box-shadow: 0px 3px 10px -2px rgb(0 0 0 / 100%);
 }
 
 .list-left {
@@ -44,6 +47,14 @@
 
 .time {
 	display: flex;
+}
+
+#on-off {
+	/* border: none; */
+	width: 100px;
+	height: 30px;
+	border-radius: 10px;
+	background-color: rgba(144, 238, 144, 1);
 }
 
 .list-middle {

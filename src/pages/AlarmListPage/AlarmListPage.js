@@ -11,7 +11,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	);
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
-	let editedTime = '09:55';
 	let isEdited = false;
 	// let hour;
 	if (stateFromSettingPage) {
@@ -29,19 +28,31 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	}
 
 	function alarmOn(event) {
-		const el = event.target;
+		// const el = event.target;
 		// el.setAttribute('style', 'background-color:green');
 		document
 			.getElementById('alarm-box1')
-			.setAttribute('style', 'background-color:green');
+			.setAttribute('style', 'background-color:rgba(144, 238, 144, 1)');
 	}
 
 	function alarmOff(event) {
-		const el = event.target;
+		// const el = event.target;
 		// el.setAttribute('style', 'background-color:green');
 		document
 			.getElementById('alarm-box1')
 			.setAttribute('style', 'background-color:whitesmoke');
+	}
+
+	function handleOnOff() {
+		let curr = document.getElementById('on-off').innerText;
+		if (curr === 'ON') {
+			document.getElementById('on-off').innerText = 'OFF';
+			document.getElementById('on-off').style.backgroundColor = 'whitesmoke';
+		} else {
+			document.getElementById('on-off').innerText = 'ON';
+			document.getElementById('on-off').style.backgroundColor =
+				'rgba(144, 238, 144, 1)';
+		}
 	}
 
 	// function printDays(days) {
@@ -90,7 +101,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">Add Alarm</button>
+							<button id="btn-add-alarm">
+								<span class="material-symbols-rounded">add</span>
+								<span class="material-symbols-rounded">alarm</span>
+							</button>
 						</Link>
 					</div>
 				</div>
@@ -110,7 +124,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">Add Alarm</button>
+							<button id="btn-add-alarm">
+								<span class="material-symbols-rounded">add</span>
+								<span class="material-symbols-rounded">alarm</span>
+							</button>
 						</Link>
 					</div>
 				</div>
@@ -120,18 +137,21 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-left">
 							{/* <div id="time">08:17</div> */}
 							<div id="time" className="time">
-								<div>{hour ? hour : '08'}</div>
-								<div> : </div>
-								<div>{minute ? minute : '17'}</div>
-								<div>{ampm ? ampm : 'AM'}</div>
+								<div>{hour ? hour : '00 '}</div>
+								<div>:</div>
+								<div>{minute ? minute : ' 00'}</div>
+								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
 							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div id="btn-on-off">
-								<button id="btn-on" onClick={alarmOn}>
+								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
 								</button>
 								<button id="btn-on" onClick={alarmOff}>
 									OFF
+								</button> */}
+								<button id="on-off" onClick={handleOnOff}>
+									ON
 								</button>
 							</div>
 						</div>
@@ -170,7 +190,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">Add Alarm</button>
+							<button id="btn-add-alarm">
+								<span class="material-symbols-rounded">add</span>
+								<span class="material-symbols-rounded">alarm</span>
+							</button>
 						</Link>
 					</div>
 				</div>
@@ -250,7 +273,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">Add Alarm</button>
+							<button id="btn-add-alarm">
+								<span class="material-symbols-rounded">add</span>
+								<span class="material-symbols-rounded">alarm</span>
+							</button>
 						</Link>
 					</div>
 				</div>

@@ -61,10 +61,11 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		}
 	};
 	const onChangeMinute = (event) => {
-		let inputMinute = event.target.value;
-		// if (count === 1) {
+    let inputMinute = event.target.value;
+    // TODO add conditions
+		if (count === 1) {
 		setMinute(inputMinute);
-		// }
+		}
 	};
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
