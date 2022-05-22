@@ -312,7 +312,7 @@ const CalorieIntakePage = ({ data, setData }) => {
             <div className="calorieIntake__body">
               {/* <FoodIntakeItem/> */}
               <div className="calorieIntake__head__date ">
-                <Link to="/calendarViewPage">{date}</Link>
+                <Link to="/calendarViewPage" style={{ textDecoration: 'none' }}>{date}</Link>
               </div>
               <div className="calorieIntake__body__header">
                 <div className="calorieIntake__body__header_item">Time</div>
