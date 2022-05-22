@@ -62,9 +62,10 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	};
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
-		// if (count === 1) {
-		setMinute(inputMinute);
-		// }
+		// TODO add conditions
+		if (count === 1) {
+			setMinute(inputMinute);
+		}
 	};
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
@@ -153,12 +154,11 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<div>minutes</div>
 				</div>
 				<div className="setting-middle1">
-					<div style={{ width: '140px' }}>Alarm Title</div>
+					<div style={{ width: '190px' }}>Alarm Title</div>
 					<input
 						type="text"
 						onChange={onChangeTitle}
 						style={{
-							backgroundColor: 'white',
 							width: '100%',
 							padding: '8px',
 							borderRadius: '5px',
