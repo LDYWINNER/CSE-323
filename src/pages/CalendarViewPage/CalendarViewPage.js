@@ -126,13 +126,13 @@ const CalendarViewPage = () => {
 							<div className="calendar__date calendar__date--selected">
 								<span>20</span>
 							</div>
-							<Link to="/calorieIntakePage/2022.05.21">
+							<Link to="/calorieIntakePage/2022.05.21" style={{ textDecoration: 'none' }}>
 								<div className="calendar__date calendar__date--selected calendar__date--last-date calendar__date--range-end">
 									<span>21</span>
 								</div>
 							</Link>
 							<div className="calendar__date">
-								<Link to="/calorieIntakePage/2022.05.22">
+								<Link to="/calorieIntakePage/2022.05.22" style={{ textDecoration: 'none' }}>
 									<span>22</span>
 								</Link>
 							</div>
@@ -168,7 +168,7 @@ const CalendarViewPage = () => {
 
 					<div className="calendar__buttons">
 						
-						<Link to="/graphViewPage">
+						<Link to="/graphViewPage" style={{ textDecoration: 'none' }}>
 							<button className="calendar__button calendar__button--primary select__button__style">
 								Graph View
 							</button>

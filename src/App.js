@@ -10,6 +10,7 @@ import GraphViewPage from './pages/GraphViewPage/GraphViewPage';
 import SetGoalPage from './pages/SetGoalPage/SetGoalPage';
 import CalendarViewPage from './pages/CalendarViewPage/CalendarViewPage';
 import React, { useState } from 'react';
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
 // import Header from "./components/Header/Header";
 function App() {
 	let foodData = [

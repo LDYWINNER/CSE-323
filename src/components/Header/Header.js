@@ -6,7 +6,7 @@ const Header = () => {
 	return (
 		<>
 			<header className="header">
-				<Link to="/">
+				<Link to="/" style={{ textDecoration: 'none' }}>
 					<div className="header__title">DAA</div>
 				</Link>
 				<div className="header_menu">
