@@ -47,7 +47,8 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		let curr = document.getElementById('on-off').innerText;
 		if (curr === 'ON') {
 			document.getElementById('on-off').innerText = 'OFF';
-			document.getElementById('on-off').style.backgroundColor = 'whitesmoke';
+			document.getElementById('on-off').style.backgroundColor =
+				'rgb(216, 223, 212)';
 		} else {
 			document.getElementById('on-off').innerText = 'ON';
 			document.getElementById('on-off').style.backgroundColor =
@@ -101,9 +102,8 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">
-								<span class="material-symbols-rounded">add</span>
-								<span class="material-symbols-rounded">alarm</span>
+							<button className="btn-add-alarm">
+								<span class="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -122,11 +122,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 			<div className="alarm-list-page-wrapper">
 				<div className="page-header">
 					<h1 className="page-title">Alarm List</h1>
-					<div id="btn-add-alarm-wrapper">
+					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">
-								<span class="material-symbols-rounded">add</span>
-								<span class="material-symbols-rounded">alarm</span>
+							<button className="btn-add-alarm">
+								<span class="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -143,7 +142,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
 							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
-							<div id="btn-on-off">
+							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
 								</button>
@@ -168,13 +167,16 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								{/* <button className="btn-setting">Setting</button> */}
+								<button className="btn-setting">
+									<span class="material-symbols-rounded">settings</span>
+								</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								Delete
+								<span class="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -190,7 +192,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">
+							<button className="btn-add-alarm">
 								<span class="material-symbols-rounded">add</span>
 								<span class="material-symbols-rounded">alarm</span>
 							</button>
@@ -220,10 +222,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								<button className="btn-setting">Setting</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
 								Delete
@@ -251,10 +253,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								<button className="btn-setting">Setting</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box2').remove()}
 							>
 								Delete
@@ -273,7 +275,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<h1 className="page-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
-							<button id="btn-add-alarm">
+							<button className="btn-add-alarm">
 								<span class="material-symbols-rounded">add</span>
 								<span class="material-symbols-rounded">alarm</span>
 							</button>
@@ -303,10 +305,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								<button className="btn-setting">Setting</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
 								Delete
@@ -334,10 +336,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								<button className="btn-setting">Setting</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box2').remove()}
 							>
 								Delete
@@ -365,10 +367,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								to="/alarmSettingPage"
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
-								<button id="btn-setting">Setting</button>
+								<button className="btn-setting">Setting</button>
 							</Link>
 							<button
-								id="btn-delete"
+								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box3').remove()}
 							>
 								Delete
