@@ -24,4 +24,4 @@ We are going to use a three step process. First, each of the members in the grou
 
 # Website Link
 
-[Click here](daaofficial.netlify.app)
+[daaofficial.netlify.app](https://daaofficial.netlify.app/)
