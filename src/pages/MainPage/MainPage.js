@@ -6,7 +6,6 @@ const MainPage = () => {
 		<>
 			<main className="main">
 				{' '}
-				<h1>Here is main page</h1>
 				<div>
 					Click the Set Goal button on the header to set goals to start your
 					diet management
@@ -17,6 +16,10 @@ const MainPage = () => {
 				<div>
 					Click the Manage button to view nutrients records and add nutrients
 				</div>
+				<p>
+					This is a Diet Assist App to help the users who suddenly gained weight
+					and are in need of persistant management
+				</p>
 			</main>
 		</>
 	);
