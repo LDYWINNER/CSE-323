@@ -103,7 +103,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">alarm_add</span>
+								<span className="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -125,7 +125,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">alarm_add</span>
+								<span className="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -168,17 +168,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -195,7 +195,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">alarm_add</span>
+								<span className="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -238,17 +238,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -289,17 +289,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -316,7 +316,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					<div className="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
-								<span class="material-symbols-rounded">alarm_add</span>
+								<span className="material-symbols-rounded">alarm_add</span>
 							</button>
 						</Link>
 					</div>
@@ -359,17 +359,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -410,17 +410,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>
@@ -461,17 +461,17 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								state={{ count: count, isSetting: true, isEdited: isEdited }}
 							>
 								{/* <button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button> */}
 								<button className="btn-setting">
-									<span class="material-symbols-rounded">settings</span>
+									<span className="material-symbols-rounded">settings</span>
 								</button>
 							</Link>
 							<button
 								className="btn-delete"
 								onClick={() => document.getElementById('alarm-box1').remove()}
 							>
-								<span class="material-symbols-rounded">delete</span>
+								<span className="material-symbols-rounded">delete</span>
 							</button>
 						</div>
 					</div>

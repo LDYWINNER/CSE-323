@@ -25,7 +25,7 @@ function AlarmBox(setting) {
 			<div className="list-right">
 				<Link to="/alarmSettingPage">
 					<button className="btn-setting">
-						<span class="material-symbols-rounded">settings</span>
+						<span className="material-symbols-rounded">settings</span>
 					</button>
 				</Link>
 				<button className="btn-delete" onClick={() => alarm_box.remove()}>
