@@ -1,5 +1,12 @@
 # CSE323
 
+# Website Link
+
+[daaofficial.netlify.app](https://daaofficial.netlify.app/)
+
+- On the manage page, user only click on May 21 and May 22.
+- Only Apple, Curry, Pizza, Salad, and Toast can be entered on the daily calorie record page.
+
 # All team members' names and Stony Brook email addresses
 
 - Dongyoon Lee (dongyoon.lee.1@stonybrook.edu)
@@ -21,7 +28,3 @@ There are several existing solutions. Common solution is calculating the recomme
 # Your plan to find people in your target population to interview them (and potentially also survey or observe). This could be via a specific online forum, in-person at certain locations,attending a meetup, etc. Describe the specific process you will use to find these people, as you will need to interview at least 3 target users for the next assignment (via phone, online,or in-person).
 
 We are going to use a three step process. First, each of the members in the group will ask one person personally about the website. Three interviewees will be at different target levels. They will be divided into beginners with no or small information on diet, intermediate with moderate information on diet, and advanced who either actually have tried dieting or are currently on diet. This first step is to have three different viewpoints on the needs. Although, more ideas will be taken into consideration from the moderate and advanced because they have more potential to provide feedback from their own experience. The beginners may suggest a fresh idea so their ideas will be evaluated more. Second step is when we have a prototype of a website. Here, the target user will be not limited so we will ask survey questions and post on SUNY students group chat for quantitative feedback where we include them trying our website. Lastly, when the website is done, there will be last survey questions targeting people in the gym for last feedback. Unless great change seems to be needed, the website will be considered done.
-
-# Website Link
-
-[daaofficial.netlify.app](https://daaofficial.netlify.app/)
