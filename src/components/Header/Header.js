@@ -13,9 +13,9 @@ const Header = () => {
           <Link to="/setGoalPage">
             <button>Set Goal</button>
           </Link>
-          {/* <Link to="/alarmListPage">
-						<button>Alarm</button>
-					</Link> */}
+          <Link to="/alarmListPage">
+            <button>Alarm</button>
+          </Link>
           <Link to="/calendarViewPage">
             <button>Manage</button>
           </Link>
