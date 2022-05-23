@@ -7,6 +7,12 @@
 - On the manage page, user only click on May 21 and May 22.
 - Only Apple, Curry, Pizza, Salad, and Toast can be entered on the daily calorie record page.
 
+- To test the Alarm Tasks, follow the below instructions and there will be updates afterwards for more options.
+- Set the first alarm using this preset data={ 7, 30, AM, 5, Eat Breakfast, days_checkbox: M, W, F, options_checkbox: (does not matter at this stage)}
+- Set the second alarm using this preset data={12, 30, PM, 5, Eat Lunch, days_checkbox: (any dates to repeat), options_checkbox: (does not matter at this stage)}
+- When there is only one alarm box, you can change the setting by clicking the setting(gear) icon and click the SAVE button.
+- Further free configurations will be updated.
+
 # All team members' names and Stony Brook email addresses
 
 - Dongyoon Lee (dongyoon.lee.1@stonybrook.edu)
