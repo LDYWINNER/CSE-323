@@ -22,3 +22,22 @@
 	margin-top: 50px;
 }
 
+p {
+  width: 440px;
+  font-size: larger;
+  font-weight: bolder;
+}
+
+.main-instructions {
+	width: 440px;
+	background-color: rgb(216, 223, 212);
+	border: none;
+  border-radius: 15px;
+  padding: 10px;
+  font-size: large;
+  font-weight: bold;
+}
+
+.instruction {
+	margin-bottom: 10px;
+}
