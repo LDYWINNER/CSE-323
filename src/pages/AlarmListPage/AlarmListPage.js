@@ -1,28 +1,24 @@
-import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage(alarmSettings, setAlarmSettings) {
 	var count = 0;
-	console.log(
-		'🚀 ~ file: AlarmListPage.js ~ line 10 ~ AlarmListPage ~ count',
-		count
-	);
+	let isEdited = false;
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
-	let isEdited = false;
-	// let hour;
+
 	if (stateFromSettingPage) {
 		count = stateFromSettingPage.count;
 		isEdited = stateFromSettingPage.isEdited;
 		var hour = stateFromSettingPage.hour;
+		var hour2 = stateFromSettingPage.hour2;
 		var minute = stateFromSettingPage.minute;
+		var minute2 = stateFromSettingPage.minute2;
 		var ampm = stateFromSettingPage.ampm;
-		var reminder = stateFromSettingPage.reminder;
+		var ampm2 = stateFromSettingPage.ampm2;
 		var title = stateFromSettingPage.title;
+		var title2 = stateFromSettingPage.title2;
 		var days = stateFromSettingPage.days;
-		// var options = stateFromSettingPage.options;
 	} else {
 		count = 0;
 	}
@@ -206,10 +202,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-left">
 							{/* <div id="time">08:17</div> */}
 							<div id="time" className="time">
-								<div>{hour ? hour : '00 '}</div>
+								<div>{hour2 ? hour : '07 '}</div>
 								<div>:</div>
-								<div>{minute ? minute : ' 00'}</div>
-								<div>{ampm ? ampm : ' AM'}</div>
+								<div>{minute2 ? minute : ' 30'}</div>
+								<div>{ampm2 ? ampm : ' AM'}</div>
 							</div>
 							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
@@ -226,10 +222,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						</div>
 						<div className="list-middle">
 							<div id="title">
-								<div>{title ? title : ''}</div>
+								<div>{title2 ? title : 'Eat Breakfast'}</div>
 							</div>
 							<div id="date">
-								<div>{days[0] ? days : 'Everyday'}</div>
+								<div>{days[0] ? days : 'Mon Wed Fri'}</div>
 							</div>
 						</div>
 						<div className="list-right">
@@ -297,7 +293,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box1').remove()}
+								onClick={() => document.getElementById('alarm-box2').remove()}
 							>
 								<span className="material-symbols-rounded">delete</span>
 							</button>
@@ -418,7 +414,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box1').remove()}
+								onClick={() => document.getElementById('alarm-box2').remove()}
 							>
 								<span className="material-symbols-rounded">delete</span>
 							</button>
@@ -469,7 +465,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 							</Link>
 							<button
 								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box1').remove()}
+								onClick={() => document.getElementById('alarm-box3').remove()}
 							>
 								<span className="material-symbols-rounded">delete</span>
 							</button>

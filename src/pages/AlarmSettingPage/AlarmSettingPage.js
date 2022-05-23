@@ -49,32 +49,49 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
 		// console.log('counttttttttttttttttt',count);
-		if (count === 1) {
-			// console.log('TRUE');
-			setHour(inputHour);
-		}
-		if (count === 2) {
-			setHour2(inputHour);
-		}
-		if (count === 3) {
-			setHour3(inputHour);
-		}
+		// if (count === 1) {
+		// console.log('11111111111111');
+		setHour(inputHour);
+		// } else if (count === 2) {
+		// 	console.log('2222222222222');
+		// 	setHour2(inputHour);
+		// 	console.log(
+		// 		'🚀 ~ file: AlarmSettingPage.js ~ line 59 ~ onChangeHour ~ inputHour',
+		// 		inputHour
+		// 	);
+		// } else if (count === 3) {
+		// 	setHour3(inputHour);
+		// }
 	};
+
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
 		// TODO add conditions
-		if (count === 1) {
-			setMinute(inputMinute);
-		}
+		// if (count === 1) {
+		setMinute(inputMinute);
+		// } else if (count === 2) {
+		// 	setMinute2(inputMinute);
+		// } else if (count === 3) {
+		// 	setMinute3(inputMinute);
+		// }
 	};
+
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
+		// if (count === 1) {
 		setAmPm(inputAmPm);
+		// } else if (count === 2) {
+		// 	setAmPm2(inputAmPm);
+		// } else if (count === 3) {
+		// 	setAmPm3(inputAmPm);
+		// }
 	};
+
 	const onChangeReminder = (event) => {
 		let inputReminder = event.target.value;
 		setReminder(inputReminder);
 	};
+
 	const onChangeTitle = (event) => {
 		let inputTitle = event.target.value;
 		setTitle(inputTitle);
@@ -231,13 +248,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					</div>
 				</div>
 				<div className="setting-middle3">
-					<div
-						className="checkbox"
-						// style={{
-						// 	display: 'flex',
-						// 	alignItems: 'center',
-						// }}
-					>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="option"
@@ -247,13 +258,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						/>
 						Snooze on Holiday
 					</div>
-					<div
-						className="checkbox"
-						// style={{
-						// 	display: 'flex',
-						// 	alignItems: 'center',
-						// }}
-					>
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="option"
@@ -269,16 +274,13 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						to="/alarmListPage"
 						state={{
 							hour: hour,
+							hour2: hour2,
 							minute: minute,
+							minute2: minute2,
 							ampm: ampm,
-							reminder: reminder,
+							ampm2: ampm2,
 							title: title,
 							days: days,
-							// options: options,
-							// saved: true,
-							// isSaveClicked: true,
-							// alarmSetting: alarmSetting,
-							// alarmSettings: alarmSettings,
 							count: count,
 							isEdited: isEdited,
 						}}
