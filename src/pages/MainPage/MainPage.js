@@ -13,11 +13,7 @@ const MainPage = () => {
 						Click the Set Goal button on the header to set goals to start your
 						diet management
 					</div>
-					<div
-						className="instruction"
-						id="inst2"
-						style={{ alignSelf: 'start' }}
-					>
+					<div className="instruction">
 						Click the Alarm button to set and manage alarms
 					</div>
 					<div className="instruction">
