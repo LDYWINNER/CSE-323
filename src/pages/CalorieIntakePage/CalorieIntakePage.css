@@ -105,6 +105,13 @@
   font-size: 1rem;
 }
 
+.calorieIntake__body__header_item_for_header {
+  width: 50px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
 .calorieIntake__body_foodIntakeItem_delete_icon {
   margin-left: 9px;
   width: 50px;

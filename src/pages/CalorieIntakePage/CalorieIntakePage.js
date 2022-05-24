@@ -337,10 +337,18 @@ const CalorieIntakePage = ({ data, setData }) => {
               </div>
 
               <div className="calorieIntake__body__header">
-                <div className="calorieIntake__body__header_item">Time</div>
-                <div className="calorieIntake__body__header_item">Name</div>
-                <div className="calorieIntake__body__header_item">Calorie</div>
-                <div className="calorieIntake__body__header_item">Amount</div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Time
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Name
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Calorie
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Amount
+                </div>
                 <div className="calorieIntake__body__header_item_for_operation">
                   Operation
                 </div>
@@ -451,11 +459,21 @@ const CalorieIntakePage = ({ data, setData }) => {
                 </div>
               </div>
               <div className="calorieIntake__body__header">
-                <div className="calorieIntake__body__header_item">Name</div>
-                <div className="calorieIntake__body__header_item">Fat</div>
-                <div className="calorieIntake__body__header_item">Carbs</div>
-                <div className="calorieIntake__body__header_item">Protein</div>
-                <div className="calorieIntake__body__header_item">Amount</div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Name
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Fat
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Carbs
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Protein
+                </div>
+                <div className="calorieIntake__body__header_item_for_header">
+                  Amount
+                </div>
               </div>
               {displayNutrientsItems()}
 

@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Rounded Elegance";
-  src: url("fonts/Rounded_Elegance.ttf") format("truetype");
+  font-family: "arvo";
+  src: url("http://fonts.cdnfonts.com/css/arvo") format("truetype");
 }
 #root {
   width: -webkit-fill-available;
@@ -15,7 +15,7 @@
   --text-100: rgba(8, 20, 46, 1);
   --text-50: rgba(131, 137, 151, 1);
 
-  --font: "Rounded Elegance";
+  --font: "arvo";
   --size-title: 3rem;
   --size-btn: 1.5rem;
   --size-txt: 1.2rem;
