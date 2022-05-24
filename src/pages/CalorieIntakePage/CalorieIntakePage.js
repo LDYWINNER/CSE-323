@@ -77,13 +77,13 @@ const CalorieIntakePage = ({ data, setData }) => {
   };
 
   function foodExists(name) {
-    return foodData.some(function (el) {
+    return data.foodData.some(function (el) {
       return el.name === name;
     });
   }
 
   function foodAlreadyExists(name) {
-    return data.foodData.some(function (el) {
+    return fooditems.some(function (el) {
       return el.name === name;
     });
   }
