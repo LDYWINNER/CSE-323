@@ -185,6 +185,7 @@ input:not(:hover) {
 }
 
 .registertag__main-search-input {
+  font-weight: bold;
   width: 100%;
   border: none;
   overflow: hidden;
