@@ -127,7 +127,7 @@ const EditProfileModal = ({ data, setData }) => {
               <input
                 type="text"
                 className="register__name"
-                placeholder="username"
+                placeholder="foodname"
                 value={foodName}
                 onChange={(event) => {
                   let exist = foodAlreadyExists(event.target.value);
