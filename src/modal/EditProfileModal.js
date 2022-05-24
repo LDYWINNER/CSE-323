@@ -149,7 +149,7 @@ const EditProfileModal = ({ data, setData }) => {
                 }}
               ></input>
               <div className="register__name-warning">
-                {isavailable ? "Exist FoodName" : "Nonexist FoodName"}
+                {isavailable ? "Exist Food Name" : "Nonexist Food Name"}
               </div>
               <br></br>
               <div className="register_subtitle"> Type Food Calorie </div>
