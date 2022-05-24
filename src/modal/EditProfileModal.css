@@ -68,6 +68,7 @@ input:not(:hover) {
   display: flex;
   margin: var(--margin-out);
   font-size: 2rem;
+  font-weight: bold;
   justify-content: space-between;
 }
 
@@ -89,7 +90,7 @@ input:not(:hover) {
 }
 
 .register__title {
-  font-size: var(--size-title);
+  font-size: 2rem;
   font-weight: bold;
 }
 
@@ -175,6 +176,7 @@ input:not(:hover) {
   align-items: center;
   border-bottom: lightgray 1px solid;
   height: 2rem;
+  margin-bottom: 20px;
 }
 
 .registertag__main-search-icon {
