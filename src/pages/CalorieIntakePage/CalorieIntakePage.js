@@ -11,7 +11,7 @@ const CalorieIntakePage = ({ data, setData }) => {
   const { date } = useParams();
   const [foodname, setFoodname] = useState("");
   const [foodtime, setFoodtime] = useState("");
-  const [foodamount, setFoodamount] = useState(0);
+  const [foodamount, setFoodamount] = useState(1);
   const [selectItem, setSelectItem] = useState("");
   const [page, setPage] = useState(0);
   const [foodData, setFoodData] = useState(data.foodData);
@@ -40,7 +40,7 @@ const CalorieIntakePage = ({ data, setData }) => {
     });
     const resultdata = [
       {
-        dailynurient: "Recom mend",
+        dailynurient: "For your Goal",
         calories: Number(data.userData.recommendCalories),
         fat: Number(Math.round(data.userData.recommendFat)),
         carbs: Number(Math.round(data.userData.recommendCarbs)),
@@ -54,7 +54,7 @@ const CalorieIntakePage = ({ data, setData }) => {
         protein: Number(Math.round(intakeProtein)),
       },
       {
-        dailynurient: "Need More",
+        dailynurient: "Eat More",
         calories:
           Number(data.userData.recommendCalories) -
           Number(Math.round(intakeCalories)),
@@ -81,13 +81,13 @@ const CalorieIntakePage = ({ data, setData }) => {
   }
 
   function foodAlreadyExists(name) {
-    return fooditems.some(function (el) {
+    return data.foodData.some(function (el) {
       return el.name === name;
     });
   }
 
   function findFoodDatbyName(name) {
-    return foodData.find((element) => {
+    return data.foodData.find((element) => {
       return element.name === name;
     });
   }
@@ -110,7 +110,7 @@ const CalorieIntakePage = ({ data, setData }) => {
         setFooditems((oldArray) => [...oldArray, newElement]);
         setFoodname("");
         setFoodtime("");
-        setFoodamount(0);
+        setFoodamount(1);
       }
     }
   };
@@ -161,36 +161,36 @@ const CalorieIntakePage = ({ data, setData }) => {
 
     for (let i = 0; i < fooditems.length; i++) {
       let singleFooditem = fooditems[i];
+      const fddata = findFoodDatbyName(singleFooditem.name);
+
       result.push(
         <div
           className="calorieIntake__body_item_container"
           onClick={() => {
-            if (selectItem !== singleFooditem.name) {
-              setSelectItem(singleFooditem.name);
+            if (selectItem !== fddata.name) {
+              setSelectItem(fddata.name);
             }
           }}
         >
+          <div className="calorieIntake__body__header_item">{fddata.name}</div>
           <div className="calorieIntake__body__header_item">
-            {singleFooditem.name}
+            {Math.ceil(fddata.fat) * singleFooditem.amount}g
           </div>
           <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.fat) * singleFooditem.amount}g
+            {Math.ceil(fddata.carbs) * singleFooditem.amount}g
           </div>
           <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.carbs) * singleFooditem.amount}g
-          </div>
-          <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.protein) * singleFooditem.amount}g
+            {Math.ceil(fddata.protein) * singleFooditem.amount}g
           </div>
           <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
             <MdAdd
-              onClick={() => addAmount(singleFooditem.name)}
+              onClick={() => addAmount(fddata.name)}
               className="calorieIntake__body_foodIntakeItem_puls_icon"
             />
             {singleFooditem.amount}
             <MdRemove
               onClick={() => {
-                removeAmount(singleFooditem.name);
+                removeAmount(fddata.name);
               }}
               className="calorieIntake__body_foodIntakeItem_minus_icon"
             />
@@ -204,45 +204,45 @@ const CalorieIntakePage = ({ data, setData }) => {
 
   const displayItems = () => {
     const result = [];
+
     for (let i = 0; i < fooditems.length; i++) {
       let singleFooditem = fooditems[i];
+      const fddata = findFoodDatbyName(singleFooditem.name);
       result.push(
         <div
           className="calorieIntake__body_item_container"
           onClick={() => {
-            if (selectItem !== singleFooditem.name) {
-              setSelectItem(singleFooditem.name);
+            if (selectItem !== fddata.name) {
+              setSelectItem(fddata.name);
             }
           }}
         >
           <div className="calorieIntake__body__header_item">
             {singleFooditem.time}
           </div>
+          <div className="calorieIntake__body__header_item">{fddata.name}</div>
           <div className="calorieIntake__body__header_item">
-            {singleFooditem.name}
-          </div>
-          <div className="calorieIntake__body__header_item">
-            {Math.ceil(singleFooditem.calories) * singleFooditem.amount}kcal
+            {Math.ceil(fddata.calories) * singleFooditem.amount}kcal
           </div>
           <div className="calorieIntake__body_foodIntakeItem_ammount_table ">
             <MdAdd
-              onClick={() => addAmount(singleFooditem.name)}
+              onClick={() => addAmount(fddata.name)}
               className="calorieIntake__body_foodIntakeItem_puls_icon"
             />
             {singleFooditem.amount}
             <MdRemove
               onClick={() => {
-                removeAmount(singleFooditem.name);
+                removeAmount(fddata.name);
               }}
               className="calorieIntake__body_foodIntakeItem_minus_icon"
             />
           </div>
           <div className="calorieIntake__body__header_item">
             {" "}
-            {selectItem === singleFooditem.name && (
+            {selectItem === fddata.name && (
               <MdDeleteOutline
                 onClick={() => {
-                  removeData(singleFooditem.name);
+                  removeData(fddata.name);
                 }}
                 className="calorieIntake__body_foodIntakeItem_delete_icon"
               />
@@ -311,9 +311,29 @@ const CalorieIntakePage = ({ data, setData }) => {
           <div className="calorieIntake">
             <div className="calorieIntake__body">
               {/* <FoodIntakeItem/> */}
-              <div className="calorieIntake__head__date ">
-                <Link to="/calendarViewPage" style={{ textDecoration: 'none' }}>{date}</Link>
+              <div className="calorieIntake__head__section">
+                {" "}
+                <div
+                  className="calorieIntake__head__edit_food"
+                  onClick={() =>
+                    setData({
+                      ...data,
+                      editProfileModal: !data.editProfileModal,
+                    })
+                  }
+                >
+                  ADD or Edit Food
+                </div>
+                <div className="calorieIntake__head__date ">
+                  <Link
+                    to="/calendarViewPage"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {date}
+                  </Link>
+                </div>
               </div>
+
               <div className="calorieIntake__body__header">
                 <div className="calorieIntake__body__header_item">Time</div>
                 <div className="calorieIntake__body__header_item">Name</div>
@@ -353,7 +373,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                   {foodamount}
                   <MdRemove
                     onClick={() => {
-                      if (foodamount !== 0) {
+                      if (foodamount !== 1) {
                         setFoodamount(foodamount - 1);
                       }
                     }}
@@ -389,7 +409,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                 className="calorieIntake__body__button"
                 onClick={() => getIntakecalories()}
               >
-                Submit
+                See Result
               </div>
             </div>
           </div>
@@ -406,8 +426,27 @@ const CalorieIntakePage = ({ data, setData }) => {
           <div className="calorieIntake">
             <div className="calorieIntake__body">
               {/* <FoodIntakeItem/> */}
-              <div className="calorieIntake__head__date ">
-                <Link to="/calendarViewPage">{date}</Link>
+              <div className="calorieIntake__head__section">
+                {" "}
+                <div
+                  className="calorieIntake__head__edit_food"
+                  onClick={() =>
+                    setData({
+                      ...data,
+                      editProfileModal: !data.editProfileModal,
+                    })
+                  }
+                >
+                  ADD or Edit Food
+                </div>
+                <div className="calorieIntake__head__date ">
+                  <Link
+                    to="/calendarViewPage"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {date}
+                  </Link>
+                </div>
               </div>
               <div className="calorieIntake__body__header">
                 <div className="calorieIntake__body__header_item">Name</div>
@@ -429,7 +468,7 @@ const CalorieIntakePage = ({ data, setData }) => {
                 className="calorieIntake__body__button"
                 onClick={() => getIntakecalories()}
               >
-                Submit
+                See Result
               </div>
             </div>
           </div>
@@ -445,8 +484,27 @@ const CalorieIntakePage = ({ data, setData }) => {
           </div>
           <div className="calorieIntake">
             <div className="calorieIntake__body">
-              <div className="calorieIntake__head__date ">
-                <Link to="/calendarViewPage">{date}</Link>
+              <div className="calorieIntake__head__section">
+                {" "}
+                <div
+                  className="calorieIntake__head__edit_food"
+                  onClick={() =>
+                    setData({
+                      ...data,
+                      editProfileModal: !data.editProfileModal,
+                    })
+                  }
+                >
+                  ADD or Edit Food
+                </div>
+                <div className="calorieIntake__head__date ">
+                  <Link
+                    to="/calendarViewPage"
+                    style={{ textDecoration: "none" }}
+                  >
+                    {date}
+                  </Link>
+                </div>
               </div>
 
               {displayResult()}
