@@ -32,11 +32,13 @@ const CalorieIntakePage = ({ data, setData }) => {
     let intakefat = 0;
     let intakeCarbs = 0;
     let intakeProtein = 0;
+
     arr.map((each) => {
-      intakeCalories = intakeCalories + Number(each.calories * each.amount);
-      intakefat = intakefat + Number(each.fat * each.amount);
-      intakeCarbs = intakeCarbs + Number(each.carbs * each.amount);
-      intakeProtein = intakeProtein + Number(each.protein * each.amount);
+      const fddata = findFoodDatbyName(each.name);
+      intakeCalories = intakeCalories + Number(fddata.calories * each.amount);
+      intakefat = intakefat + Number(fddata.fat * each.amount);
+      intakeCarbs = intakeCarbs + Number(fddata.carbs * each.amount);
+      intakeProtein = intakeProtein + Number(fddata.protein * each.amount);
     });
     const resultdata = [
       {
