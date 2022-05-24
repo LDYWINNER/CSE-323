@@ -14,6 +14,59 @@ const EditProfileModal = ({ data, setData }) => {
   const [foodProtein, setFoodProtein] = useState(0);
   const [foodCarbs, setFoodCarbs] = useState(0);
 
+  const editFood = () => {
+    let newfood = {
+      name: foodName,
+      calories: foodCalorie,
+      fat: foodFat,
+      carbs: foodCarbs,
+      protein: foodProtein,
+    };
+
+    let newfooddata = data.foodData;
+    let newlist = [];
+    for (let i = 0; i < newfooddata.length; i++) {
+      if (newfooddata[i].name !== foodName) {
+        newlist.push(newfooddata[i]);
+      }
+    }
+    newlist.push(newfood);
+
+    setData({
+      ...data,
+      editProfileModal: !data.editProfileModal,
+      foodData: newlist,
+    });
+    setFoodName("");
+    setCalorie(0);
+    setFoodFat(0);
+    setFoodProtein(0);
+    setFoodCarbs(0);
+  };
+
+  const addFood = () => {
+    let newfood = {
+      name: foodName,
+      calories: foodCalorie,
+      fat: foodFat,
+      carbs: foodCarbs,
+      protein: foodProtein,
+    };
+
+    let newfooddata = data.foodData;
+    newfooddata.push(newfood);
+
+    setData({
+      ...data,
+      editProfileModal: !data.editProfileModal,
+      foodData: newfooddata,
+    });
+    setFoodName("");
+    setCalorie(0);
+    setFoodFat(0);
+    setFoodProtein(0);
+    setFoodCarbs(0);
+  };
   function foodAlreadyExists(name) {
     return data.foodData.some(function (el) {
       return el.name === name;
@@ -104,6 +157,7 @@ const EditProfileModal = ({ data, setData }) => {
               <div className="registertag__main-content">
                 <div className="registertag__main-search">
                   <input
+                    type="number"
                     className="registertag__main-search-input"
                     placeholder="Calorie"
                     value={foodCalorie}
@@ -120,6 +174,7 @@ const EditProfileModal = ({ data, setData }) => {
               <div className="registertag__main-content">
                 <div className="registertag__main-search">
                   <input
+                    type="number"
                     className="registertag__main-search-input"
                     placeholder="Fat"
                     value={foodFat}
@@ -136,6 +191,7 @@ const EditProfileModal = ({ data, setData }) => {
               <div className="registertag__main-content">
                 <div className="registertag__main-search">
                   <input
+                    type="number"
                     className="registertag__main-search-input"
                     placeholder="Protein"
                     value={foodProtein}
@@ -152,6 +208,7 @@ const EditProfileModal = ({ data, setData }) => {
               <div className="registertag__main-content">
                 <div className="registertag__main-search">
                   <input
+                    type="number"
                     className="registertag__main-search-input"
                     placeholder="Carbohydrate"
                     value={foodCarbs}
@@ -163,13 +220,41 @@ const EditProfileModal = ({ data, setData }) => {
 
                 <div></div>
               </div>
-              {isavailable ? (
-                <div className="register__register" onClick={() => {}}>
+
+              {!(
+                foodName
+                // foodCalorie &&
+                // foodFat &&
+                // foodProtein &&
+                // foodCarbs
+              ) ? (
+                <div
+                  className="register__register_unavailable"
+                  onClick={() => {}}
+                >
+                  {" "}
+                  Unavailable
+                </div>
+              ) : isavailable ? (
+                <div
+                  className="register__register"
+                  onClick={() => {
+                    editFood();
+                  }}
+                >
                   {" "}
                   Edit Food
                 </div>
               ) : (
-                <div className="register__register"> ADD Food</div>
+                <div
+                  className="register__register"
+                  onClick={() => {
+                    addFood();
+                  }}
+                >
+                  {" "}
+                  ADD Food
+                </div>
               )}
             </form>
           </div>
