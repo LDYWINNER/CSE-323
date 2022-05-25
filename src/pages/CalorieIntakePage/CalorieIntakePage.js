@@ -4,6 +4,7 @@ import "./CalorieIntakePage.css";
 import FoodIntakeResultItem from "../../components/FoodIntakeResultItem/FoodIntakeItem";
 import { Link, useParams } from "react-router-dom";
 import { MdAdd, MdRemove, MdDeleteOutline } from "react-icons/md";
+import EditProfileModal from "../../modal/EditProfileModal";
 
 // 0 일반 1 디테일 2
 
@@ -42,21 +43,21 @@ const CalorieIntakePage = ({ data, setData }) => {
     });
     const resultdata = [
       {
-        dailynurient: "For your Goal",
+        dailynurient: "Your Goal",
         calories: Number(data.userData.recommendCalories),
         fat: Number(Math.round(data.userData.recommendFat)),
         carbs: Number(Math.round(data.userData.recommendCarbs)),
         protein: Number(Math.round(data.userData.recommendProtein)),
       },
       {
-        dailynurient: "Intake",
+        dailynurient: "Current Intake",
         calories: Number(Math.round(intakeCalories)),
         fat: Number(Math.round(intakefat)),
         carbs: Number(Math.round(intakeCarbs)),
         protein: Number(Math.round(intakeProtein)),
       },
       {
-        dailynurient: "Eat More",
+        dailynurient: "Remain",
         calories:
           Number(data.userData.recommendCalories) -
           Number(Math.round(intakeCalories)),
@@ -315,15 +316,7 @@ const CalorieIntakePage = ({ data, setData }) => {
               {/* <FoodIntakeItem/> */}
               <div className="calorieIntake__head__section">
                 {" "}
-                <div
-                  className="calorieIntake__head__edit_food"
-                  onClick={() =>
-                    setData({
-                      ...data,
-                      editProfileModal: !data.editProfileModal,
-                    })
-                  }
-                >
+                <div className="calorieIntake__head__edit_food">
                   ADD or Edit Food
                 </div>
                 <div className="calorieIntake__head__date ">
@@ -397,12 +390,23 @@ const CalorieIntakePage = ({ data, setData }) => {
                       foodname &&
                       foodtime &&
                       foodamount &&
-                      foodExists(foodname) &&
                       !foodAlreadyExists(foodname)
                         ? "calorieIntake__body_button "
                         : "calorieIntake__body_button_disabled"
                     }
-                    onClick={() => addData()}
+                    onClick={() => {
+                      if (
+                        foodname &&
+                        foodtime &&
+                        foodamount &&
+                        !foodAlreadyExists(foodname)
+                      ) {
+                        setData({
+                          ...data,
+                          editProfileModal: !data.editProfileModal,
+                        });
+                      }
+                    }}
                   >
                     ADD
                   </div>
@@ -438,15 +442,7 @@ const CalorieIntakePage = ({ data, setData }) => {
               {/* <FoodIntakeItem/> */}
               <div className="calorieIntake__head__section">
                 {" "}
-                <div
-                  className="calorieIntake__head__edit_food"
-                  onClick={() =>
-                    setData({
-                      ...data,
-                      editProfileModal: !data.editProfileModal,
-                    })
-                  }
-                >
+                <div className="calorieIntake__head__edit_food">
                   ADD or Edit Food
                 </div>
                 <div className="calorieIntake__head__date ">
@@ -506,15 +502,7 @@ const CalorieIntakePage = ({ data, setData }) => {
             <div className="calorieIntake__body">
               <div className="calorieIntake__head__section">
                 {" "}
-                <div
-                  className="calorieIntake__head__edit_food"
-                  onClick={() =>
-                    setData({
-                      ...data,
-                      editProfileModal: !data.editProfileModal,
-                    })
-                  }
-                >
+                <div className="calorieIntake__head__edit_food">
                   ADD or Edit Food
                 </div>
                 <div className="calorieIntake__head__date ">
@@ -549,6 +537,18 @@ const CalorieIntakePage = ({ data, setData }) => {
           </div>
         </>
       )}
+
+      <EditProfileModal
+        foodName={foodname}
+        foodtime={foodtime}
+        foodamount={foodamount}
+        data={data}
+        setFoodName={setFoodname}
+        setFoodtime={setFoodtime}
+        setFooditems={setFooditems}
+        setFoodamount={setFoodamount}
+        setData={setData}
+      ></EditProfileModal>
     </>
   );
 };

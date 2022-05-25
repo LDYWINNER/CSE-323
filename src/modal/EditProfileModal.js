@@ -3,16 +3,62 @@ import "./EditProfileModal.css";
 import { BsArrowLeft, BsSearch } from "react-icons/bs";
 import { Link } from "react-router-dom";
 // RegisterModal
-const EditProfileModal = ({ data, setData }) => {
+const EditProfileModal = ({
+  foodName,
+  foodtime,
+  foodamount,
+  setFoodName,
+  setFoodtime,
+  setFoodamount,
+  data,
+  setData,
+  setFooditems,
+}) => {
+  useEffect(() => {
+    let exist = foodAlreadyExists(foodName);
+    setAvailable(exist);
+    setFoodName(foodName);
+    if (exist) {
+      let efood = findFoodDatbyName(foodName);
+      setCalorie(efood.calories);
+      setFoodFat(efood.fat);
+      setFoodProtein(efood.protein);
+      setFoodCarbs(efood.carbs);
+    } else {
+      setCalorie(0);
+      setFoodFat(0);
+      setFoodProtein(0);
+      setFoodCarbs(0);
+    }
+  }, [foodName]);
   const [userName, setUserName] = useState();
   const [isavailable, setAvailable] = useState(false);
   const [valueSearch, setSearch] = useState("");
   const [list, setList] = useState({});
-  const [foodName, setFoodName] = useState("");
   const [foodCalorie, setCalorie] = useState(0);
   const [foodFat, setFoodFat] = useState(0);
   const [foodProtein, setFoodProtein] = useState(0);
   const [foodCarbs, setFoodCarbs] = useState(0);
+
+  const addData = () => {
+    if (foodName && foodtime && foodamount) {
+      const data = findFoodDatbyName(foodName);
+
+      const newElement = {
+        time: foodtime,
+        name: foodName,
+        calories: data.calories,
+        fat: data.fat,
+        carbs: data.carbs,
+        protein: data.protein,
+        amount: foodamount,
+      };
+      setFooditems((oldArray) => [...oldArray, newElement]);
+      setFoodName("");
+      setFoodtime("");
+      setFoodamount(1);
+    }
+  };
 
   const editFood = () => {
     let newfood = {
@@ -126,7 +172,7 @@ const EditProfileModal = ({ data, setData }) => {
               <div className="register_subtitle">Type food name </div>
               <input
                 type="text"
-                className="register__name"
+                className="registertag__main-search-input"
                 placeholder="foodname"
                 value={foodName}
                 onChange={(event) => {
@@ -149,7 +195,7 @@ const EditProfileModal = ({ data, setData }) => {
                 }}
               ></input>
               <div className="register__name-warning">
-                {isavailable ? "Exist Food Name" : "Nonexist Food Name"}
+                {isavailable ? "Exist database" : "Does not exist database"}
               </div>
               <br></br>
               <div className="register_subtitle"> Type Food Calorie </div>
@@ -240,6 +286,7 @@ const EditProfileModal = ({ data, setData }) => {
                   className="register__register"
                   onClick={() => {
                     editFood();
+                    addData();
                   }}
                 >
                   {" "}
@@ -250,6 +297,7 @@ const EditProfileModal = ({ data, setData }) => {
                   className="register__register"
                   onClick={() => {
                     addFood();
+                    addData();
                   }}
                 >
                   {" "}
