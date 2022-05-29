@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-function AlarmBox(count, isEdited, hour, minute, ampm, title, days) {
+function AlarmBox({ count, hour, minute, ampm, title, days }) {
+	// function AlarmBox({ setting }) {
 	const alarm_box = document.getElementById('alarm-box');
 
 	function handleOnOff() {
@@ -39,10 +40,7 @@ function AlarmBox(count, isEdited, hour, minute, ampm, title, days) {
 				</div>
 			</div>
 			<div className="list-right">
-				<Link
-					to="/alarmSettingPage"
-					state={{ count: count, isSetting: true, isEdited: isEdited }}
-				>
+				<Link to="/alarmSettingPage" state={{ count: count, isSetting: true }}>
 					<button className="btn-setting">
 						<span className="material-symbols-rounded">settings</span>
 					</button>
