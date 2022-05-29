@@ -7,6 +7,7 @@ const SetGoalPage = ({ data, setData }) => {
 	const [yy, setYy] = useState(0);
 	const [weight, setWeight] = useState(0);
 	const [height, setHeight] = useState(0);
+	const [goalWeight, setGoalWeight] = useState(0);
 	const [checkbox, setCheckBox] = useState(false);
 
 	const [result, setResult] = useState({
@@ -175,7 +176,9 @@ const SetGoalPage = ({ data, setData }) => {
 								</div>
 								<div class="setgoalpage__input-group">
 									<h4>Goal Weight(kg)</h4>
-									<input type="number" />
+									<input type="number" value={goalWeight} onChange={(event) => {
+										setGoalWeight(event.target.value);
+									}} />
 								</div>
 								<div class="setgoalpage__row">
 									<div class="setgoalpage__col-half">
