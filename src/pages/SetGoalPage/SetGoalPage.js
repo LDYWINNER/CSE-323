@@ -139,7 +139,6 @@ const SetGoalPage = ({ data, setData }) => {
 										<h4>Height(cm)</h4>
 										<input
 											type="number"
-											placeholder="Height"
 											value={height}
 											onChange={(event) => {
 												setHeight(event.target.value);
