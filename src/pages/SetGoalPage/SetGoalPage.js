@@ -135,10 +135,10 @@ const SetGoalPage = ({ data, setData }) => {
 								</div>
 								<div>
 									<div class="setgoalpage__input-group">
-										<h4>Height</h4>
+										<h4>Height(cm)</h4>
 										<input
 											type="number"
-											placeholder="Height(cm)"
+											placeholder="Height"
 											value={height}
 											onChange={(event) => {
 												setHeight(event.target.value);
@@ -147,7 +147,7 @@ const SetGoalPage = ({ data, setData }) => {
 									</div>
 									<h4>Activity Level</h4>
 									<div class="setgoalpage__col-half">
-										<div class="setgoalpage__input-group">
+										<div class="setgoalpage__input-group ">
 											<select>
 												<option>level1: little or no exercise</option>
 												<option>level2: Exercise 1 ~ 3 times a week</option>
@@ -164,10 +164,9 @@ const SetGoalPage = ({ data, setData }) => {
 
 								<h2>Set Diet Management Goal</h2>
 								<div class="setgoalpage__input-group">
-									<h4>Current Weight</h4>
+									<h4>Current Weight(kg)</h4>
 									<input
 										type="number"
-										placeholder="Current Weight(kg)"
 										value={weight}
 										onChange={(event) => {
 											setWeight(event.target.value);
@@ -175,8 +174,8 @@ const SetGoalPage = ({ data, setData }) => {
 									/>
 								</div>
 								<div class="setgoalpage__input-group">
-									<h4>Goal Weight</h4>
-									<input type="number" placeholder="Goal Weight(kg)" />
+									<h4>Goal Weight(kg)</h4>
+									<input type="number" />
 								</div>
 								<div class="setgoalpage__row">
 									<div class="setgoalpage__col-half">
