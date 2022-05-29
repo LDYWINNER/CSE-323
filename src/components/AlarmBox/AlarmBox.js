@@ -1,35 +1,57 @@
 import { Link } from 'react-router-dom';
-
-function AlarmBox(setting) {
+function AlarmBox(count, isEdited, hour, minute, ampm, title, days) {
 	const alarm_box = document.getElementById('alarm-box');
-	console.log('🚀 ~ file: AlarmBox.js ~ line 4 ~ AlarmBox ~ setting', setting);
-	console.log('setting hour:     ', setting.hour);
+
+	function handleOnOff() {
+		let curr = document.getElementById('on-off').innerText;
+		if (curr === 'ON') {
+			document.getElementById('on-off').innerText = 'OFF';
+			document.getElementById('on-off').style.backgroundColor =
+				'rgb(216, 223, 212)';
+		} else {
+			document.getElementById('on-off').innerText = 'ON';
+			document.getElementById('on-off').style.backgroundColor =
+				'rgba(144, 238, 144, 1)';
+		}
+	}
 
 	return (
-		<div className="alarm-box" id="alarm-box">
+		<div className="alarm-box" id="alarm-box1">
 			<div className="list-left">
-				<div id="time">08:17</div>
-				<div id="btn-on-off">
-					<button id="btn-on">ON</button>
-					<button id="btn-on">OFF</button>
+				<div className="time">
+					<div>{hour ? hour : '00 '}</div>
+					<div>:</div>
+					<div>{minute ? minute : ' 00'}</div>
+					<div>{ampm ? ampm : ' AM'}</div>
+				</div>
+				<div className="btn-on-off">
+					<button id="on-off" onClick={handleOnOff}>
+						ON
+					</button>
 				</div>
 			</div>
 			<div className="list-middle">
-				<div id="title">
-					<div>Eat Breakfast</div>
+				<div className="title">
+					<div>{title ? title : ''}</div>
 				</div>
-				<div id="date">
-					<div>M W F</div>
+				<div className="date">
+					<div>{days ? days : 'Everyday'}</div>
 				</div>
 			</div>
 			<div className="list-right">
-				<Link to="/alarmSettingPage">
+				<Link
+					to="/alarmSettingPage"
+					state={{ count: count, isSetting: true, isEdited: isEdited }}
+				>
 					<button className="btn-setting">
 						<span className="material-symbols-rounded">settings</span>
 					</button>
 				</Link>
-				<button className="btn-delete" onClick={() => alarm_box.remove()}>
-					Delete
+				<button
+					className="btn-delete"
+					onClick={() => document.getElementById('alarm-box1').remove()}
+				>
+					<span className="material-symbols-rounded">delete</span>
 				</button>
 			</div>
 		</div>

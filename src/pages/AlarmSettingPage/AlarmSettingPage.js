@@ -31,7 +31,6 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	let stateFromListPage = location.state;
 	let count = stateFromListPage.count;
 	let isSetting = stateFromListPage.isSetting;
-	let isEdited = stateFromListPage.isEdited;
 
 	const incrementCount = () => {
 		count++;
@@ -39,7 +38,6 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 
 	if (!isSetting) {
 		incrementCount();
-		isEdited = true;
 	}
 
 	console.log(
@@ -48,43 +46,17 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	);
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
-		// console.log('counttttttttttttttttt',count);
-		// if (count === 1) {
-		// console.log('11111111111111');
 		setHour(inputHour);
-		// } else if (count === 2) {
-		// 	console.log('2222222222222');
-		// 	setHour2(inputHour);
-		// 	console.log(
-		// 		'🚀 ~ file: AlarmSettingPage.js ~ line 59 ~ onChangeHour ~ inputHour',
-		// 		inputHour
-		// 	);
-		// } else if (count === 3) {
-		// 	setHour3(inputHour);
-		// }
 	};
 
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
-		// TODO add conditions
-		// if (count === 1) {
 		setMinute(inputMinute);
-		// } else if (count === 2) {
-		// 	setMinute2(inputMinute);
-		// } else if (count === 3) {
-		// 	setMinute3(inputMinute);
-		// }
 	};
 
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
-		// if (count === 1) {
 		setAmPm(inputAmPm);
-		// } else if (count === 2) {
-		// 	setAmPm2(inputAmPm);
-		// } else if (count === 3) {
-		// 	setAmPm3(inputAmPm);
-		// }
 	};
 
 	const onChangeReminder = (event) => {
@@ -282,7 +254,6 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							title: title,
 							days: days,
 							count: count,
-							isEdited: isEdited,
 						}}
 					>
 						<button

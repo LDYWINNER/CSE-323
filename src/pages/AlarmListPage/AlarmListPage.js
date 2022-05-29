@@ -1,15 +1,25 @@
+import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage(alarmSettings, setAlarmSettings) {
 	var count = 0;
-	let isEdited = false;
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
 
+	var alarmSetting = [
+		{
+			hour: '4',
+			minute: '45',
+			ampm: 'pm',
+			title: 'test title',
+			days: ['Mon Wed Fri '],
+		},
+	];
+
 	if (stateFromSettingPage) {
 		count = stateFromSettingPage.count;
-		isEdited = stateFromSettingPage.isEdited;
 		var hour = stateFromSettingPage.hour;
 		var hour2 = stateFromSettingPage.hour2;
 		var minute = stateFromSettingPage.minute;
@@ -21,22 +31,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		var days = stateFromSettingPage.days;
 	} else {
 		count = 0;
-	}
-
-	function alarmOn(event) {
-		// const el = event.target;
-		// el.setAttribute('style', 'background-color:green');
-		document
-			.getElementById('alarm-box1')
-			.setAttribute('style', 'background-color:rgba(144, 238, 144, 1)');
-	}
-
-	function alarmOff(event) {
-		// const el = event.target;
-		// el.setAttribute('style', 'background-color:green');
-		document
-			.getElementById('alarm-box1')
-			.setAttribute('style', 'background-color:whitesmoke');
 	}
 
 	function handleOnOff() {
@@ -52,44 +46,83 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		}
 	}
 
-	// function printDays(days) {
-	// 	let printedDays = '';
-	// 	for (let i = 0; i < days.length(); i++) {
-	// 		printedDays = printedDays + days[i] + ' ';
-	// 	}
-	// 	return printedDays;
-	// }
-
 	// REVIEW below is logged twice in the consol and I don't know why???
 	console.table(stateFromSettingPage);
 	// console.table(alarmSettings);
 
-	// const renderAlarmBox = () => {
-	// 	// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
-	// 	if (stateFromSettingPage) {
-	// 		console.log('stateFromSettingPage exists!');
-	// 		return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
-	// 	} else {
-	// 		console.log('stateFromSettingPage does NOT exists!');
-	// 	}
-	// };
+	useEffect(() => {
+		mapSetting();
+	}, []);
 
-	// const renderBody = () => {
-	// 	return (
-	// 		fooditems &&
-	// 		fooditems.map(({ dailynurient, calories, fat, carbs, protein }) => {
-	// 			return (
-	// 				<tr>
-	// 					<td>{dailynurient}</td>
-	// 					<td>{calories}</td>
-	// 					<td>{fat}</td>
-	// 					<td>{carbs}</td>
-	// 					<td>{protein}</td>
-	// 				</tr>
-	// 			);
-	// 		})
-	// 	);
-	// };
+	const mapSetting = () => {
+		// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
+		// if (stateFromSettingPage) {
+		// 	console.log('stateFromSettingPage exists!');
+		// 	return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
+		// } else {
+		// 	console.log('stateFromSettingPage does NOT exists!');
+		// }
+		alarmSetting.map((setting) => {
+			<AlarmBox setting={setting} />;
+		});
+	};
+
+	const alarm_list = document.getElementById('alarm-list');
+
+	const renderAlarmBox = () => {
+		const alarm_box = document.createElement('div');
+		alarm_box.className = 'alarm-box';
+		alarm_box.id = 'alarm-box';
+
+		const list_left = document.createElement('div');
+		list_left.className = 'list-left';
+		const time = document.createElement('div');
+		time.className = 'time';
+		const hour_div = document.createElement('div');
+		hour_div.innerText = hour;
+		const colon_div = document.createElement('div');
+		colon_div.innerText = ':';
+		const minute_div = document.createElement('div');
+		minute_div.innerText = minute;
+		const ampm_div = document.createElement('div');
+		ampm_div.innerText = reminder;
+		const btn_on_off = document.createElement('div');
+		btn_on_off.className = 'btn-on-off';
+		const on_off = document.createElement('button');
+		on_off.className = 'on-off';
+		list_left.appendChild(time);
+		time.appendChild(hour_div);
+		time.appendChild(colon_div);
+		time.appendChild(minute_div);
+		time.appendChild(ampm_div);
+		list_left.appendChild(btn_on_off);
+		btn_on_off.appendChild(on_off);
+
+		const list_middle = document.createElement('div');
+		list_left.className = 'list-middle';
+		const alarm_title = document.createElement('div');
+		alarm_title.className = 'alarm-title';
+		const title_div = document.createElement('div');
+		const date = document.createElement('div');
+		date.className = 'date';
+		const date_div = document.createElement('div');
+		date_div.innerText = days[0] ? days : '';
+		list_middle.appendChild(alarm_title);
+		alarm_title.appendChild(title_div);
+		list_middle.appendChild(date);
+		date.appendChild(date_div);
+
+		const list_right = document.createElement('div');
+		list_right.className = 'list-right';
+		const btn_setting = document.createElement('button');
+		btn_setting.className = 'btn-setting';
+		// TODO add icon and <Link>
+
+		alarm_list.append(alarm_box);
+		alarm_box.appendChild(list_left);
+		alarm_box.appendChild(list_middle);
+		alarm_box.appendChild(list_right);
+	};
 
 	if (count === 0) {
 		return (
@@ -105,8 +138,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 					</div>
 				</div>
 
-				<div className="alarm-list">
-					Click the Add Alarm icon to add the alarm
+				<div className="alarm-list" id="alarm-list">
+					<p className="empty-list">
+						Click the Add Alarm icon to add the alarm
+					</p>
 					{/* {renderAlarmBox()} */}
 				</div>
 			</div>
@@ -126,59 +161,15 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						</Link>
 					</div>
 				</div>
-
-				<div className="alarm-list">
-					<div className="alarm-box" id="alarm-box1">
-						<div className="list-left">
-							{/* <div id="time">08:17</div> */}
-							<div id="time" className="time">
-								<div>{hour ? hour : '00 '}</div>
-								<div>:</div>
-								<div>{minute ? minute : ' 00'}</div>
-								<div>{ampm ? ampm : ' AM'}</div>
-							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
-							<div className="btn-on-off">
-								{/* <button id="btn-on" onClick={alarmOn}>
-									ON
-								</button>
-								<button id="btn-on" onClick={alarmOff}>
-									OFF
-								</button> */}
-								<button id="on-off" onClick={handleOnOff}>
-									ON
-								</button>
-							</div>
-						</div>
-						<div className="list-middle">
-							<div id="title">
-								<div>{title ? title : ''}</div>
-							</div>
-							<div id="date">
-								<div>{days[0] ? days : 'Everyday'}</div>
-							</div>
-						</div>
-						<div className="list-right">
-							<Link
-								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
-							>
-								{/* <button className="btn-setting">
-									<span className="material-symbols-rounded">settings</span>
-								</button> */}
-								<button className="btn-setting">
-									<span className="material-symbols-rounded">settings</span>
-								</button>
-							</Link>
-							<button
-								className="btn-delete"
-								onClick={() => document.getElementById('alarm-box1').remove()}
-							>
-								<span className="material-symbols-rounded">delete</span>
-							</button>
-						</div>
-					</div>
-				</div>
+				mapSetting();
+				{/* <AlarmBox
+					count={count}
+					hour={hour}
+					minute={minute}
+					ampm={ampm}
+					title={title}
+					days={days}
+				/> */}
 			</div>
 		);
 	}
@@ -207,7 +198,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{minute2 ? minute : ' 30'}</div>
 								<div>{ampm2 ? ampm : ' AM'}</div>
 							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
@@ -231,7 +221,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-right">
 							<Link
 								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
+								state={{ count: count, isSetting: true }}
 							>
 								{/* <button className="btn-setting">
 									<span className="material-symbols-rounded">settings</span>
@@ -258,7 +248,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{minute ? minute : ' 00'}</div>
 								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
@@ -282,7 +271,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-right">
 							<Link
 								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
+								state={{ count: count, isSetting: true }}
 							>
 								{/* <button className="btn-setting">
 									<span className="material-symbols-rounded">settings</span>
@@ -328,7 +317,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{minute ? minute : ' 00'}</div>
 								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
@@ -352,7 +340,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-right">
 							<Link
 								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
+								state={{ count: count, isSetting: true }}
 							>
 								{/* <button className="btn-setting">
 									<span className="material-symbols-rounded">settings</span>
@@ -379,7 +367,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{minute ? minute : ' 00'}</div>
 								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
@@ -403,7 +390,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-right">
 							<Link
 								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
+								state={{ count: count, isSetting: true }}
 							>
 								{/* <button className="btn-setting">
 									<span className="material-symbols-rounded">settings</span>
@@ -430,7 +417,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 								<div>{minute ? minute : ' 00'}</div>
 								<div>{ampm ? ampm : ' AM'}</div>
 							</div>
-							{/* <div id="time">{isEdited ? editedTime : '08:17'}</div> */}
 							<div className="btn-on-off">
 								{/* <button id="btn-on" onClick={alarmOn}>
 									ON
@@ -454,7 +440,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 						<div className="list-right">
 							<Link
 								to="/alarmSettingPage"
-								state={{ count: count, isSetting: true, isEdited: isEdited }}
+								state={{ count: count, isSetting: true }}
 							>
 								{/* <button className="btn-setting">
 									<span className="material-symbols-rounded">settings</span>
