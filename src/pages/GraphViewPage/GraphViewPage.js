@@ -4,7 +4,7 @@ import React, { Component } from 'react'
 import Chart from 'react-google-charts'
 
 const CalorieData = [
-  ['x', 'Intake Record', 'Intake Goal'],
+  ['x', 'Actual Intake', 'Intake Goal'],
   ["5/18", 3400, 2800],
   ["5/19", 3000, 2800],
   ["5/20", 2800, 2800],
@@ -25,7 +25,7 @@ const CalorieDataOptions = {
   },
 }
 const CarboData = [
-    ['x', 'Intake Record', 'Intake Goal'],
+    ['x', 'Actual Intake', 'Intake Goal'],
     ["5/18", 2000, 1400],
     ["5/19", 1900, 1400],
     ["5/20", 2300, 1400],
@@ -46,7 +46,7 @@ const CarboData = [
     },
   }
   const FatData = [
-    ['x', 'Intake Record', 'Intake Goal'],
+    ['x', 'Actual Intake', 'Intake Goal'],
     ["5/18", 1400, 700],
     ["5/19", 1300, 700],
     ["5/20", 1000, 700],
@@ -67,7 +67,7 @@ const CarboData = [
     },
   }
   const ProteinData = [
-    ['x', 'Intake Record', 'Intake Goal'],
+    ['x', 'Actual Intake', 'Intake Goal'],
     ["5/18", 400, 700],
     ["5/19", 450, 700],
     ["5/20", 400, 700],
