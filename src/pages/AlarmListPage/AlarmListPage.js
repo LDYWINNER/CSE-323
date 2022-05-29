@@ -10,10 +10,24 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 
 	var alarmSetting = [
 		{
-			hour: '4',
-			minute: '45',
-			ampm: 'pm',
-			title: 'test title',
+			hour: '7',
+			minute: '30',
+			ampm: 'AM',
+			title: 'Eat Breakfast',
+			days: ['Mon Wed Fri '],
+		},
+		{
+			hour: '12',
+			minute: '30',
+			ampm: 'PM',
+			title: 'Eat Lunch',
+			days: ['Mon Wed Fri '],
+		},
+		{
+			hour: '6',
+			minute: '30',
+			ampm: 'PM',
+			title: 'Eat Dinner',
 			days: ['Mon Wed Fri '],
 		},
 	];
@@ -21,108 +35,34 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	if (stateFromSettingPage) {
 		count = stateFromSettingPage.count;
 		var hour = stateFromSettingPage.hour;
-		var hour2 = stateFromSettingPage.hour2;
+		// var hour2 = stateFromSettingPage.hour2;
 		var minute = stateFromSettingPage.minute;
-		var minute2 = stateFromSettingPage.minute2;
+		// var minute2 = stateFromSettingPage.minute2;
 		var ampm = stateFromSettingPage.ampm;
-		var ampm2 = stateFromSettingPage.ampm2;
+		// var ampm2 = stateFromSettingPage.ampm2;
 		var title = stateFromSettingPage.title;
-		var title2 = stateFromSettingPage.title2;
+		// var title2 = stateFromSettingPage.title2;
 		var days = stateFromSettingPage.days;
 	} else {
 		count = 0;
 	}
 
-	function handleOnOff() {
-		let curr = document.getElementById('on-off').innerText;
-		if (curr === 'ON') {
-			document.getElementById('on-off').innerText = 'OFF';
-			document.getElementById('on-off').style.backgroundColor =
-				'rgb(216, 223, 212)';
-		} else {
-			document.getElementById('on-off').innerText = 'ON';
-			document.getElementById('on-off').style.backgroundColor =
-				'rgba(144, 238, 144, 1)';
-		}
-	}
+	// function handleOnOff() {
+	// 	let curr = document.getElementById('on-off').innerText;
+	// 	if (curr === 'ON') {
+	// 		document.getElementById('on-off').innerText = 'OFF';
+	// 		document.getElementById('on-off').style.backgroundColor =
+	// 			'rgb(216, 223, 212)';
+	// 	} else {
+	// 		document.getElementById('on-off').innerText = 'ON';
+	// 		document.getElementById('on-off').style.backgroundColor =
+	// 			'rgba(144, 238, 144, 1)';
+	// 	}
+	// }
 
 	// REVIEW below is logged twice in the consol and I don't know why???
 	console.table(stateFromSettingPage);
 	// console.table(alarmSettings);
-
-	// useEffect(() => {
-	// 	mapSetting();
-	// }, []);
-
-	const mapSetting = () => {
-		// FIXME: <AlamrBox /> 에 데이터 넘겨주면서 렌더링하기
-		// if (stateFromSettingPage) {
-		// 	console.log('stateFromSettingPage exists!');
-		// 	return <AlarmBox setting={stateFromSettingPage.alarmSetting} />;
-		// } else {
-		// 	console.log('stateFromSettingPage does NOT exists!');
-		// }
-		alarmSetting.map((setting) => {
-			<AlarmBox setting={setting} />;
-		});
-	};
-
-	const alarm_list = document.getElementById('alarm-list');
-
-	// const renderAlarmBox = () => {
-	// 	const alarm_box = document.createElement('div');
-	// 	alarm_box.className = 'alarm-box';
-	// 	alarm_box.id = 'alarm-box';
-
-	// 	const list_left = document.createElement('div');
-	// 	list_left.className = 'list-left';
-	// 	const time = document.createElement('div');
-	// 	time.className = 'time';
-	// 	const hour_div = document.createElement('div');
-	// 	hour_div.innerText = hour;
-	// 	const colon_div = document.createElement('div');
-	// 	colon_div.innerText = ':';
-	// 	const minute_div = document.createElement('div');
-	// 	minute_div.innerText = minute;
-	// 	const ampm_div = document.createElement('div');
-	// 	ampm_div.innerText = reminder;
-	// 	const btn_on_off = document.createElement('div');
-	// 	btn_on_off.className = 'btn-on-off';
-	// 	const on_off = document.createElement('button');
-	// 	on_off.className = 'on-off';
-	// 	list_left.appendChild(time);
-	// 	time.appendChild(hour_div);
-	// 	time.appendChild(colon_div);
-	// 	time.appendChild(minute_div);
-	// 	time.appendChild(ampm_div);
-	// 	list_left.appendChild(btn_on_off);
-	// 	btn_on_off.appendChild(on_off);
-
-	// 	const list_middle = document.createElement('div');
-	// 	list_left.className = 'list-middle';
-	// 	const alarm_title = document.createElement('div');
-	// 	alarm_title.className = 'alarm-title';
-	// 	const title_div = document.createElement('div');
-	// 	const date = document.createElement('div');
-	// 	date.className = 'date';
-	// 	const date_div = document.createElement('div');
-	// 	date_div.innerText = days[0] ? days : '';
-	// 	list_middle.appendChild(alarm_title);
-	// 	alarm_title.appendChild(title_div);
-	// 	list_middle.appendChild(date);
-	// 	date.appendChild(date_div);
-
-	// 	const list_right = document.createElement('div');
-	// 	list_right.className = 'list-right';
-	// 	const btn_setting = document.createElement('button');
-	// 	btn_setting.className = 'btn-setting';
-	// 	// TODO add icon and <Link>
-
-	// 	alarm_list.append(alarm_box);
-	// 	alarm_box.appendChild(list_left);
-	// 	alarm_box.appendChild(list_middle);
-	// 	alarm_box.appendChild(list_right);
-	// };
 
 	// if (count === 0) {
 	return (
