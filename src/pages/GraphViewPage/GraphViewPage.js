@@ -94,7 +94,7 @@ class GraphViewPage extends Component {
         <div className='graph__container'>
           <h2>Calorie Intake Management(kcal)</h2>
           <Chart
-            width={'1000px'}
+            width={'100%'}
             height={'410px'}
             chartType="LineChart"
             loader={<div>Loading Chart</div>}
@@ -107,7 +107,7 @@ class GraphViewPage extends Component {
           <h2>Nutrient Intake Management</h2>
           <h4>Carbohydrate Intake Management(kcal)</h4>
           <Chart
-            width={'1000px'}
+            width={'100%'}
             height={'410px'}
             chartType="LineChart"
             loader={<div>Loading Chart</div>}
@@ -119,7 +119,7 @@ class GraphViewPage extends Component {
         <div className='graph__container'>
           <h4>Fat Intake Management(kcal)</h4>
           <Chart
-            width={'1000px'}
+            width={'100%'}
             height={'410px'}
             chartType="LineChart"
             loader={<div>Loading Chart</div>}
@@ -131,7 +131,7 @@ class GraphViewPage extends Component {
         <div className='graph__container'>
           <h4>Protein Intake Management(kcal)</h4>
           <Chart
-            width={'1000px'}
+            width={'100%'}
             height={'410px'}
             chartType="LineChart"
             loader={<div>Loading Chart</div>}

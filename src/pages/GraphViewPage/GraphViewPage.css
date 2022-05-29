@@ -49,10 +49,13 @@
 .container {
     display: flex;
     flex-direction: column;
+    justify-content: center;
 }
 
-.graph__container:before,
-.graph__container:after {
-    content: "";
-    display: table;
+.container h2 {
+    text-align: center;
+}
+
+.container h4 {
+    text-align: center;
 }
