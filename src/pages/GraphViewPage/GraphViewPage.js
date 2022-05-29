@@ -90,9 +90,9 @@ const ProteinDataOptions = {
 class GraphViewPage extends Component {
   render() {
     return (
-      <div>
-        <div className="container">
-          <h2>Calorie Intake Management</h2>
+      <div className="container">
+        <div className='graph__container'>
+          <h2>Calorie Intake Management(kcal)</h2>
           <Chart
             width={'1000px'}
             height={'410px'}
@@ -103,7 +103,7 @@ class GraphViewPage extends Component {
             rootProps={{ 'data-testid': '2' }}
           />
         </div>
-        <div className="container">
+        <div className='graph__container'>
           <h2>Nutrient Intake Management</h2>
           <h4>Carbohydrate Intake Management(kcal)</h4>
           <Chart
@@ -116,7 +116,7 @@ class GraphViewPage extends Component {
             rootProps={{ 'data-testid': '2' }}
           />
         </div>
-        <div className="container">
+        <div className='graph__container'>
           <h4>Fat Intake Management(kcal)</h4>
           <Chart
             width={'1000px'}
@@ -128,7 +128,7 @@ class GraphViewPage extends Component {
             rootProps={{ 'data-testid': '2' }}
           />
         </div>
-        <div className="container">
+        <div className='graph__container'>
           <h4>Protein Intake Management(kcal)</h4>
           <Chart
             width={'1000px'}

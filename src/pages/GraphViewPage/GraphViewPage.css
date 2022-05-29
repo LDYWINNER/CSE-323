@@ -45,3 +45,14 @@
     box-shadow: 0 10px 10px -6px rgba(0, 128, 0, 0.45);
     transform: translateY(-1px);
 }
+
+.container {
+    display: flex;
+    flex-direction: column;
+}
+
+.graph__container:before,
+.graph__container:after {
+    content: "";
+    display: table;
+}
