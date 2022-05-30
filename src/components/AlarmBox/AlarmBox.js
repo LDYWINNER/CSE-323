@@ -36,7 +36,7 @@ function AlarmBox({ count, hour, minute, ampm, title, days }) {
 					<div>{title ? title : ''}</div>
 				</div>
 				<div className="date">
-					<div>{days ? days : 'Everyday'}</div>
+					<div>{days ? days : 'No days chosen!'}</div>
 				</div>
 			</div>
 			<div className="list-right">

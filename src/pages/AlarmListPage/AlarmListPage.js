@@ -1,12 +1,65 @@
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
-function AlarmListPage(alarmSettings, setAlarmSettings) {
+function AlarmListPage({ alarmSettings, setAlarmSettings }) {
+	// const [alarmSettings, setAlarmSettings] = useState([
+	// 	{
+	// 		hour: '7',
+	// 		minute: '30',
+	// 		ampm: 'AM',
+	// 		title: 'Eat Breakfast',
+	// 		days: ['Mon Wed Fri '],
+	// 	},
+	// 	{
+	// 		hour: '12',
+	// 		minute: '30',
+	// 		ampm: 'PM',
+	// 		title: 'Eat Lunch',
+	// 		days: ['Mon Wed Fri '],
+	// 	},
+	// ]);
+	console.log(
+		'🚀 ~ file: AlarmListPage.js ~ line 8 ~ AlarmListPage ~ alarmSettings',
+		alarmSettings
+	);
 	var count = 0;
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
+
+	// REVIEW below is logged twice in the consol and I don't know why???
+	console.table(stateFromSettingPage);
+	// console.table(alarmSettings);
+
+	if (stateFromSettingPage) {
+		count = stateFromSettingPage.count;
+		var hour = stateFromSettingPage.hour;
+		// var hour2 = stateFromSettingPage.hour2;
+		var minute = stateFromSettingPage.minute;
+		// var minute2 = stateFromSettingPage.minute2;
+		var ampm = stateFromSettingPage.ampm;
+		// var ampm2 = stateFromSettingPage.ampm2;
+		var title = stateFromSettingPage.title;
+		// var title2 = stateFromSettingPage.title2;
+		var days = stateFromSettingPage.days;
+
+		const newAlarmSetting = {
+			hour: hour,
+			minute: minute,
+			ampm: ampm,
+			title: title,
+			days: days,
+		};
+		console.log(
+			'🚀 ~ file: AlarmListPage.js ~ line 54 ~ AlarmListPage ~ newAlarmSetting',
+			newAlarmSetting
+		);
+		// FIXME keep rendering infinitely
+		// setAlarmSettings([...alarmSettings, newAlarmSetting]);
+	} else {
+		count = 0;
+	}
 
 	var alarmSetting = [
 		{
@@ -32,21 +85,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		},
 	];
 
-	if (stateFromSettingPage) {
-		count = stateFromSettingPage.count;
-		var hour = stateFromSettingPage.hour;
-		// var hour2 = stateFromSettingPage.hour2;
-		var minute = stateFromSettingPage.minute;
-		// var minute2 = stateFromSettingPage.minute2;
-		var ampm = stateFromSettingPage.ampm;
-		// var ampm2 = stateFromSettingPage.ampm2;
-		var title = stateFromSettingPage.title;
-		// var title2 = stateFromSettingPage.title2;
-		var days = stateFromSettingPage.days;
-	} else {
-		count = 0;
-	}
-
 	// function handleOnOff() {
 	// 	let curr = document.getElementById('on-off').innerText;
 	// 	if (curr === 'ON') {
@@ -59,10 +97,6 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 	// 			'rgba(144, 238, 144, 1)';
 	// 	}
 	// }
-
-	// REVIEW below is logged twice in the consol and I don't know why???
-	console.table(stateFromSettingPage);
-	// console.table(alarmSettings);
 
 	// if (count === 0) {
 	return (
@@ -80,9 +114,10 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 
 			<div className="alarm-list" id="alarm-list">
 				<p className="empty-list">Click the Add Alarm icon to add the alarm</p>
-				{alarmSetting.map((setting) => {
+				{alarmSettings.map((setting, i) => {
 					return (
 						<AlarmBox
+							key={i}
 							count={count}
 							hour={setting.hour}
 							minute={setting.minute}

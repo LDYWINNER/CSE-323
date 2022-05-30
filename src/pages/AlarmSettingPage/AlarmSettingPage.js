@@ -2,7 +2,7 @@ import './AlarmSettingPage.css';
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
-function AlarmSettingPage(alarmSettings, setAlarmSettings) {
+function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	const [hour, setHour] = useState();
 	const [minute, setMinute] = useState();
 	const [ampm, setAmPm] = useState();
@@ -11,39 +11,53 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
 
-	const [hour2, setHour2] = useState();
-	const [minute2, setMinute2] = useState();
-	const [ampm2, setAmPm2] = useState();
-	const [reminder2, setReminder2] = useState();
-	const [title2, setTitle2] = useState();
-	const [days2, setDays2] = useState([]);
-	const [options2, setOptions2] = useState([]);
+	// const [hour2, setHour2] = useState();
+	// const [minute2, setMinute2] = useState();
+	// const [ampm2, setAmPm2] = useState();
+	// const [reminder2, setReminder2] = useState();
+	// const [title2, setTitle2] = useState();
+	// const [days2, setDays2] = useState([]);
+	// const [options2, setOptions2] = useState([]);
 
-	const [hour3, setHour3] = useState();
-	const [minute3, setMinute3] = useState();
-	const [ampm3, setAmPm3] = useState();
-	const [reminder3, setReminder3] = useState();
-	const [title3, setTitle3] = useState();
-	const [days3, setDays3] = useState([]);
-	const [options3, setOptions3] = useState([]);
+	// const [hour3, setHour3] = useState();
+	// const [minute3, setMinute3] = useState();
+	// const [ampm3, setAmPm3] = useState();
+	// const [reminder3, setReminder3] = useState();
+	// const [title3, setTitle3] = useState();
+	// const [days3, setDays3] = useState([]);
+	// const [options3, setOptions3] = useState([]);
 
 	let location = useLocation();
 	let stateFromListPage = location.state;
 	let count = stateFromListPage.count;
 	let isSetting = stateFromListPage.isSetting;
 
-	const incrementCount = () => {
-		count++;
-	};
+	// const incrementCount = () => {
+	// 	count++;
+	// };
 
-	if (!isSetting) {
-		incrementCount();
-	}
+	// if (!isSetting) {
+	// 	incrementCount();
+	// }
 
-	console.log(
-		'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
-		count
-	);
+	// const newAlarmSetting = {
+	// 	hour: hour,
+	// 	minute: minute,
+	// 	ampm: ampm,
+	// 	title: title,
+	// 	days: days,
+	// };
+
+	// setAlarmSettings({
+	// 	...alarmSettings,
+	// 	newAlarmSetting,
+	// });
+
+	// console.log(
+	// 	'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
+	// 	count
+	// );
+
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
 		setHour(inputHour);
@@ -246,12 +260,13 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 						to="/alarmListPage"
 						state={{
 							hour: hour,
-							hour2: hour2,
+							// hour2: hour2,
 							minute: minute,
-							minute2: minute2,
+							// minute2: minute2,
 							ampm: ampm,
-							ampm2: ampm2,
+							// ampm2: ampm2,
 							title: title,
+							// title2: title2
 							days: days,
 							count: count,
 						}}
