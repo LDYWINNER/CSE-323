@@ -9,7 +9,7 @@ import AlarmSettingPage from './pages/AlarmSettingPage/AlarmSettingPage';
 import GraphViewPage from './pages/GraphViewPage/GraphViewPage';
 import SetGoalPage from './pages/SetGoalPage/SetGoalPage';
 import CalendarViewPage from './pages/CalendarViewPage/CalendarViewPage';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
 // import Header from "./components/Header/Header";
 function App() {
@@ -109,20 +109,27 @@ function App() {
 	});
 
 	const [alarmSettings, setAlarmSettings] = useState([
-		// {
-		// 	hour: '7',
-		// 	minute: '30',
-		// 	ampm: 'AM',
-		// 	title: 'Eat Breakfast',
-		// 	days: ['Mon Wed Fri '],
-		// },
-		// {
-		// 	hour: '12',
-		// 	minute: '30',
-		// 	ampm: 'PM',
-		// 	title: 'Eat Lunch',
-		// 	days: ['Mon Wed Fri '],
-		// },
+		{
+			hour: '7',
+			minute: '30',
+			ampm: 'AM',
+			title: 'Eat Breakfast',
+			days: ['Mon Wed Fri '],
+		},
+		{
+			hour: '12',
+			minute: '30',
+			ampm: 'PM',
+			title: 'Eat Lunch',
+			days: ['Mon Wed Fri '],
+		},
+		{
+			hour: '6',
+			minute: '30',
+			ampm: 'PM',
+			title: 'Eat Dinner',
+			days: ['Mon Wed Fri '],
+		},
 	]);
 
 	return (

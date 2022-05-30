@@ -29,7 +29,7 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 	let stateFromSettingPage = location.state;
 
 	// REVIEW below is logged twice in the consol and I don't know why???
-	console.table(stateFromSettingPage);
+	console.table('stateFromSettingPage: ', stateFromSettingPage);
 	// console.table(alarmSettings);
 
 	if (stateFromSettingPage) {
@@ -55,8 +55,9 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 			'🚀 ~ file: AlarmListPage.js ~ line 54 ~ AlarmListPage ~ newAlarmSetting',
 			newAlarmSetting
 		);
-		// FIXME keep rendering infinitely
-		// setAlarmSettings([...alarmSettings, newAlarmSetting]);
+
+		// FIXME keep rendering infinitely at the moment
+		setAlarmSettings([...alarmSettings, newAlarmSetting]);
 	} else {
 		count = 0;
 	}

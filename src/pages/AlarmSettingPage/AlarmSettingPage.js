@@ -1,6 +1,6 @@
 import './AlarmSettingPage.css';
 import { Link, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	const [hour, setHour] = useState();
@@ -32,13 +32,13 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	let count = stateFromListPage.count;
 	let isSetting = stateFromListPage.isSetting;
 
-	// const incrementCount = () => {
-	// 	count++;
-	// };
+	const incrementCount = () => {
+		count++;
+	};
 
-	// if (!isSetting) {
-	// 	incrementCount();
-	// }
+	if (!isSetting) {
+		incrementCount();
+	}
 
 	// const newAlarmSetting = {
 	// 	hour: hour,
@@ -48,10 +48,12 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	// 	days: days,
 	// };
 
-	// setAlarmSettings({
-	// 	...alarmSettings,
-	// 	newAlarmSetting,
-	// });
+	// useEffect(() => {
+	// 	setAlarmSettings({
+	// 		...alarmSettings,
+	// 		newAlarmSetting,
+	// 	});
+	// }, [newAlarmSetting]);
 
 	// console.log(
 	// 	'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
