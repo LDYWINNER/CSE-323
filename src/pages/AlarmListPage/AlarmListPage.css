@@ -9,8 +9,8 @@
 	align-items: flex-end;
 }
 
-.page-title {
-	text-align: right;
+.list-title {
+	text-align: center;
 }
 
 #btn-add-alarm-wrapper {
