@@ -9,9 +9,12 @@ import EditProfileModal from "../../modal/EditProfileModal";
 // 0 일반 1 디테일 2
 
 const CalorieIntakePage = ({ data, setData }) => {
+  let now = new Date();
   const { date } = useParams();
   const [foodname, setFoodname] = useState("");
-  const [foodtime, setFoodtime] = useState("");
+  const [foodtime, setFoodtime] = useState(
+    now.getHours() + ":" + now.getMinutes()
+  );
   const [foodamount, setFoodamount] = useState(1);
   const [selectItem, setSelectItem] = useState("");
   const [page, setPage] = useState(0);
@@ -112,7 +115,7 @@ const CalorieIntakePage = ({ data, setData }) => {
         };
         setFooditems((oldArray) => [...oldArray, newElement]);
         setFoodname("");
-        setFoodtime("");
+        setFoodtime(now.getHours() + ":" + now.getMinutes());
         setFoodamount(1);
       }
     }
