@@ -154,7 +154,7 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 
 	return (
 		<div className="alarm-setting-page">
-			<h1 className="page-title">Alarm Setting</h1>
+			<h1 className="setting-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
 					<input type="text" className="hour" onChange={onChangeHour} />
@@ -166,9 +166,9 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 							<option value=" PM">PM</option>
 						</select>
 					</div>
-					<div>Remind in</div>
+					<div>Remind after</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
-					<div>minutes</div>
+					{/* <div>minutes</div> */}
 				</div>
 				<div className="setting-middle1">
 					<div style={{ width: '190px' }}>Alarm Title</div>
@@ -248,22 +248,22 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					</div>
 				</div>
 				<div className="setting-middle3">
-					<div className="checkbox">
+					<div className="checkbox option">
 						<input
 							type="checkbox"
 							name="option"
 							value="snooze"
-							style={{ width: '25px', height: '25px' }}
+							style={{ width: '50px', height: '50px' }}
 							onClick={onClickOption}
 						/>
 						Snooze on Holiday
 					</div>
-					<div className="checkbox">
+					<div className="checkbox option">
 						<input
 							type="checkbox"
 							name="option"
 							value="nutrients"
-							style={{ width: '25px', height: '25px' }}
+							style={{ width: '50px', height: '50px' }}
 							onClick={onClickOption}
 						/>
 						Show Nutrients

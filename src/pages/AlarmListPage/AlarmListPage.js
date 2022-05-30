@@ -95,7 +95,7 @@ function AlarmListPage(alarmSettings, setAlarmSettings) {
 		return (
 			<div className="alarm-list-page-wrapper">
 				<div className="page-header">
-					<h1 className="page-title">Alarm List</h1>
+					<h1 className="list-title">Alarm List</h1>
 					<div id="btn-add-alarm-wrapper">
 						<Link to="/alarmSettingPage" state={{ count: count }}>
 							<button className="btn-add-alarm">
