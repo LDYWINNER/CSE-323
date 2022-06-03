@@ -195,27 +195,9 @@ const SetGoalPage = ({ data, setData }) => {
 										</div>
 									</div>
 								</div>
-								<div class="setgoalpage__row">
-									<h4>Terms and Conditions</h4>
-									<div class="setgoalpage__input-group">
-										<input
-											id="terms"
-											className="inp-checkbox"
-											type="checkbox"
-											onClick={() => {
-												setCheckBox(!checkbox);
-											}}
-										/>
-										<label for="terms">
-											I accept the terms and conditions for signing up to this
-											service, and hereby confirm I have read the privacy
-											policy.
-										</label>
-									</div>
-								</div>
 							</form>
 							<div>
-								{yy && weight && height && checkbox ? (
+								{yy && weight && height ? (
 									<button
 										className="setgoalpage__button"
 										onClick={() => {
