@@ -195,9 +195,25 @@ const SetGoalPage = ({ data, setData }) => {
 										</div>
 									</div>
 								</div>
+								<div class="setgoalpage__row">
+									<h4>Consent Form</h4>
+									<div class="setgoalpage__input-group">
+										<input
+											id="terms"
+											className="inp-checkbox"
+											type="checkbox"
+											onClick={() => {
+												setCheckBox(!checkbox);
+											}}
+										/>
+										<label for="terms">
+											I agree to provide DAA my personal information as above for the purpose of diet management assistance
+										</label>
+									</div>
+								</div>
 							</form>
 							<div>
-								{yy && weight && height ? (
+								{yy && weight && height && checkbox ? (
 									<button
 										className="setgoalpage__button"
 										onClick={() => {
