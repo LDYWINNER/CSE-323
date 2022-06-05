@@ -2,7 +2,7 @@ import './AlarmSettingPage.css';
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
-function AlarmSettingPage(alarmSettings, setAlarmSettings) {
+function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	const [hour, setHour] = useState();
 	const [minute, setMinute] = useState();
 	const [ampm, setAmPm] = useState();
@@ -11,27 +11,10 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
 
-	const [hour2, setHour2] = useState();
-	const [minute2, setMinute2] = useState();
-	const [ampm2, setAmPm2] = useState();
-	const [reminder2, setReminder2] = useState();
-	const [title2, setTitle2] = useState();
-	const [days2, setDays2] = useState([]);
-	const [options2, setOptions2] = useState([]);
-
-	const [hour3, setHour3] = useState();
-	const [minute3, setMinute3] = useState();
-	const [ampm3, setAmPm3] = useState();
-	const [reminder3, setReminder3] = useState();
-	const [title3, setTitle3] = useState();
-	const [days3, setDays3] = useState([]);
-	const [options3, setOptions3] = useState([]);
-
 	let location = useLocation();
 	let stateFromListPage = location.state;
 	let count = stateFromListPage.count;
 	let isSetting = stateFromListPage.isSetting;
-	let isEdited = stateFromListPage.isEdited;
 
 	const incrementCount = () => {
 		count++;
@@ -39,52 +22,21 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 
 	if (!isSetting) {
 		incrementCount();
-		isEdited = true;
 	}
 
-	console.log(
-		'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
-		count
-	);
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
-		// console.log('counttttttttttttttttt',count);
-		// if (count === 1) {
-		// console.log('11111111111111');
 		setHour(inputHour);
-		// } else if (count === 2) {
-		// 	console.log('2222222222222');
-		// 	setHour2(inputHour);
-		// 	console.log(
-		// 		'🚀 ~ file: AlarmSettingPage.js ~ line 59 ~ onChangeHour ~ inputHour',
-		// 		inputHour
-		// 	);
-		// } else if (count === 3) {
-		// 	setHour3(inputHour);
-		// }
 	};
 
 	const onChangeMinute = (event) => {
 		let inputMinute = event.target.value;
-		// TODO add conditions
-		// if (count === 1) {
 		setMinute(inputMinute);
-		// } else if (count === 2) {
-		// 	setMinute2(inputMinute);
-		// } else if (count === 3) {
-		// 	setMinute3(inputMinute);
-		// }
 	};
 
 	const onChangeAmPm = (event) => {
 		let inputAmPm = event.target.value;
-		// if (count === 1) {
 		setAmPm(inputAmPm);
-		// } else if (count === 2) {
-		// 	setAmPm2(inputAmPm);
-		// } else if (count === 3) {
-		// 	setAmPm3(inputAmPm);
-		// }
 	};
 
 	const onChangeReminder = (event) => {
@@ -134,23 +86,15 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 		options: options,
 	};
 
-	// const addAlarmSetting = () => {
-	// 	if (alarmSettings[0]) {
-	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
-	// 	} else {
-	// 		console.log('nooooooooooooo');
-	// 		setAlarmSettings([]);
-	// 	}
-	// };
-
-	// const addAlarmSetting = (alarmSetting) => {
-	// 	// if (alarmSettings) {
-	// 	// 	setAlarmSettings(alarmSetting);
-	// 	// } else {
-	// 	// 	setAlarmSettings([...alarmSettings, alarmSetting]);
-	// 	// }
-	// 	setAlarmSettings(alarmSetting);
-	// };
+	const addAlarmSetting = () => {
+		if (hour && minute) {
+			setAlarmSettings([...alarmSettings, alarmSetting]);
+		}
+		// FIXME when click OK it returns to the AlarmList page, make it stay at the same page
+		// else {
+		// 	alert('Please enter hour and minute');
+		// }
+	};
 
 	return (
 		<div className="alarm-setting-page">
@@ -168,7 +112,6 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					</div>
 					<div>Remind after</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
-					{/* <div>minutes</div> */}
 				</div>
 				<div className="setting-middle1">
 					<div style={{ width: '190px' }}>Alarm Title</div>
@@ -273,21 +216,16 @@ function AlarmSettingPage(alarmSettings, setAlarmSettings) {
 					<Link
 						to="/alarmListPage"
 						state={{
-							hour: hour,
-							hour2: hour2,
-							minute: minute,
-							minute2: minute2,
-							ampm: ampm,
-							ampm2: ampm2,
-							title: title,
-							days: days,
 							count: count,
-							isEdited: isEdited,
 						}}
 					>
 						<button
-							className="btn-save-setting"
-							// onClick={addAlarmSetting}
+							className={
+								hour && minute
+									? 'btn-save-setting'
+									: 'btn-save-setting-disabled'
+							}
+							onClick={addAlarmSetting}
 						>
 							SAVE
 						</button>
