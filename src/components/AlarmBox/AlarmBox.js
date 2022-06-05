@@ -1,8 +1,5 @@
 import { Link } from 'react-router-dom';
 function AlarmBox({ count, hour, minute, ampm, title, days }) {
-	// function AlarmBox({ setting }) {
-	const alarm_box = document.getElementById('alarm-box');
-
 	function handleOnOff() {
 		let curr = document.getElementById('on-off').innerText;
 		if (curr === 'ON') {
@@ -26,7 +23,11 @@ function AlarmBox({ count, hour, minute, ampm, title, days }) {
 					<div>{ampm ? ampm : ' '}</div>
 				</div>
 				<div className="btn-on-off">
-					<button id="on-off" onClick={handleOnOff}>
+					<button
+						id="on-off"
+						// FIXME turns only the one on the top
+						onClick={handleOnOff}
+					>
 						ON
 					</button>
 				</div>
@@ -47,6 +48,7 @@ function AlarmBox({ count, hour, minute, ampm, title, days }) {
 				</Link>
 				<button
 					className="btn-delete"
+					// FIXME delted only the one on the top
 					onClick={() => document.getElementById('alarm-box1').remove()}
 				>
 					<span className="material-symbols-rounded">delete</span>

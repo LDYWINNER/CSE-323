@@ -1,6 +1,6 @@
 import './AlarmSettingPage.css';
 import { Link, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	const [hour, setHour] = useState();
@@ -10,22 +10,6 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	const [title, setTitle] = useState();
 	const [days, setDays] = useState([]);
 	const [options, setOptions] = useState([]);
-
-	// const [hour2, setHour2] = useState();
-	// const [minute2, setMinute2] = useState();
-	// const [ampm2, setAmPm2] = useState();
-	// const [reminder2, setReminder2] = useState();
-	// const [title2, setTitle2] = useState();
-	// const [days2, setDays2] = useState([]);
-	// const [options2, setOptions2] = useState([]);
-
-	// const [hour3, setHour3] = useState();
-	// const [minute3, setMinute3] = useState();
-	// const [ampm3, setAmPm3] = useState();
-	// const [reminder3, setReminder3] = useState();
-	// const [title3, setTitle3] = useState();
-	// const [days3, setDays3] = useState([]);
-	// const [options3, setOptions3] = useState([]);
 
 	let location = useLocation();
 	let stateFromListPage = location.state;
@@ -103,27 +87,14 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 	};
 
 	const addAlarmSetting = () => {
-		console.log('FUCNTION CAAAAAAAAAAAAAAAAAAAALED');
-		setAlarmSettings([...alarmSettings, alarmSetting]);
+		if (hour && minute) {
+			setAlarmSettings([...alarmSettings, alarmSetting]);
+		}
+		// FIXME when click OK it returns to the AlarmList page, make it stay at the same page
+		// else {
+		// 	alert('Please enter hour and minute');
+		// }
 	};
-
-	// const addAlarmSetting = () => {
-	// 	if (alarmSettings[0]) {
-	// 		setAlarmSettings([...alarmSettings, alarmSetting]);
-	// 	} else {
-	// 		console.log('nooooooooooooo');
-	// 		setAlarmSettings([]);
-	// 	}
-	// };
-
-	// const addAlarmSetting = (alarmSetting) => {
-	// 	// if (alarmSettings) {
-	// 	// 	setAlarmSettings(alarmSetting);
-	// 	// } else {
-	// 	// 	setAlarmSettings([...alarmSettings, alarmSetting]);
-	// 	// }
-	// 	setAlarmSettings(alarmSetting);
-	// };
 
 	return (
 		<div className="alarm-setting-page">
@@ -139,9 +110,8 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 							<option value=" PM">PM</option>
 						</select>
 					</div>
-					<div>Remind in</div>
+					<div>Remind after</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
-					<div>minutes</div>
 				</div>
 				<div className="setting-middle1">
 					<div style={{ width: '190px' }}>Alarm Title</div>
@@ -247,20 +217,16 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 						to="/alarmListPage"
 						state={{
 							hour: hour,
-							// hour2: hour2,
 							minute: minute,
-							// minute2: minute2,
 							ampm: ampm,
-							// ampm2: ampm2,
 							title: title,
-							// title2: title2
 							days: days,
 							count: count,
 						}}
 					>
 						<button
 							className={
-								hour && minute && ampm
+								hour && minute
 									? 'btn-save-setting'
 									: 'btn-save-setting-disabled'
 							}

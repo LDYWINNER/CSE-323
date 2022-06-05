@@ -92,7 +92,7 @@
 	justify-content: end;
 }
 
-.setting-bottom button {
+.btn-save-setting {
 	width: fit-content;
 	height: fit-content;
 	/* font-size: 30px; */
@@ -103,4 +103,17 @@
 	padding: 5px 10px 5px 10px;
 	cursor: pointer;
 	background-color: rgba(144, 238, 144, 1);
+}
+
+.btn-save-setting-disabled {
+	width: fit-content;
+	height: fit-content;
+	/* font-size: 30px; */
+	margin-top: 10px;
+	border: none;
+	border-radius: 10px;
+	background-color: white;
+	padding: 5px 10px 5px 10px;
+	cursor: pointer;
+	background-color: gray;
 }
