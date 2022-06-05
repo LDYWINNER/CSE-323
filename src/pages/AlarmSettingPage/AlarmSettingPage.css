@@ -39,7 +39,7 @@
 	width: 70px;
 	height: 30px;
 	border-radius: 20px;
-  font-size: 15px;
+	font-size: 15px;
 	outline: none;
 	border: 0;
 	/* padding: 15px 20px; */
@@ -83,7 +83,7 @@
 .checkbox {
 	display: flex;
 	align-items: center;
-  gap: 10px;
+	gap: 10px;
 }
 
 .setting-bottom {
@@ -101,4 +101,5 @@
 	background-color: white;
 	padding: 5px 10px 5px 10px;
 	cursor: pointer;
+	background-color: rgba(144, 238, 144, 1);
 }
