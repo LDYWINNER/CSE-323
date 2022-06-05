@@ -98,7 +98,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 
 	return (
 		<div className="alarm-setting-page">
-			<h1 className="setting-title">Alarm Setting</h1>
+			<h1 className="page-title">Alarm Setting</h1>
 			<div className="setting-wrapper">
 				<div className="setting-top">
 					<input type="text" className="hour" onChange={onChangeHour} />
@@ -191,7 +191,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 					</div>
 				</div>
 				<div className="setting-middle3">
-					<div className="checkbox option">
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="option"
@@ -201,7 +201,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 						/>
 						Snooze on Holiday
 					</div>
-					<div className="checkbox option">
+					<div className="checkbox">
 						<input
 							type="checkbox"
 							name="option"
