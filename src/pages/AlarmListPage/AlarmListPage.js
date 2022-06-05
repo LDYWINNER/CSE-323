@@ -1,25 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import AlarmBox from '../../components/AlarmBox/AlarmBox';
 import './AlarmListPage.css';
 
 function AlarmListPage({ alarmSettings, setAlarmSettings }) {
-	// const [alarmSettings, setAlarmSettings] = useState([
-	// 	{
-	// 		hour: '7',
-	// 		minute: '30',
-	// 		ampm: 'AM',
-	// 		title: 'Eat Breakfast',
-	// 		days: ['Mon Wed Fri '],
-	// 	},
-	// 	{
-	// 		hour: '12',
-	// 		minute: '30',
-	// 		ampm: 'PM',
-	// 		title: 'Eat Lunch',
-	// 		days: ['Mon Wed Fri '],
-	// 	},
-	// ]);
 	console.log(
 		'🚀 ~ file: AlarmListPage.js ~ line 8 ~ AlarmListPage ~ alarmSettings',
 		alarmSettings
@@ -29,7 +13,7 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 	let stateFromSettingPage = location.state;
 
 	// REVIEW below is logged twice in the consol and I don't know why???
-	console.table('stateFromSettingPage: ', stateFromSettingPage);
+	console.log('stateFromSettingPage: ', stateFromSettingPage);
 	// console.table(alarmSettings);
 
 	if (stateFromSettingPage) {
@@ -44,7 +28,7 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 		// var title2 = stateFromSettingPage.title2;
 		var days = stateFromSettingPage.days;
 
-		const newAlarmSetting = {
+		var newAlarmSetting = {
 			hour: hour,
 			minute: minute,
 			ampm: ampm,
@@ -56,8 +40,9 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 			newAlarmSetting
 		);
 
-		// FIXME keep rendering infinitely at the moment
-		setAlarmSettings([...alarmSettings, newAlarmSetting]);
+		// useEffect(() => {
+		// setAlarmSettings([...alarmSettings, newAlarmSetting]);
+		// }, [newAlarmSetting]);
 	} else {
 		count = 0;
 	}

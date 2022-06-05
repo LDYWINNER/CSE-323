@@ -20,10 +20,10 @@ function AlarmBox({ count, hour, minute, ampm, title, days }) {
 		<div className="alarm-box" id="alarm-box1">
 			<div className="list-left">
 				<div className="time">
-					<div>{hour ? hour : '00 '}</div>
+					<div>{hour ? hour : ' '}</div>
 					<div>:</div>
-					<div>{minute ? minute : ' 00'}</div>
-					<div>{ampm ? ampm : ' AM'}</div>
+					<div>{minute ? minute : ' '}</div>
+					<div>{ampm ? ampm : ' '}</div>
 				</div>
 				<div className="btn-on-off">
 					<button id="on-off" onClick={handleOnOff}>
@@ -33,10 +33,10 @@ function AlarmBox({ count, hour, minute, ampm, title, days }) {
 			</div>
 			<div className="list-middle">
 				<div className="title">
-					<div>{title ? title : ''}</div>
+					<div>{title ? title : ' '}</div>
 				</div>
 				<div className="date">
-					<div>{days ? days : 'No days chosen!'}</div>
+					<div>{days ? days : ' '}</div>
 				</div>
 			</div>
 			<div className="list-right">

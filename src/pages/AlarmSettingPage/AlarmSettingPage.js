@@ -40,26 +40,6 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 		incrementCount();
 	}
 
-	// const newAlarmSetting = {
-	// 	hour: hour,
-	// 	minute: minute,
-	// 	ampm: ampm,
-	// 	title: title,
-	// 	days: days,
-	// };
-
-	// useEffect(() => {
-	// 	setAlarmSettings({
-	// 		...alarmSettings,
-	// 		newAlarmSetting,
-	// 	});
-	// }, [newAlarmSetting]);
-
-	// console.log(
-	// 	'🚀 ~ file: AlarmSettingPage.js ~ line 33 ~ AlarmSettingPage ~ count',
-	// 	count
-	// );
-
 	const onChangeHour = (event) => {
 		let inputHour = event.target.value;
 		setHour(inputHour);
@@ -120,6 +100,11 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 		title: title,
 		days: days,
 		options: options,
+	};
+
+	const addAlarmSetting = () => {
+		console.log('FUCNTION CAAAAAAAAAAAAAAAAAAAALED');
+		setAlarmSettings([...alarmSettings, alarmSetting]);
 	};
 
 	// const addAlarmSetting = () => {
@@ -274,8 +259,12 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 						}}
 					>
 						<button
-							className="btn-save-setting"
-							// onClick={addAlarmSetting}
+							className={
+								hour && minute && ampm
+									? 'btn-save-setting'
+									: 'btn-save-setting-disabled'
+							}
+							onClick={addAlarmSetting}
 						>
 							SAVE
 						</button>
