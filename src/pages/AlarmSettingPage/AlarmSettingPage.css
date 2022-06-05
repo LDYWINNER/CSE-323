@@ -1,5 +1,5 @@
-.page-title {
-	text-align: right;
+.setting-title {
+	text-align: center;
 }
 
 .setting-wrapper {
@@ -7,7 +7,7 @@
 	border-radius: 15px;
 	padding: 20px;
 	width: 400px;
-	font-size: 20px;
+	font-size: 25px;
 	font-family: inherit;
 }
 
@@ -83,7 +83,7 @@
 .checkbox {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 3px;
 }
 
 .setting-bottom {
@@ -94,9 +94,8 @@
 .setting-bottom button {
 	width: fit-content;
 	height: fit-content;
-	/* font-size: 30px; */
 	margin-top: 10px;
-	border: none;
+	border: 2px solid black;
 	border-radius: 10px;
 	background-color: white;
 	padding: 5px 10px 5px 10px;

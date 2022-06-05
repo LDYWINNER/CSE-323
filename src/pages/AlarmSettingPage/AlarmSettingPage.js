@@ -226,7 +226,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 							type="checkbox"
 							name="option"
 							value="snooze"
-							style={{ width: '25px', height: '25px' }}
+							style={{ width: '50px', height: '50px' }}
 							onClick={onClickOption}
 						/>
 						Snooze on Holiday
@@ -236,7 +236,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 							type="checkbox"
 							name="option"
 							value="nutrients"
-							style={{ width: '25px', height: '25px' }}
+							style={{ width: '50px', height: '50px' }}
 							onClick={onClickOption}
 						/>
 						Show Nutrients
