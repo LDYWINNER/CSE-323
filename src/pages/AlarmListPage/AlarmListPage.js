@@ -5,7 +5,6 @@ import './AlarmListPage.css';
 
 function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 	var count = 0;
-	var isSetting = false;
 	let location = useLocation();
 	let stateFromSettingPage = location.state;
 	// REVIEW below is logged twice in the consol and I don't know why???
@@ -22,10 +21,7 @@ function AlarmListPage({ alarmSettings, setAlarmSettings }) {
 			<div className="page-header">
 				<h1 className="page-title">Alarm List</h1>
 				<div id="btn-add-alarm-wrapper">
-					<Link
-						to="/alarmSettingPage"
-						state={{ count: count, isSetting: true }}
-					>
+					<Link to="/alarmSettingPage" state={{ count: count }}>
 						<button className="btn-add-alarm">
 							<span className="material-symbols-rounded">alarm_add</span>
 						</button>

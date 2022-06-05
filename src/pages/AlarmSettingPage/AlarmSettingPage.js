@@ -216,11 +216,6 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 					<Link
 						to="/alarmListPage"
 						state={{
-							hour: hour,
-							minute: minute,
-							ampm: ampm,
-							title: title,
-							days: days,
 							count: count,
 						}}
 					>
