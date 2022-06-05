@@ -110,7 +110,7 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 							<option value=" PM">PM</option>
 						</select>
 					</div>
-					<div>Remind after</div>
+					<div>Ring again in</div>
 					<input type="text" className="reminder" onChange={onChangeReminder} />
 				</div>
 				<div className="setting-middle1">
