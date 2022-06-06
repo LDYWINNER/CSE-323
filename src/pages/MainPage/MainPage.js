@@ -5,9 +5,12 @@ const MainPage = () => {
 	return (
 		<>
 			<main className="main">
-				<p>Have you gained weight during the COVID?</p>
-				<p>Use our web to efficiently manage your diet!</p>
-				<p>Follow the instructions to begin your management</p>
+				<h1>About Us</h1>
+				<div>
+					<p>Have you gained weight during the COVID?</p>
+					<p>Use our web to efficiently manage your diet!</p>
+					<p>Follow the instructions to begin your management</p>
+				</div>
 				<div className="main-instructions">
 					<div className="instruction">
 						Click the Set Goal button on the header to set goals to start your
@@ -20,49 +23,40 @@ const MainPage = () => {
 						Click the Manage button to view nutrients records and add nutrients
 					</div>
 				</div>
-				<div className='about-section'>
-					<h1>About Us Page</h1>
-					<p>Some text about who we are and what we do.</p>
-					<p>Resize the browser window to see that this page is responsive by the way.</p>
-				</div>
-
-				<h2 style="text-align:center">Our Team</h2>
-				<div class="row">
-					<div class="column">
-						<div class="card">
-							<img src="/w3images/team1.jpg" alt="Jane" style="width:100%" />
-							<div class="container">
-								<h2>Jane Doe</h2>
-								<p class="title">CEO & Founder</p>
-								<p>Some text that describes me lorem ipsum ipsum lorem.</p>
-								<p>jane@example.com</p>
-								<p><button class="button">Github</button></p>
+				<h2>Our Team</h2>
+				<div className="row">
+					<div className="column">
+						<div className="card">
+							<img src="/w3images/team1.jpg" alt="Woohyung Lee" />
+							<div className="container">
+								<h4>Woohyung Lee</h4>
+								<p className="title">Developer</p>
+								<p>Some text that describes me </p>
+								<a href=''><p><button className="github-button">Github</button></p></a>
 							</div>
 						</div>
 					</div>
 
-					<div class="column">
-						<div class="card">
-							<img src="/w3images/team2.jpg" alt="Mike" style="width:100%" />
-							<div class="container">
-								<h2>Mike Ross</h2>
-								<p class="title">Art Director</p>
-								<p>Some text that describes me lorem ipsum ipsum lorem.</p>
-								<p>mike@example.com</p>
-								<p><button class="button">Github</button></p>
+					<div className="column">
+						<div className="card">
+							<img src="/w3images/team2.jpg" alt="Seungjun Chae" />
+							<div className="container">
+								<h4>Seungjun Chae</h4>
+								<p className="title">Developer</p>
+								<p>Some text that describes me </p>
+								<a href=""><p><button className="github-button">Github</button></p></a>
 							</div>
 						</div>
 					</div>
 
-					<div class="column">
-						<div class="card">
-							<img src="/w3images/team3.jpg" alt="John" style="width:100%" />
-							<div class="container">
-								<h2>John Doe</h2>
-								<p class="title">Designer</p>
-								<p>Some text that describes me lorem ipsum ipsum lorem.</p>
-								<p>john@example.com</p>
-								<p><button class="button">Github</button></p>
+					<div className="column">
+						<div className="card">
+							<img src="/w3images/team3.jpg" alt="Dongyoon Lee" />
+							<div className="container">
+								<h4>Dongyoon Lee</h4>
+								<p className="title">Developer</p>
+								<p>Some text that describes me </p>
+								<a href='https://github.com/LDYWINNER'><p><button className='github-button'>Github</button></p></a>
 							</div>
 						</div>
 					</div>
