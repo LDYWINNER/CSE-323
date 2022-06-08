@@ -1,6 +1,7 @@
 import React from "react";
 import "./MainPage.css";
 import profileWHL from "../../images/profileWHL.jpg";
+import profileLDY from "../../images/profileLDY.jpg";
 const MainPage = () => {
   return (
     <>
@@ -32,7 +33,7 @@ const MainPage = () => {
                 <h4>Woohyung Lee</h4>
                 <p className="title">Developer</p>
                 <p>Some text that describes me </p>
-                <a href="">
+                <a href="https://github.com/TREEANA">
                   <p>
                     <button className="github-button">Github</button>
                   </p>
@@ -48,7 +49,7 @@ const MainPage = () => {
                 <h4>Seungjun Chae</h4>
                 <p className="title">Developer</p>
                 <p>Some text that describes me </p>
-                <a href="">
+                <a href="https://github.com/sjchae416">
                   <p>
                     <button className="github-button">Github</button>
                   </p>
@@ -59,7 +60,7 @@ const MainPage = () => {
 
           <div className="column">
             <div className="card">
-              <img src="/w3images/team3.jpg" alt="Dongyoon Lee" />
+              <img src={profileLDY} alt="Dongyoon Lee" />
               <div className="container">
                 <h4>Dongyoon Lee</h4>
                 <p className="title">Developer</p>
