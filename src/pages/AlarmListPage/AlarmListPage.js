@@ -4,6 +4,7 @@ import AlarmBox from "../../components/AlarmBox/AlarmBox";
 import "./AlarmListPage.css";
 
 function AlarmListPage({ alarmSettings, setAlarmSettings }) {
+  console.log("🚀 ~ file: AlarmListPage.js ~ line 7 ~ AlarmListPage ~ alarmSettings", alarmSettings)
   var count = 0;
   let location = useLocation();
   let stateFromSettingPage = location.state;
