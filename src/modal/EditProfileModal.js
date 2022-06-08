@@ -290,7 +290,7 @@ const EditProfileModal = ({
                   }}
                 >
                   {" "}
-                  ADD Food
+                  Edit and ADD Food
                 </div>
               ) : (
                 <div
