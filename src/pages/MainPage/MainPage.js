@@ -272,7 +272,7 @@ const MainPage = () => {
                 <h4>Seungjun Chae</h4>
                 <p className="title">Developer</p>
                 <p className="profile-text">
-                  Hello, I am Seungjun Chae, a Senior major in CS computer{" "}
+                  Hello, I am Seungjun Chae, a Junior major in CS computer science{" "}
                 </p>
                 <a href="https://github.com/sjchae416">
                   <p>

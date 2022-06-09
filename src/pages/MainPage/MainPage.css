@@ -140,6 +140,10 @@ p {
   }
 }
 
+.FAQ {
+  cursor: pointer;
+}
+
 .FAQpage__title {
   align-self: center;
   font-size: 2rem;
