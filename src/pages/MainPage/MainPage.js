@@ -9,7 +9,7 @@ const MainPage = () => {
         <div>
           <h2>Have you gained weight during the COVID?</h2>
           <h2>Use our web to efficiently manage your diet!</h2>
-          <h2>Follow the instructions to begin your management</h2>
+          <h2>Follow the instructions below to begin your management</h2>
         </div>
         <div className="main-instructions">
           <div className="instruction">
@@ -81,7 +81,7 @@ const MainPage = () => {
               <div className="container">
                 <h4>Dongyoon Lee</h4>
                 <p className="title">Developer</p>
-                <p>Some text that describes me </p>
+                <p>Hello, I am Dongyoon Lee, a TSM sophomore minoring in CS</p>
                 <a href="https://github.com/LDYWINNER">
                   <p>
                     <button className="github-button">Github</button>
