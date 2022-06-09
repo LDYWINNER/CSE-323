@@ -141,7 +141,7 @@ p {
 }
 
 .FAQpage__title {
-  align-self: flex-start;
+  align-self: center;
   font-size: 1.5rem;
   text-decoration: none;
   color: var(--primary);
