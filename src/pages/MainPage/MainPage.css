@@ -13,20 +13,18 @@ h2 {
 }
 
 p {
-  width: 440px;
   font-size: larger;
   font-weight: bolder;
 }
 
 .main {
-  width: 480px;
   display: flex;
   align-items: center;
   flex-direction: column;
   margin-top: 0;
   background-color: var(--bg-20);
   gap: 20px;
-  margin-top: 15px;
+  margin: var(--margin-out);
   box-sizing: border-box;
 }
 
@@ -44,7 +42,6 @@ p {
 }
 
 .main-instructions {
-  width: 440px;
   background-color: rgb(216, 223, 212);
   border: none;
   border-radius: 15px;
@@ -103,7 +100,6 @@ p {
   appearance: none;
 }
 
-
 .github-button:hover {
   box-shadow: 0 20px 30px -13px rgba(0, 128, 0, 0.45);
   transform: translateY(-3px);
@@ -113,7 +109,6 @@ p {
   box-shadow: 0 10px 10px -6px rgba(0, 128, 0, 0.45);
   transform: translateY(-1px);
 }
-
 
 @media screen and (max-width: 650px) {
   .column {
