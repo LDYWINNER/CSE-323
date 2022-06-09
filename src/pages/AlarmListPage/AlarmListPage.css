@@ -40,7 +40,6 @@
 }
 
 .alarm-box {
-  width: 440px;
   height: 150px;
   display: flex;
   justify-content: space-between;
