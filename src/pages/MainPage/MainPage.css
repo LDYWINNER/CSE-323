@@ -130,7 +130,6 @@ p {
 
 .profile-text {
   text-align: center;
-  width: 250px;
 }
 
 @media screen and (max-width: 650px) {
