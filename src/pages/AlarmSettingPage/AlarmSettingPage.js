@@ -126,7 +126,14 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 		<>
 			{Number(id) === -1 ? (
 				<div className="alarm-setting-page">
-					<h1 className="page-title">Alarm Setting</h1>
+					<div className="header-wrapper">
+						<Link to="/alarmListPage">
+							<button className="btn-return">
+								<span className="material-symbols-rounded">arrow_back</span>
+							</button>
+						</Link>
+						<h1 className="page-title">Alarm Setting</h1>
+					</div>
 					<div className="setting-wrapper">
 						<div className="setting-top">
 							<input type="text" className="hour" onChange={onChangeHour} />
@@ -267,7 +274,14 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 				</div>
 			) : (
 				<div className="alarm-setting-page">
-					<h1 className="page-title">Alarm Setting</h1>
+					<div className="header-wrapper">
+						<Link to="/alarmListPage">
+							<button className="btn-return">
+								<span className="material-symbols-rounded">arrow_back</span>
+							</button>
+						</Link>
+						<h1 className="page-title">Alarm Setting</h1>
+					</div>
 					<div className="setting-wrapper">
 						<div className="setting-top">
 							<input

@@ -2,6 +2,19 @@
 	text-align: center;
 }
 
+.header-wrapper {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.btn-return {
+	width: 50px;
+	height: 50px;
+	background-color: transparent;
+	border: none;
+}
+
 .setting-wrapper {
 	background-color: whitesmoke;
 	border-radius: 15px;
@@ -40,7 +53,7 @@
 	/* font-size: 1.02rem; */
 	width: 70px;
 	height: 35px;
-  border: 0.5px solid black;
+	border: 0.5px solid black;
 	border-radius: 10px;
 	font-size: 20px;
 	background-color: white;
