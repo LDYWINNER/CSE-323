@@ -4,6 +4,7 @@
 }
 
 .FAQ__header {
+  box-shadow: 0px 3px 10px -2px rgb(0 0 0);
   font-weight: bold;
   background-color: var(--primary);
   font-size: 1.3rem;
