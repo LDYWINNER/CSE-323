@@ -95,7 +95,8 @@ p {
 }
 
 .title {
-  color: grey;
+  color: var(--primary);
+  text-align: center;
 }
 
 .github-button {
@@ -125,6 +126,11 @@ p {
 .github-button:active {
   box-shadow: 0 10px 10px -6px rgba(0, 128, 0, 0.45);
   transform: translateY(-1px);
+}
+
+.profile-text {
+  text-align: center;
+  width: 250px;
 }
 
 @media screen and (max-width: 650px) {

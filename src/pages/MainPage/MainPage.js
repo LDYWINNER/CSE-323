@@ -81,7 +81,7 @@ const MainPage = () => {
               <div className="container">
                 <h4>Dongyoon Lee</h4>
                 <p className="title">Developer</p>
-                <p>Hello, I am Dongyoon Lee, a TSM sophomore minoring in CS</p>
+                <p className="profile-text">Hello, I am Dongyoon Lee, a TSM sophomore minoring in CS</p>
                 <a href="https://github.com/LDYWINNER">
                   <p>
                     <button className="github-button">Github</button>
