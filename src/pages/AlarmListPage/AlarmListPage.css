@@ -2,6 +2,10 @@
   cursor: pointer;
 }
 
+.alarm-list-page-wrapper {
+  margin: var(--margin-out);
+}
+
 .page-header {
   display: flex;
   flex-direction: column;
