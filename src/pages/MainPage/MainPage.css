@@ -139,3 +139,27 @@ p {
     display: block;
   }
 }
+
+.FAQpage__title {
+  align-self: flex-start;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.FAQpage__title2 {
+  align-self: center;
+  font-size: 2rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.FAQpage__title3 {
+  align-self: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: bold;
+}

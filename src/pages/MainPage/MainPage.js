@@ -15,7 +15,7 @@ const MainPage = () => {
   return (
     <>
       <main className="main">
-        <h1>About our page</h1>
+        <div className="FAQpage__title">About our page</div>
         <div className="FAQ">
           <div
             className="FAQ__header"
@@ -77,6 +77,52 @@ const MainPage = () => {
           </div>
         </div>
 
+        <div className="FAQ">
+          <div
+            className="FAQ__header"
+            onClick={() => {
+              setIsOpen2(!isOpen2);
+            }}
+          >
+            <div>Target Users</div>
+          </div>
+          <div className={isOpen2 ? "faq__box" : "faq__box faq__box--close"}>
+            <div className="faq__question">
+              {" "}
+              We are planning to target people who gained weight during the
+              Covid 19 crisis due to a lack of activities. To be specific, those
+              who are having a hard time managing their diet consistently by
+              themselves. They lack technical support during their diet, so our
+              website will be their “coach” to help record and manage what they
+              ate. Through this, they will be able to track their process
+              comfortably.
+            </div>
+          </div>
+        </div>
+        <div className="FAQ">
+          <div
+            className="FAQ__header"
+            onClick={() => {
+              setIsOpen3(!isOpen3);
+            }}
+          >
+            <div>Solution</div>
+          </div>
+          <div className={isOpen3 ? "faq__box" : "faq__box faq__box--close"}>
+            <div className="faq__question">
+              {" "}
+              We are planning to build a diet management website in order to
+              cope with the problem. Users will be provided with a function to
+              see and record the average calories and nutrients they ingested
+              when they enter the food they ate. Weight will be also recorded to
+              calculate the BMR to view how much more or fewer calories and
+              nutrients should be taken in the next meal. The graph view shows
+              the long-term diet management process and various nutrients. We
+              are expecting this service to help people manage their diet
+              efficiently and achieve their goals of diet management.
+            </div>
+          </div>
+        </div>
         <div className="FAQ">
           <div
             className="FAQ__header"
@@ -194,8 +240,10 @@ const MainPage = () => {
             </p>
           </div>
         </div> */}
-        <h1>About Us</h1>
-        <h2>Our Team</h2>
+
+        <div className="FAQpage__title2">About Us</div>
+        <div className="FAQpage__title3">Our Team</div>
+
         <div className="row">
           <div className="column">
             <div className="card">
@@ -203,7 +251,7 @@ const MainPage = () => {
               <div className="container">
                 <h4>Woohyung Lee</h4>
                 <p className="title">Developer</p>
-                <p className="profile-text">
+                <p>
                   Hello, I am Woohyung Lee, a Senior major in CS computer
                   science
                 </p>
