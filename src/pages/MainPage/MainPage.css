@@ -59,6 +59,11 @@ p {
   margin-bottom: 10px;
 }
 
+.explanation {
+  width: 700px;
+  text-align: center;
+}
+
 .row {
   display: flex;
   flex-direction: row;
