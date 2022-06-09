@@ -3,11 +3,14 @@ import "./MainPage.css";
 import profileWHL from "../../images/profileWHL.jpg";
 import profileLDY from "../../images/profileLDY.jpg";
 import FAQ from "../../components/FAQ/FAQ";
+import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
 const MainPage = () => {
   const [isOpen0, setIsOpen0] = useState(false);
   const [isOpen1, setIsOpen1] = useState(false);
   const [isOpen2, setIsOpen2] = useState(false);
+  const [isOpen3, setIsOpen3] = useState(false);
+  const [isOpen4, setIsOpen4] = useState(false);
 
   return (
     <>
@@ -70,6 +73,53 @@ const MainPage = () => {
               weight during the COVID-19 pandemic. Moreover, we aim to help
               people manage their diet from the perspective of a person who
               wants to manage their diet in order to have a healthier body.
+            </div>
+          </div>
+        </div>
+
+        <div className="FAQ">
+          <div
+            className="FAQ__header"
+            onClick={() => {
+              setIsOpen4(!isOpen4);
+            }}
+          >
+            <div>Links to versions of project </div>
+          </div>
+          <div className={isOpen4 ? "faq__box" : "faq__box faq__box--close"}>
+            <div className="faq__question">
+              <ul>
+                <li
+                  onClick={() => {
+                    location.href = "https://www.google.com/";
+                  }}
+                >
+                  <Link to="/">Formative research report</Link>
+                </li>
+                <li
+                  onClick={() => {
+                    location.href = "https://www.google.com/";
+                  }}
+                >
+                  {" "}
+                  <Link to="/"> Paper prototype video </Link>{" "}
+                </li>
+                <li
+                  onClick={() => {
+                    location.href = "https://www.google.com/";
+                  }}
+                >
+                  {" "}
+                  <Link to="/"> Mid-fidelity prototype + video </Link>{" "}
+                </li>
+                <li
+                  onClick={() => {
+                    location.href = "https://www.google.com/";
+                  }}
+                >
+                  <Link to="/"> Final presentation video </Link>{" "}
+                </li>
+              </ul>
             </div>
           </div>
         </div>
