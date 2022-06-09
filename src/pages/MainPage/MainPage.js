@@ -2,6 +2,7 @@ import React from "react";
 import "./MainPage.css";
 import profileWHL from "../../images/profileWHL.jpg";
 import profileLDY from "../../images/profileLDY.jpg";
+import profileSJH from "../../images/profileSJH.jpg";
 import FAQ from "../../components/FAQ/FAQ";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
@@ -251,7 +252,7 @@ const MainPage = () => {
               <div className="container">
                 <h4>Woohyung Lee</h4>
                 <p className="title">Developer</p>
-                <p>
+                <p className="profile-text">
                   Hello, I am Woohyung Lee, a Senior major in CS computer
                   science
                 </p>
@@ -266,11 +267,11 @@ const MainPage = () => {
 
           <div className="column">
             <div className="card">
-              <img src="/w3images/team2.jpg" alt="Seungjun Chae" />
+              <img src={profileSJH} alt="Seungjun Chae" />
               <div className="container">
                 <h4>Seungjun Chae</h4>
                 <p className="title">Developer</p>
-                <p>Some text that describes me </p>
+                <p>Hello, I am Seungjun Chae, a Senior major in CS computer </p>
                 <a href="https://github.com/sjchae416">
                   <p>
                     <button className="github-button">Github</button>
