@@ -242,7 +242,7 @@ const MainPage = () => {
           </div>
         </div> */}
 
-        <div className="FAQpage__title2">About Us</div>
+        <div className="FAQpage__title2">About US</div>
         <div className="FAQpage__title3">Our Team</div>
 
         <div className="row">
