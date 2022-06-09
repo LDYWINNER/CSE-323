@@ -16,7 +16,7 @@ const MainPage = () => {
   return (
     <>
       <main className="main">
-        <div className="FAQpage__title">About our page</div>
+        <div className="FAQpage__title">About DAA</div>
         <div className="FAQ">
           <div
             className="FAQ__header"
