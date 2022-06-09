@@ -25,12 +25,6 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 		count++;
 	};
 
-	const editAlarmSetting = () => {
-		let editedSettings = alarmSettings;
-		editedSettings[Number(id)] = alarmSetting;
-		setAlarmSettings(editedSettings);
-	};
-
 	if (!isSetting) {
 		incrementCount();
 	}
@@ -120,6 +114,12 @@ function AlarmSettingPage({ alarmSettings, setAlarmSettings }) {
 		// else {
 		// 	alert('Please enter hour and minute');
 		// }
+	};
+
+	const editAlarmSetting = () => {
+		let editedSettings = alarmSettings;
+		editedSettings[Number(id)] = alarmSetting;
+		setAlarmSettings(editedSettings);
 	};
 
 	return (
