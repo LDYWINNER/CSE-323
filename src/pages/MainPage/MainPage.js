@@ -56,24 +56,17 @@ const MainPage = () => {
             <div className="faq__question">
               {" "}
               During the COVID-19 crisis, the number of people who suddenly
-              gained weight increased. According to the situation, they exercise
-              or diet in order to lose weight. However, their diet management
-              does not always lead to success. There are some reasons for their
-              failure. For instance, it is difficult for modern people to diet
-              in their busy daily lives. In addition, a considerable number of
-              people are just too lazy to manage themselves continuously. There
-              are already several existing websites on the market, but our
-              website focuses on the basic but essential functions so that the
-              users can only focus on managing their diet. Additionally, if a
-              user inputs the name of the food without its calorie or nutrient
-              information, our website will automatically search and display it
-              from the database to the user with the numerical values. Thus,
-              users have no need to search and input it tediously. Our team
-              initially set the target users as busy modern people but changed
-              them into those who want to manage their diet after gaining sudden
-              weight during the COVID-19 pandemic. Moreover, we aim to help
-              people manage their diet from the perspective of a person who
-              wants to manage their diet in order to have a healthier body.
+              gained weight increased, which made a number of people try to lose
+              their weight. However, the diet management process managed by
+              themselves does not always lead to success. There are some reasons
+              why people fail managing their diet although there are a large
+              number of diet assistance services available nowadays. First,
+              currently existing services have unnecessary features that will
+              distract the users from focusing on their diet management itself.
+              Second, it is a tedious task for the users to input the calories
+              and nutrient status of the foods they intake. Lastly, those
+              services can’t help with human’s instinctive laziness, which leads
+              to procrastination and unsuccessful diet management.
             </div>
           </div>
         </div>
@@ -90,13 +83,11 @@ const MainPage = () => {
           <div className={isOpen2 ? "faq__box" : "faq__box faq__box--close"}>
             <div className="faq__question">
               {" "}
-              We are planning to target people who gained weight during the
-              Covid 19 crisis due to a lack of activities. To be specific, those
-              who are having a hard time managing their diet consistently by
-              themselves. They lack technical support during their diet, so our
-              website will be their “coach” to help record and manage what they
-              ate. Through this, they will be able to track their process
-              comfortably.
+              Our service is targeting people who are having a hard time
+              managing their diet consistently by themselves and utilizing the
+              diet assistance services that currently exist, especially those
+              who gained weight during the Covid 19 crisis due to a lack of
+              activities.
             </div>
           </div>
         </div>
@@ -112,15 +103,17 @@ const MainPage = () => {
           <div className={isOpen3 ? "faq__box" : "faq__box faq__box--close"}>
             <div className="faq__question">
               {" "}
-              We are planning to build a diet management website in order to
-              cope with the problem. Users will be provided with a function to
-              see and record the average calories and nutrients they ingested
-              when they enter the food they ate. Weight will be also recorded to
-              calculate the BMR to view how much more or fewer calories and
-              nutrients should be taken in the next meal. The graph view shows
-              the long-term diet management process and various nutrients. We
-              are expecting this service to help people manage their diet
-              efficiently and achieve their goals of diet management.
+              We have built a diet management website that has the solutions for
+              the problems mentioned above. First, our website focuses on the
+              basic but essential features so that the users can fully focus on
+              managing their diet: daily intake recording, intake tracking, and
+              brief analysis for intake recommendation. Second, if a user inputs
+              the name of the food, our website automatically searches for it
+              and displays the calorie and nutrient information of the food from
+              the database, which reduces one of the most tedious tasks for the
+              users. Lastly, we provide an alarm feature that helps the user to
+              intake their meal on time with respect to their recommended amount
+              of calories and nutrients.
             </div>
           </div>
         </div>
@@ -272,7 +265,8 @@ const MainPage = () => {
                 <h4>Seungjun Chae</h4>
                 <p className="title">Developer</p>
                 <p className="profile-text">
-                  Hello, I am Seungjun Chae, a Junior major in CS computer science{" "}
+                  Hello, I am Seungjun Chae, a Junior major in CS computer
+                  science{" "}
                 </p>
                 <a href="https://github.com/sjchae416">
                   <p>
