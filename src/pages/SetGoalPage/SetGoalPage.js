@@ -90,20 +90,20 @@ const SetGoalPage = ({ data, setData }) => {
 					{' '}
 					<div className="setgoalpage__whole">
 						{' '}
-						<div class="setgoalpage__container">
+						<div className="setgoalpage__container">
 							<form>
 								<h2>User Info</h2>
-								<div class="setgoalpage__row">
-									<div class="setgoalpage__col-half">
+								<div className="setgoalpage__row">
+									<div className="setgoalpage__col-half">
 										<h4>Date of Birth</h4>
-										<div class="setgoalpage__input-group">
-											<div class="setgoalpage__col-third">
+										<div className="setgoalpage__input-group">
+											<div className="setgoalpage__col-third">
 												<input type="number" placeholder="DD" />
 											</div>
-											<div class="setgoalpage__col-third">
+											<div className="setgoalpage__col-third">
 												<input type="number" placeholder="MM" />
 											</div>
-											<div class="setgoalpage__col-third">
+											<div className="setgoalpage__col-third">
 												<input
 													type="number"
 													placeholder="YYYY"
@@ -114,9 +114,9 @@ const SetGoalPage = ({ data, setData }) => {
 											</div>
 										</div>
 									</div>
-									<div class="setgoalpage__col-half">
+									<div className="setgoalpage__col-half">
 										<h4>Gender</h4>
-										<div class="setgoalpage__input-group">
+										<div className="setgoalpage__input-group">
 											<input
 												id="gender-male"
 												type="radio"
@@ -135,7 +135,7 @@ const SetGoalPage = ({ data, setData }) => {
 									</div>
 								</div>
 								<div>
-									<div class="setgoalpage__input-group">
+									<div className="setgoalpage__input-group">
 										<h4>Height(cm)</h4>
 										<input
 											type="number"
@@ -146,8 +146,8 @@ const SetGoalPage = ({ data, setData }) => {
 										/>
 									</div>
 									<h4>Activity Level</h4>
-									<div class="setgoalpage__col-half">
-										<div class="setgoalpage__input-group ">
+									<div className="setgoalpage__col-half">
+										<div className="setgoalpage__input-group ">
 											<select>
 												<option>level1: little or no exercise</option>
 												<option>level2: Exercise 1 ~ 3 times a week</option>
@@ -163,7 +163,7 @@ const SetGoalPage = ({ data, setData }) => {
 								</div>
 
 								<h2>Set Diet Management Goal</h2>
-								<div class="setgoalpage__input-group">
+								<div className="setgoalpage__input-group">
 									<h4>Current Weight(kg)</h4>
 									<input
 										type="number"
@@ -173,31 +173,35 @@ const SetGoalPage = ({ data, setData }) => {
 										}}
 									/>
 								</div>
-								<div class="setgoalpage__input-group">
+								<div className="setgoalpage__input-group">
 									<h4>Goal Weight(kg)</h4>
-									<input type="number" value={goalWeight} onChange={(event) => {
-										setGoalWeight(event.target.value);
-									}} />
+									<input
+										type="number"
+										value={goalWeight}
+										onChange={(event) => {
+											setGoalWeight(event.target.value);
+										}}
+									/>
 								</div>
-								<div class="setgoalpage__row">
-									<div class="setgoalpage__col-half">
+								<div className="setgoalpage__row">
+									<div className="setgoalpage__col-half">
 										<h4>Goal Achievement Period</h4>
-										<div class="setgoalpage__input-group">
-											<div class="setgoalpage__col-third">
+										<div className="setgoalpage__input-group">
+											<div className="setgoalpage__col-third">
 												<input type="number" placeholder="DD" />
 											</div>
-											<div class="setgoalpage__col-third">
+											<div className="setgoalpage__col-third">
 												<input type="number" placeholder="MM" />
 											</div>
-											<div class="setgoalpage__col-third">
+											<div className="setgoalpage__col-third">
 												<input type="number" placeholder="YYYY" />
 											</div>
 										</div>
 									</div>
 								</div>
-								<div class="setgoalpage__row">
+								<div className="setgoalpage__row">
 									<h4>Consent Form</h4>
-									<div class="setgoalpage__input-group">
+									<div className="setgoalpage__input-group">
 										<input
 											id="terms"
 											className="inp-checkbox"
@@ -207,7 +211,8 @@ const SetGoalPage = ({ data, setData }) => {
 											}}
 										/>
 										<label for="terms">
-											I agree to provide DAA my personal information as above for the purpose of diet management assistance
+											I agree to provide DAA my personal information as above
+											for the purpose of diet management assistance
 										</label>
 									</div>
 								</div>
@@ -233,10 +238,10 @@ const SetGoalPage = ({ data, setData }) => {
 				<>
 					<div className="setgoalpage__whole">
 						{' '}
-						<div class="setgoalpage__container">
+						<div className="setgoalpage__container">
 							<h2>Recommended Nurient intake </h2>
 
-							<div class="setgoalpage__row">
+							<div className="setgoalpage__row">
 								<h4> To maintain current Weight</h4>
 							</div>
 
@@ -287,7 +292,7 @@ const SetGoalPage = ({ data, setData }) => {
 								</div>
 							</div>
 
-							<div class="setgoalpage__row">
+							<div className="setgoalpage__row">
 								<h4> To achieve your goal</h4>
 							</div>
 
