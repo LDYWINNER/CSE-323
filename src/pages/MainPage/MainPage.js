@@ -167,7 +167,7 @@ const MainPage = () => {
                 <li
                   onClick={() => {
                     location.href =
-                      "https://drive.google.com/file/d/1jz_Ds1XWt8S-rP1rxBUA8ldVt5L6uZuT/view?usp=sharing";
+                      "https://youtu.be/GG_3M_7W8Eg";
                   }}
                 >
                   <Link to="/"> Final presentation video </Link>{" "}
