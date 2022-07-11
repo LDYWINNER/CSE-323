@@ -225,7 +225,7 @@ const MainPage = () => {
                 <h4>Dongyoon Lee</h4>
                 <p className="title">Developer</p>
                 <p className="profile-text">
-                  Hello, I am Dongyoon Lee, a TSM sophomore minoring in CS computer science
+                  Hello, I am Dongyoon Lee, a TSM sophomore minoring in CS
                 </p>
                 <a href="https://github.com/LDYWINNER">
                   <p>
